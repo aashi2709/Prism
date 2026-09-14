@@ -1,0 +1,176 @@
+{
+  "academic_year": "2026-27",
+  "class": 10,
+  "subject": "science",
+  "source_basis": {
+    "cbse": "cbse_class10_science_2026_27.pdf",
+    "ncert": [
+      "jesc109.pdf",
+      "jesc110.pdf"
+    ]
+  },
+  "concepts": [
+    {
+      "concept_id": "SCI-C9-REFLECTION",
+      "name": "Reflection of light",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.1"],
+      "description": "Understanding reflection of light and the laws of reflection."
+    },
+    {
+      "concept_id": "SCI-C9-SPHERICAL-MIRRORS",
+      "name": "Spherical mirrors",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.2"],
+      "description": "Understanding concave and convex spherical mirrors and their basic optical properties."
+    },
+    {
+      "concept_id": "SCI-C9-MIRROR-IMAGE-FORMATION",
+      "name": "Image formation by spherical mirrors",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.2.1", "9.2.2"],
+      "description": "Understanding image formation by spherical mirrors using object position and ray diagrams."
+    },
+    {
+      "concept_id": "SCI-C9-MIRROR-SIGN-CONVENTION",
+      "name": "Sign convention for spherical mirrors",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.2.3"],
+      "description": "Applying the New Cartesian Sign Convention to distances and heights associated with spherical mirrors."
+    },
+    {
+      "concept_id": "SCI-C9-MIRROR-FORMULA",
+      "name": "Mirror formula and magnification",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.2.4"],
+      "description": "Using the mirror formula and magnification relationship for spherical mirrors."
+    },
+
+    {
+      "concept_id": "SCI-C9-REFRACTION",
+      "name": "Refraction of light",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.3"],
+      "description": "Understanding the change in direction of light when it passes between transparent media."
+    },
+    {
+      "concept_id": "SCI-C9-GLASS-SLAB",
+      "name": "Refraction through a rectangular glass slab",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.3.1"],
+      "description": "Understanding refraction through a rectangular glass slab and the resulting change in direction and lateral displacement."
+    },
+    {
+      "concept_id": "SCI-C9-REFRACTIVE-INDEX",
+      "name": "Refractive index",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.3.2"],
+      "description": "Understanding refractive index as a measure associated with the change in direction and propagation of light between media."
+    },
+    {
+      "concept_id": "SCI-C9-SPHERICAL-LENSES",
+      "name": "Refraction by spherical lenses",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.3.3"],
+      "description": "Understanding how spherical lenses refract light and distinguish convex and concave lenses."
+    },
+    {
+      "concept_id": "SCI-C9-LENS-IMAGE-FORMATION",
+      "name": "Image formation by lenses",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.3.4", "9.3.5"],
+      "description": "Understanding image formation by spherical lenses and representing it using ray diagrams."
+    },
+    {
+      "concept_id": "SCI-C9-LENS-SIGN-CONVENTION",
+      "name": "Sign convention for spherical lenses",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.3.6"],
+      "description": "Applying the sign convention for distances, focal length, and heights in spherical lenses."
+    },
+    {
+      "concept_id": "SCI-C9-LENS-FORMULA",
+      "name": "Lens formula and magnification",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.3.7"],
+      "description": "Using the lens formula and magnification relationship for spherical lenses."
+    },
+    {
+      "concept_id": "SCI-C9-LENS-POWER",
+      "name": "Power of a lens",
+      "cbse_topic": "SCI-LIGHT-REFLECTION-REFRACTION",
+      "ncert_chapter": 9,
+      "ncert_sections": ["9.3.8"],
+      "description": "Understanding and calculating the power of a lens from its focal length."
+    },
+
+    {
+      "concept_id": "SCI-C10-HUMAN-EYE",
+      "name": "Human eye",
+      "cbse_topic": "SCI-HUMAN-EYE",
+      "ncert_chapter": 10,
+      "ncert_sections": ["10.1"],
+      "description": "Understanding the structure and optical functioning of the human eye."
+    },
+    {
+      "concept_id": "SCI-C10-ACCOMMODATION",
+      "name": "Power of accommodation",
+      "cbse_topic": "SCI-HUMAN-EYE",
+      "ncert_chapter": 10,
+      "ncert_sections": ["10.1.1"],
+      "description": "Understanding how changes in the eye lens curvature and focal length allow clear vision at different distances."
+    },
+    {
+      "concept_id": "SCI-C10-VISION-DEFECTS",
+      "name": "Defects of vision and their correction",
+      "cbse_topic": "SCI-HUMAN-EYE",
+      "ncert_chapter": 10,
+      "ncert_sections": ["10.2"],
+      "description": "Understanding common refractive defects of vision and their correction using suitable lenses."
+    },
+    {
+      "concept_id": "SCI-C10-PRISM",
+      "name": "Refraction through a prism",
+      "cbse_topic": "SCI-HUMAN-EYE",
+      "ncert_chapter": 10,
+      "ncert_sections": ["10.3"],
+      "description": "Understanding refraction of light through a transparent prism."
+    },
+    {
+      "concept_id": "SCI-C10-DISPERSION",
+      "name": "Dispersion of white light",
+      "cbse_topic": "SCI-HUMAN-EYE",
+      "ncert_chapter": 10,
+      "ncert_sections": ["10.4"],
+      "description": "Understanding the dispersion of white light into its constituent colours by a glass prism."
+    },
+    {
+      "concept_id": "SCI-C10-ATMOSPHERIC-REFRACTION",
+      "name": "Atmospheric refraction",
+      "cbse_topic": "SCI-HUMAN-EYE",
+      "ncert_chapter": 10,
+      "ncert_sections": ["10.5"],
+      "description": "Understanding optical phenomena caused by refraction through the Earth's atmosphere."
+    },
+    {
+      "concept_id": "SCI-C10-SCATTERING",
+      "name": "Scattering of light",
+      "cbse_topic": "SCI-HUMAN-EYE",
+      "ncert_chapter": 10,
+      "ncert_sections": ["10.6", "10.6.1", "10.6.2"],
+      "description": "Understanding scattering of light and phenomena such as the Tyndall effect and the blue colour of the sky."
+    }
+  ]
+}

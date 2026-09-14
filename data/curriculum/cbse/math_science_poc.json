@@ -1,0 +1,119 @@
+{
+  "academic_year": "2026-27",
+  "class": 10,
+  "subjects": {
+    "mathematics": {
+      "source": "CBSE Class X Mathematics 2026-27",
+      "source_file": "cbse_class10_mathematics_2026_27.pdf",
+      "topics": [
+        {
+          "code": "MATH-PAIR-LINEAR",
+          "name": "PAIR OF LINEAR EQUATIONS IN TWO VARIABLES",
+          "unit": "II",
+          "unit_name": "ALGEBRA",
+          "ncert": {
+            "chapter_number": 3,
+            "chapter_name": "Pair of Linear Equations in Two Variables",
+            "source_file": "jemh103.pdf"
+          },
+          "content": [
+            "Pair of linear equations in two variables and graphical method of their solution",
+            "Consistency and inconsistency",
+            "Algebraic conditions for number of solutions",
+            "Solution by substitution",
+            "Solution by elimination",
+            "Simple situational problems"
+          ]
+        },
+        {
+          "code": "MATH-QUADRATIC",
+          "name": "QUADRATIC EQUATIONS",
+          "unit": "II",
+          "unit_name": "ALGEBRA",
+          "ncert": {
+            "chapter_number": 4,
+            "chapter_name": "Quadratic Equations",
+            "source_file": "jemh104.pdf"
+          },
+          "content": [
+            "Standard form of a quadratic equation",
+            "Solutions by factorization",
+            "Solutions using quadratic formula",
+            "Relationship between discriminant and nature of roots",
+            "Situational problems based on quadratic equations"
+          ]
+        },
+        {
+          "code": "MATH-COORDINATE",
+          "name": "COORDINATE GEOMETRY",
+          "unit": "III",
+          "unit_name": "COORDINATE GEOMETRY",
+          "ncert": {
+            "chapter_number": 7,
+            "chapter_name": "Coordinate Geometry",
+            "source_file": "jemh107.pdf"
+          },
+          "content": [
+            "Review of coordinate geometry",
+            "Distance formula",
+            "Section formula (internal division)"
+          ]
+        }
+      ]
+    },
+    "science": {
+      "source": "CBSE Class X Science 2026-27",
+      "source_file": "cbse_class10_science_2026_27.pdf",
+      "topics": [
+        {
+          "code": "SCI-LIGHT-REFLECTION-REFRACTION",
+          "name": "LIGHT: REFLECTION AND REFRACTION",
+          "unit": "III",
+          "unit_name": "NATURAL PHENOMENA",
+          "ncert": {
+            "chapter_number": 9,
+            "chapter_name": "Light – Reflection and Refraction",
+            "source_file": "jesc109.pdf"
+          },
+          "content": [
+            "Reflection of light by curved surfaces",
+            "Images formed by spherical mirrors",
+            "Centre of curvature",
+            "Principal axis",
+            "Principal focus",
+            "Focal length",
+            "Mirror formula",
+            "Magnification",
+            "Refraction",
+            "Laws of refraction",
+            "Refractive index",
+            "Refraction by spherical lens",
+            "Image formed by spherical lenses",
+            "Lens formula",
+            "Magnification",
+            "Power of a lens"
+          ]
+        },
+        {
+          "code": "SCI-HUMAN-EYE",
+          "name": "THE HUMAN EYE AND THE COLOURFUL WORLD",
+          "unit": "III",
+          "unit_name": "NATURAL PHENOMENA",
+          "ncert": {
+            "chapter_number": 10,
+            "chapter_name": "The Human Eye and the Colourful World",
+            "source_file": "jesc110.pdf"
+          },
+          "content": [
+            "Functioning of a lens in human eye",
+            "Defects of vision and their corrections",
+            "Applications of spherical mirrors and lenses",
+            "Refraction of light through a prism",
+            "Dispersion of light",
+            "Scattering of light"
+          ]
+        }
+      ]
+    }
+  }
+}

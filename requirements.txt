@@ -1,2 +1,7 @@
 fastapi
 uvicorn[standard]
+pydantic-settings
+sqlalchemy
+psycopg[binary]
+neo4j
+qdrant-client

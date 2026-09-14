@@ -7,3 +7,9 @@ __pycache__/
 *.db
 *.sqlite
 *.sqlite3
+# Local NCERT source corpus
+data/ncert/
+
+# Local CBSE source PDFs
+data/curriculum/cbse/mathematics/*.pdf
+data/curriculum/cbse/science/*.pdf

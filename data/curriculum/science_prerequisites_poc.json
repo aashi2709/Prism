@@ -1,0 +1,135 @@
+{
+  "academic_year": "2026-27",
+  "class": 10,
+  "subject": "science",
+  "edges": [
+    {
+      "source": "SCI-C9-REFLECTION",
+      "target": "SCI-C9-SPHERICAL-MIRRORS",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT introduces reflection of light before developing reflection from spherical mirrors."
+    },
+    {
+      "source": "SCI-C9-SPHERICAL-MIRRORS",
+      "target": "SCI-C9-MIRROR-IMAGE-FORMATION",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT introduces spherical mirrors before studying image formation by those mirrors."
+    },
+    {
+      "source": "SCI-C9-MIRROR-IMAGE-FORMATION",
+      "target": "SCI-C9-MIRROR-SIGN-CONVENTION",
+      "relation": "PREREQUISITE",
+      "strength": 0.7,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT develops image formation before introducing the New Cartesian Sign Convention for spherical mirrors."
+    },
+    {
+      "source": "SCI-C9-MIRROR-SIGN-CONVENTION",
+      "target": "SCI-C9-MIRROR-FORMULA",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT introduces the sign convention before presenting the mirror formula and numerical relationships."
+    },
+    {
+      "source": "SCI-C9-REFRACTION",
+      "target": "SCI-C9-GLASS-SLAB",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT introduces the general phenomenon of refraction before studying refraction through a rectangular glass slab."
+    },
+    {
+      "source": "SCI-C9-GLASS-SLAB",
+      "target": "SCI-C9-REFRACTIVE-INDEX",
+      "relation": "PREREQUISITE",
+      "strength": 0.8,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT discusses the change in direction through a glass slab before introducing refractive index as a measure associated with the change."
+    },
+    {
+      "source": "SCI-C9-REFRACTION",
+      "target": "SCI-C9-SPHERICAL-LENSES",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT develops refraction before introducing spherical lenses and their interaction with light."
+    },
+    {
+      "source": "SCI-C9-SPHERICAL-LENSES",
+      "target": "SCI-C9-LENS-IMAGE-FORMATION",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT introduces spherical lenses before explaining image formation by lenses."
+    },
+    {
+      "source": "SCI-C9-LENS-IMAGE-FORMATION",
+      "target": "SCI-C9-LENS-SIGN-CONVENTION",
+      "relation": "PREREQUISITE",
+      "strength": 0.7,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT develops image formation before introducing the sign convention for spherical lenses."
+    },
+    {
+      "source": "SCI-C9-LENS-SIGN-CONVENTION",
+      "target": "SCI-C9-LENS-FORMULA",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT introduces the lens sign convention before presenting the lens formula and magnification."
+    },
+    {
+      "source": "SCI-C9-LENS-FORMULA",
+      "target": "SCI-C9-LENS-POWER",
+      "relation": "PREREQUISITE",
+      "strength": 0.7,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT presents the lens formula and magnification before developing power of a lens from focal length."
+    },
+    {
+      "source": "SCI-C9-LENS-IMAGE-FORMATION",
+      "target": "SCI-C10-HUMAN-EYE",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "DIRECT",
+      "evidence": "NCERT Chapter 10 builds on the preceding discussion of refraction by lenses and image formation by lenses when introducing the human eye."
+    },
+    {
+      "source": "SCI-C10-HUMAN-EYE",
+      "target": "SCI-C10-ACCOMMODATION",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT introduces the human eye before explaining how its lens changes curvature and focal length for accommodation."
+    },
+    {
+      "source": "SCI-C10-ACCOMMODATION",
+      "target": "SCI-C10-VISION-DEFECTS",
+      "relation": "PREREQUISITE",
+      "strength": 0.8,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT discusses loss or limitations of accommodation when introducing refractive defects of vision."
+    },
+    {
+      "source": "SCI-C9-REFRACTION",
+      "target": "SCI-C10-PRISM",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "DIRECT",
+      "evidence": "NCERT Chapter 10 introduces prism refraction by referring back to the previously studied refraction through a rectangular glass slab."
+    },
+    {
+      "source": "SCI-C10-PRISM",
+      "target": "SCI-C10-DISPERSION",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT introduces dispersion through a glass prism after developing refraction through a prism."
+    }
+  ]
+}

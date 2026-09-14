@@ -1,0 +1,13 @@
+experiment_id,learner,direct_mastery,prerequisite_mastery,effective_mastery,condition,language_level,coverage_level
+0af8a1d2-7c7e-4704-a520-3ee586d4115c,low_prerequisite,0.6,0.0,0.3,neither,standard,standard
+73dd985d-adb5-4eb8-b99f-6ce200fd1e60,low_prerequisite,0.6,0.0,0.3,language_only,foundational,standard
+fe960569-ec0d-4c89-9d1b-6996bc6af1bd,low_prerequisite,0.6,0.0,0.3,coverage_only,standard,high
+cd80a129-1021-4027-8890-c41ebcbbcf16,low_prerequisite,0.6,0.0,0.3,both,foundational,high
+4a275745-5d4a-486f-9c63-9f6971f40a42,medium_prerequisite,0.6,0.5,0.44999999999999996,neither,standard,standard
+006a7f15-4f38-40f8-996b-5b47ac0cabad,medium_prerequisite,0.6,0.5,0.44999999999999996,language_only,intermediate,standard
+3f6c4329-ac45-4681-80ea-0a5b8d3e0b66,medium_prerequisite,0.6,0.5,0.44999999999999996,coverage_only,standard,moderate
+fffc59e0-351e-4a12-8ed7-5e5bd33062cb,medium_prerequisite,0.6,0.5,0.44999999999999996,both,intermediate,moderate
+351deeb8-05b1-4a9a-b67c-8c51ce3e7d97,high_prerequisite,0.6,0.9,0.57,neither,standard,standard
+bc72384f-d0d0-428b-b867-6e1560b2ae09,high_prerequisite,0.6,0.9,0.57,language_only,intermediate,standard
+5b963c06-9e04-4b39-8012-2eaa91ae896c,high_prerequisite,0.6,0.9,0.57,coverage_only,standard,moderate
+8ae8ad7d-e626-4881-b293-08f94a1f02df,high_prerequisite,0.6,0.9,0.57,both,intermediate,moderate

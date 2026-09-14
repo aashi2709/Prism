@@ -1,0 +1,50 @@
+[
+  {
+    "query": "How can a quadratic equation be solved by factorisation?",
+    "subject": "mathematics",
+    "chapter": 4,
+    "expected_section": "4.3"
+  },
+  {
+    "query": "How do you find the distance between two points?",
+    "subject": "mathematics",
+    "chapter": 7,
+    "expected_section": "7.2"
+  },
+  {
+    "query": "What is the section formula used for?",
+    "subject": "mathematics",
+    "chapter": 7,
+    "expected_section": "7.3"
+  },
+  {
+    "query": "What is the nature of the roots of a quadratic equation?",
+    "subject": "mathematics",
+    "chapter": 4,
+    "expected_section": "4.4"
+  },
+  {
+    "query": "What is the refractive index?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.3.2"
+  },
+  {
+    "query": "What is the power of a lens?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.3.8"
+  },
+  {
+    "query": "What is power of accommodation of the human eye?",
+    "subject": "science",
+    "chapter": 10,
+    "expected_section": "10.1.1"
+  },
+  {
+    "query": "Why is the clear sky blue?",
+    "subject": "science",
+    "chapter": 10,
+    "expected_section": "10.6.2"
+  }
+]

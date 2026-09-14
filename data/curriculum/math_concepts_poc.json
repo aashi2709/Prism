@@ -1,0 +1,129 @@
+{
+  "academic_year": "2026-27",
+  "class": 10,
+  "subject": "mathematics",
+  "source_basis": {
+    "cbse": "cbse_class10_mathematics_2026_27.pdf",
+    "ncert": [
+      "jemh103.pdf",
+      "jemh104.pdf",
+      "jemh107.pdf"
+    ]
+  },
+  "concepts": [
+    {
+      "concept_id": "MATH-C3-GRAPHICAL-SOLUTION",
+      "name": "Graphical solution of a pair of linear equations",
+      "cbse_topic": "MATH-PAIR-LINEAR",
+      "ncert_chapter": 3,
+      "ncert_sections": ["3.2"],
+      "description": "Solving a pair of linear equations in two variables graphically by interpreting the intersection of the two lines."
+    },
+    {
+      "concept_id": "MATH-C3-CONSISTENCY",
+      "name": "Consistency and number of solutions of a pair of linear equations",
+      "cbse_topic": "MATH-PAIR-LINEAR",
+      "ncert_chapter": 3,
+      "ncert_sections": ["3.2"],
+      "description": "Understanding consistent and inconsistent pairs and identifying whether a pair has one, no, or infinitely many solutions."
+    },
+    {
+      "concept_id": "MATH-C3-SUBSTITUTION",
+      "name": "Substitution method",
+      "cbse_topic": "MATH-PAIR-LINEAR",
+      "ncert_chapter": 3,
+      "ncert_sections": ["3.3", "3.3.1"],
+      "description": "Solving a pair of linear equations algebraically using substitution."
+    },
+    {
+      "concept_id": "MATH-C3-ELIMINATION",
+      "name": "Elimination method",
+      "cbse_topic": "MATH-PAIR-LINEAR",
+      "ncert_chapter": 3,
+      "ncert_sections": ["3.3", "3.3.2"],
+      "description": "Solving a pair of linear equations algebraically by eliminating one variable."
+    },
+    {
+      "concept_id": "MATH-C3-SITUATIONAL-PROBLEMS",
+      "name": "Situational problems using pairs of linear equations",
+      "cbse_topic": "MATH-PAIR-LINEAR",
+      "ncert_chapter": 3,
+      "ncert_sections": ["3.1", "3.3.2"],
+      "description": "Formulating and solving simple contextual problems using a pair of linear equations in two variables."
+    },
+
+    {
+      "concept_id": "MATH-C4-QUADRATIC-FORM",
+      "name": "Standard form of a quadratic equation",
+      "cbse_topic": "MATH-QUADRATIC",
+      "ncert_chapter": 4,
+      "ncert_sections": ["4.1", "4.2"],
+      "description": "Recognising and expressing a quadratic equation in standard form."
+    },
+    {
+      "concept_id": "MATH-C4-ROOTS",
+      "name": "Roots of a quadratic equation",
+      "cbse_topic": "MATH-QUADRATIC",
+      "ncert_chapter": 4,
+      "ncert_sections": ["4.2", "4.3"],
+      "description": "Understanding a root of a quadratic equation and determining its solutions."
+    },
+    {
+      "concept_id": "MATH-C4-FACTORIZATION",
+      "name": "Solving quadratic equations by factorisation",
+      "cbse_topic": "MATH-QUADRATIC",
+      "ncert_chapter": 4,
+      "ncert_sections": ["4.3"],
+      "description": "Finding the roots of a quadratic equation using factorisation."
+    },
+    {
+      "concept_id": "MATH-C4-QUADRATIC-FORMULA",
+      "name": "Quadratic formula",
+      "cbse_topic": "MATH-QUADRATIC",
+      "ncert_chapter": 4,
+      "ncert_sections": ["4.4"],
+      "description": "Using the quadratic formula to obtain the real roots of a quadratic equation."
+    },
+    {
+      "concept_id": "MATH-C4-DISCRIMINANT",
+      "name": "Discriminant and nature of roots",
+      "cbse_topic": "MATH-QUADRATIC",
+      "ncert_chapter": 4,
+      "ncert_sections": ["4.4"],
+      "description": "Using the discriminant to determine the nature and number of real roots of a quadratic equation."
+    },
+    {
+      "concept_id": "MATH-C4-SITUATIONAL-PROBLEMS",
+      "name": "Situational problems using quadratic equations",
+      "cbse_topic": "MATH-QUADRATIC",
+      "ncert_chapter": 4,
+      "ncert_sections": ["4.1", "4.5"],
+      "description": "Formulating and solving contextual problems using quadratic equations."
+    },
+
+    {
+      "concept_id": "MATH-C7-COORDINATES",
+      "name": "Coordinate geometry fundamentals",
+      "cbse_topic": "MATH-COORDINATE",
+      "ncert_chapter": 7,
+      "ncert_sections": ["7.1"],
+      "description": "Using coordinate axes and coordinates of points on the coordinate plane."
+    },
+    {
+      "concept_id": "MATH-C7-DISTANCE-FORMULA",
+      "name": "Distance formula",
+      "cbse_topic": "MATH-COORDINATE",
+      "ncert_chapter": 7,
+      "ncert_sections": ["7.2"],
+      "description": "Finding the distance between two points in a coordinate plane."
+    },
+    {
+      "concept_id": "MATH-C7-SECTION-FORMULA",
+      "name": "Section formula",
+      "cbse_topic": "MATH-COORDINATE",
+      "ncert_chapter": 7,
+      "ncert_sections": ["7.3"],
+      "description": "Finding the coordinates of a point that divides a line segment internally in a given ratio."
+    }
+  ]
+}

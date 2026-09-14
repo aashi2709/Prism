@@ -1,0 +1,97 @@
+{
+  "academic_year": "2026-27",
+  "class": 10,
+  "subject": "mathematics",
+  "edges": [
+    {
+      "source": "MATH-C3-GRAPHICAL-SOLUTION",
+      "target": "MATH-C3-CONSISTENCY",
+      "relation": "PREREQUISITE",
+      "strength": 0.8,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT section 3.2 introduces graphical solution together with consistent and inconsistent pairs and interprets the number of solutions through the graphs."
+    },
+    {
+      "source": "MATH-C3-SUBSTITUTION",
+      "target": "MATH-C3-SITUATIONAL-PROBLEMS",
+      "relation": "PREREQUISITE",
+      "strength": 0.7,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT introduces algebraic solution methods before applying the methods to contextual problems."
+    },
+    {
+      "source": "MATH-C3-ELIMINATION",
+      "target": "MATH-C3-SITUATIONAL-PROBLEMS",
+      "relation": "PREREQUISITE",
+      "strength": 0.7,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT develops the elimination method and demonstrates its use in a contextual income and expenditure problem."
+    },
+
+    {
+      "source": "MATH-C4-QUADRATIC-FORM",
+      "target": "MATH-C4-ROOTS",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "DIRECT",
+      "evidence": "NCERT defines a quadratic equation in standard form before introducing its roots."
+    },
+    {
+      "source": "MATH-C4-ROOTS",
+      "target": "MATH-C4-FACTORIZATION",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT section 4.3 introduces solving a quadratic equation by factorisation through the concept of a root."
+    },
+    {
+      "source": "MATH-C4-ROOTS",
+      "target": "MATH-C4-QUADRATIC-FORMULA",
+      "relation": "PREREQUISITE",
+      "strength": 0.8,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT develops the meaning of roots before presenting the quadratic formula as a method for obtaining them."
+    },
+    {
+      "source": "MATH-C4-QUADRATIC-FORMULA",
+      "target": "MATH-C4-DISCRIMINANT",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "DIRECT",
+      "evidence": "NCERT develops the nature of roots from the expression under the square root in the quadratic formula."
+    },
+    {
+      "source": "MATH-C4-FACTORIZATION",
+      "target": "MATH-C4-SITUATIONAL-PROBLEMS",
+      "relation": "PREREQUISITE",
+      "strength": 0.6,
+      "evidence_type": "SUPPORTING",
+      "evidence": "Factorisation is one of the solution strategies used for quadratic equations that can occur in contextual problems."
+    },
+    {
+      "source": "MATH-C4-QUADRATIC-FORMULA",
+      "target": "MATH-C4-SITUATIONAL-PROBLEMS",
+      "relation": "PREREQUISITE",
+      "strength": 0.6,
+      "evidence_type": "SUPPORTING",
+      "evidence": "The quadratic formula provides a general method for solving quadratic equations encountered in contextual problems."
+    },
+
+    {
+      "source": "MATH-C7-COORDINATES",
+      "target": "MATH-C7-DISTANCE-FORMULA",
+      "relation": "PREREQUISITE",
+      "strength": 0.9,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT reviews coordinate geometry before deriving and applying the distance formula."
+    },
+    {
+      "source": "MATH-C7-DISTANCE-FORMULA",
+      "target": "MATH-C7-SECTION-FORMULA",
+      "relation": "PREREQUISITE",
+      "strength": 0.7,
+      "evidence_type": "SEQUENTIAL",
+      "evidence": "NCERT develops the section formula after the distance formula and uses the preceding coordinate-geometry setup."
+    }
+  ]
+}
