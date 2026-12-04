@@ -1,6 +1,8 @@
+
 import uuid
 
 from app.rag.adaptation import build_adaptation
+from app.rag.learner_context import get_learner_context
 from app.rag.personalized_retriever import retrieve_for_learner
 
 
@@ -18,23 +20,12 @@ def build_personalized_context(
         limit=limit,
     )
 
-    target_mastery = None
+    target_context = get_learner_context(
+        user_id=user_id,
+        concept_id=target_concept_id,
+    )
 
-    for result in results:
-        for concept in result["learner_concepts"]:
-            if concept["concept_id"] == target_concept_id:
-                target_mastery = concept["effective_mastery"]
-                break
-
-        if target_mastery is not None:
-            break
-
-    if target_mastery is None:
-        raise ValueError(
-            f"Target concept {target_concept_id} was not found in retrieved context."
-        )
-
-    
+    target_mastery = target_context["effective_mastery"]
 
     adaptation = build_adaptation(
         effective_mastery=target_mastery,

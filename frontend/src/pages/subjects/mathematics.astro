@@ -1,0 +1,337 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const chapters = [
+  {
+    number: "03",
+    title: "Pair of Linear Equations in Two Variables",
+    description: "Graphical and algebraic methods for solving linear equations.",
+    progress: 82,
+    status: "Strong foundation",
+    featured: false,
+  },
+  {
+    number: "04",
+    title: "Quadratic Equations",
+    description: "Understand roots, factorisation, and the nature of solutions.",
+    progress: 68,
+    status: "In progress",
+    featured: true,
+  },
+  {
+    number: "07",
+    title: "Coordinate Geometry",
+    description: "Explore distance, section formula, and coordinates.",
+    progress: 41,
+    status: "Getting started",
+    featured: false,
+  },
+];
+---
+
+<Layout title="PRISM | Mathematics">
+  <div class="min-h-screen bg-[#f6f7fb]">
+
+    <nav class="border-b border-gray-200 bg-white">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+        <a href="/dashboard" class="flex items-center gap-3">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#171923] text-sm font-bold text-white">
+            P
+          </div>
+
+          <span class="text-lg font-semibold tracking-tight">
+            PRISM
+          </span>
+        </a>
+
+        <div class="hidden items-center gap-8 text-sm md:flex">
+          <a
+            href="/dashboard"
+            class="text-gray-500 transition hover:text-gray-900"
+          >
+            Dashboard
+          </a>
+
+          <a
+            href="/subjects/mathematics"
+            class="font-medium text-[#171923]"
+          >
+            My Learning
+          </a>
+
+          <a
+            href="/learn/mathematics/quadratic-equations"
+            class="text-gray-500 transition hover:text-gray-900"
+          >
+            Ask PRISM
+          </a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="hidden rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-600 sm:block">
+            Class 10
+          </span>
+
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-[#e7e7f8] text-sm font-semibold text-[#5555a5]">
+            A
+          </div>
+        </div>
+
+      </div>
+    </nav>
+
+
+    <main class="mx-auto max-w-7xl px-6 py-10">
+
+      <div class="mb-8 flex items-center gap-2 text-sm">
+        <a
+          href="/dashboard"
+          class="text-gray-400 transition hover:text-gray-700"
+        >
+          Dashboard
+        </a>
+
+        <span class="text-gray-300">/</span>
+
+        <span class="font-medium text-gray-700">
+          Mathematics
+        </span>
+      </div>
+
+
+      <section class="mb-10">
+
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+
+          <div>
+            <p class="mb-2 text-sm font-medium text-[#6366f1]">
+              CLASS 10 • MATHEMATICS
+            </p>
+
+            <h1 class="text-3xl font-semibold tracking-tight text-[#171923] md:text-4xl">
+              Mathematics
+            </h1>
+
+            <p class="mt-2 max-w-2xl text-gray-500">
+              Build your understanding concept by concept.
+              PRISM uses your mastery and prerequisite knowledge
+              to personalize how you learn.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-gray-200 bg-white px-5 py-4 shadow-sm">
+
+            <div class="flex items-center gap-4">
+
+              <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-400">
+                  Overall progress
+                </p>
+
+                <p class="mt-1 text-2xl font-semibold text-[#171923]">
+                  64%
+                </p>
+              </div>
+
+              <div class="h-10 w-px bg-gray-200"></div>
+
+              <div>
+                <p class="text-xs text-gray-400">
+                  Chapters
+                </p>
+
+                <p class="mt-1 text-sm font-semibold text-[#171923]">
+                  3 in scope
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <section>
+
+        <div class="mb-5">
+          <h2 class="text-lg font-semibold text-[#171923]">
+            Chapters
+          </h2>
+
+          <p class="mt-1 text-sm text-gray-500">
+            Choose a chapter to continue learning.
+          </p>
+        </div>
+
+
+        <div class="space-y-4">
+
+          {chapters.map((chapter) => (
+            <a
+              href={
+                chapter.featured
+                  ? "/learn/mathematics/quadratic-equations"
+                  : "#"
+              }
+              class:list={[
+                "group block rounded-3xl border bg-white p-6 shadow-sm transition",
+                chapter.featured
+                  ? "border-[#cfcfff] hover:-translate-y-0.5 hover:border-[#a9a9ff] hover:shadow-md"
+                  : "border-gray-200 hover:-translate-y-0.5 hover:shadow-md",
+              ]}
+            >
+
+              <div class="flex flex-col gap-6 md:flex-row md:items-center">
+
+                <div
+                  class:list={[
+                    "flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-sm font-semibold",
+                    chapter.featured
+                      ? "bg-[#ededff] text-[#6366f1]"
+                      : "bg-gray-100 text-gray-500",
+                  ]}
+                >
+                  {chapter.number}
+                </div>
+
+
+                <div class="min-w-0 flex-1">
+
+                  <div class="mb-1 flex flex-wrap items-center gap-2">
+
+                    <h3 class="text-lg font-semibold text-[#171923]">
+                      {chapter.title}
+                    </h3>
+
+                    {chapter.featured && (
+                      <span class="rounded-full bg-[#eef2ff] px-2.5 py-1 text-[11px] font-medium text-[#5558b7]">
+                        Continue learning
+                      </span>
+                    )}
+
+                  </div>
+
+                  <p class="text-sm leading-6 text-gray-500">
+                    {chapter.description}
+                  </p>
+
+
+                  <div class="mt-5 max-w-xl">
+
+                    <div class="mb-2 flex justify-between text-xs">
+
+                      <span class="font-medium text-gray-400">
+                        Progress
+                      </span>
+
+                      <span class="font-semibold text-gray-600">
+                        {chapter.progress}%
+                      </span>
+
+                    </div>
+
+                    <div class="h-2 overflow-hidden rounded-full bg-gray-100">
+
+                      <div
+                        class:list={[
+                          "h-full rounded-full",
+                          chapter.featured
+                            ? "bg-[#6366f1]"
+                            : "bg-gray-400",
+                        ]}
+                        style={`width: ${chapter.progress}%`}
+                      >
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <div class="flex shrink-0 items-center justify-between gap-5 md:w-44 md:flex-col md:items-end">
+
+                  <span class="text-xs font-medium text-gray-400">
+                    {chapter.status}
+                  </span>
+
+                  <span class="flex items-center gap-2 text-sm font-medium text-gray-600 transition group-hover:text-[#6366f1]">
+                    {chapter.featured ? "Continue" : "View chapter"}
+
+                    <span class="transition group-hover:translate-x-1">
+                      →
+                    </span>
+                  </span>
+
+                </div>
+
+              </div>
+
+            </a>
+          ))}
+
+        </div>
+
+      </section>
+
+
+      <section class="mt-12 rounded-3xl border border-gray-200 bg-[#171923] p-7 text-white">
+
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+
+          <div class="max-w-2xl">
+
+            <div class="mb-3 flex items-center gap-2">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-sm">
+                ✦
+              </span>
+
+              <span class="text-xs font-medium uppercase tracking-wider text-gray-400">
+                How PRISM works
+              </span>
+            </div>
+
+            <h2 class="text-xl font-semibold">
+              Your learning path adapts to your concepts.
+            </h2>
+
+            <p class="mt-2 text-sm leading-6 text-gray-400">
+              PRISM tracks mastery at the concept level and considers
+              prerequisite knowledge before deciding how much explanation
+              and support you need.
+            </p>
+
+          </div>
+
+          <a
+            href="/learn/mathematics/quadratic-equations"
+            class="shrink-0 rounded-xl bg-white px-5 py-3 text-sm font-medium text-[#171923] transition hover:bg-gray-100"
+          >
+            See PRISM in action →
+          </a>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <a
+      href="/learn/mathematics/quadratic-equations"
+      class="fixed bottom-6 right-6 flex items-center gap-3 rounded-full bg-[#171923] px-5 py-3.5 text-sm font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#292b38]"
+    >
+      <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/10">
+        ✦
+      </span>
+
+      Ask PRISM
+    </a>
+
+  </div>
+</Layout>

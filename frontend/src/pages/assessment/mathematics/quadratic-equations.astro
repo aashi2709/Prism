@@ -1,0 +1,610 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+---
+
+<Layout title="PRISM | Check Your Understanding">
+
+  <div class="assessment-page">
+
+    <header class="topbar">
+      <a href="/learn/mathematics/quadratic-equations" class="brand">
+        <span class="brand-mark">P</span>
+        <span>PRISM</span>
+      </a>
+
+      <div class="progress-label">
+        <span>QUADRATIC EQUATIONS</span>
+        <strong>Check your understanding</strong>
+      </div>
+
+      <a href="/learn/mathematics/quadratic-equations" class="exit-link">
+        Exit
+      </a>
+    </header>
+
+
+    <main class="assessment-container">
+
+      <div class="eyebrow">
+        CHAPTER 4 · FACTORISATION
+      </div>
+
+      <h1>Let's check what you know.</h1>
+
+      <p class="intro">
+        Answer this question based on what you've learned.
+        Your response will update your concept mastery.
+      </p>
+
+
+      <div class="question-card">
+
+        <div class="question-meta">
+          <span>QUESTION 1</span>
+          <span>FACTORISATION</span>
+        </div>
+
+        <h2>
+          Solve the quadratic equation by factorisation:
+        </h2>
+
+        <div class="equation">
+          x² − 5x + 6 = 0
+        </div>
+
+
+        <form id="assessment-form">
+
+          <label for="answer">
+            Your answer
+          </label>
+
+          <textarea
+            id="answer"
+            placeholder="Show your answer or explain your steps..."
+            rows="5"
+            required
+          ></textarea>
+
+
+          <div id="feedback" class="feedback hidden"></div>
+
+
+          <button id="submit-button" type="submit">
+            <span>Submit answer</span>
+            <b>→</b>
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <div class="research-note">
+
+        <div class="research-icon">✦</div>
+
+        <div>
+          <strong>What PRISM is measuring</strong>
+
+          <p>
+            Your response updates the mastery estimate for the concept.
+            PRISM then uses this state when adapting future explanations.
+          </p>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <script>
+
+    import { submitAssessment } from "../../../lib/api";
+
+    const USER_ID =
+      "891e0dee-536c-4732-b03e-fb75f36416fb";
+
+    const CONCEPT_ID =
+      "50d12e93-a8e4-4fa2-8ee9-22b6eeb90431";
+
+    const QUESTION =
+      "Solve the quadratic equation by factorisation: x² − 5x + 6 = 0";
+
+
+    const form =
+      document.querySelector("#assessment-form") as HTMLFormElement | null;
+
+    const answer =
+      document.querySelector("#answer") as HTMLTextAreaElement | null;
+
+    const button =
+      document.querySelector("#submit-button") as HTMLButtonElement | null;
+
+    const feedback =
+      document.querySelector("#feedback") as HTMLElement | null;
+
+
+    form?.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      if (!answer || !button || !feedback) return;
+
+      const studentAnswer = answer.value.trim();
+
+      if (!studentAnswer) return;
+
+
+      button.disabled = true;
+
+      button.innerHTML = "<span>Checking...</span>";
+
+
+      /*
+       * POC grading:
+       *
+       * The current backend expects the frontend to provide
+       * a correct/incorrect flag. For this first assessment,
+       * we use the known answer to demonstrate the complete
+       * BKT persistence loop.
+       */
+
+      const normalized = studentAnswer
+        .toLowerCase()
+        .replace(/\s+/g, "")
+        .replace(/[{}]/g, "");
+
+
+      const correct =
+        normalized.includes("x=2") &&
+        normalized.includes("x=3");
+
+
+      try {
+
+        const result = await submitAssessment({
+
+          user_id: USER_ID,
+
+          concept_id: CONCEPT_ID,
+
+          question: QUESTION,
+
+          student_answer: studentAnswer,
+
+          correct,
+
+        });
+
+
+        feedback.classList.remove("hidden");
+
+        if (result.correct) {
+
+          feedback.className = "feedback success";
+
+          feedback.innerHTML = `
+            <strong>Correct!</strong>
+            <span>
+              Your mastery changed from
+              ${Math.round(result.mastery_before * 100)}%
+              to
+              ${Math.round(result.mastery_after * 100)}%.
+            </span>
+          `;
+
+        } else {
+
+          feedback.className = "feedback incorrect";
+
+          feedback.innerHTML = `
+            <strong>Not quite.</strong>
+            <span>
+              Your current mastery is
+              ${Math.round(result.mastery_after * 100)}%.
+            </span>
+          `;
+
+        }
+
+
+        button.innerHTML =
+          '<span>Continue to tutor</span><b>→</b>';
+
+        button.onclick = () => {
+          window.location.href =
+            "/learn/mathematics/quadratic-equations";
+        };
+
+      } catch (error) {
+
+        console.error(error);
+
+        feedback.className = "feedback incorrect";
+
+        feedback.classList.remove("hidden");
+
+        feedback.textContent =
+          "Could not submit the assessment. Make sure FastAPI is running.";
+
+        button.disabled = false;
+
+        button.innerHTML =
+          '<span>Try again</span><b>→</b>';
+
+      }
+
+    });
+
+  </script>
+
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+
+    .assessment-page {
+      min-height: 100vh;
+      background: #f6f7fa;
+      color: #171923;
+      font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+
+
+    .topbar {
+      height: 68px;
+      padding: 0 42px;
+      border-bottom: 1px solid #e7e8ed;
+      background: white;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+
+      color: #171923;
+      text-decoration: none;
+
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 10px;
+
+      background: #171923;
+      color: white;
+
+      font-size: 13px;
+    }
+
+
+    .progress-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+
+    .progress-label span {
+      color: #9ca1ae;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .13em;
+    }
+
+
+    .progress-label strong {
+      color: #555a68;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+
+    .exit-link {
+      color: #858b98;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+
+    .exit-link:hover {
+      color: #171923;
+    }
+
+
+    .assessment-container {
+      width: min(720px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 70px 0 50px;
+    }
+
+
+    .eyebrow {
+      color: #6366f1;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+    }
+
+
+    h1 {
+      margin: 8px 0 8px;
+      font-size: 32px;
+      letter-spacing: -.04em;
+    }
+
+
+    .intro {
+      margin: 0 0 32px;
+      color: #777d8c;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+
+    .question-card {
+      padding: 30px;
+      border: 1px solid #e1e2e7;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 12px 35px rgba(23,25,35,.045);
+    }
+
+
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      color: #a0a5b1;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+
+    h2 {
+      margin: 28px 0 20px;
+      font-size: 18px;
+      line-height: 1.45;
+      letter-spacing: -.025em;
+    }
+
+
+    .equation {
+      margin: 0 0 30px;
+      padding: 22px;
+      border-radius: 15px;
+      background: #f7f7fa;
+
+      text-align: center;
+
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      letter-spacing: .02em;
+    }
+
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+
+      color: #555a68;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+
+    textarea {
+      width: 100%;
+      padding: 14px;
+
+      resize: vertical;
+      outline: none;
+
+      border: 1px solid #dedfe5;
+      border-radius: 13px;
+
+      background: #fafafd;
+      color: #333846;
+
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+
+    textarea:focus {
+      border-color: #bdbdf3;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(99,102,241,.055);
+    }
+
+
+    textarea::placeholder {
+      color: #a5aab6;
+    }
+
+
+    #submit-button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px 16px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      border: 0;
+      border-radius: 12px;
+
+      background: #171923;
+      color: white;
+
+      cursor: pointer;
+
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+
+      transition: .15s ease;
+    }
+
+
+    #submit-button:hover {
+      background: #30313c;
+    }
+
+
+    #submit-button:disabled {
+      opacity: .55;
+      cursor: default;
+    }
+
+
+    .feedback {
+      margin-top: 15px;
+      padding: 14px;
+
+      border-radius: 12px;
+
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+
+    .feedback strong {
+      font-size: 12px;
+    }
+
+
+    .feedback.success {
+      border: 1px solid #d4eadc;
+      background: #f3faf5;
+      color: #317149;
+    }
+
+
+    .feedback.incorrect {
+      border: 1px solid #f1d8db;
+      background: #fff5f6;
+      color: #a44c56;
+    }
+
+
+    .hidden {
+      display: none !important;
+    }
+
+
+    .research-note {
+      margin-top: 16px;
+      padding: 16px;
+
+      display: flex;
+      gap: 12px;
+
+      border: 1px solid #e2e3e8;
+      border-radius: 16px;
+
+      background: white;
+    }
+
+
+    .research-icon {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 9px;
+
+      background: #171923;
+      color: white;
+
+      font-size: 11px;
+    }
+
+
+    .research-note strong {
+      font-size: 11px;
+    }
+
+
+    .research-note p {
+      margin: 3px 0 0;
+
+      color: #8a909d;
+      font-size: 9px;
+      line-height: 1.55;
+    }
+
+
+    @media (max-width: 600px) {
+
+      .topbar {
+        padding: 0 18px;
+      }
+
+      .progress-label {
+        display: none;
+      }
+
+      .assessment-container {
+        width: calc(100% - 24px);
+        padding-top: 40px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      .question-card {
+        padding: 21px;
+      }
+
+      .equation {
+        font-size: 22px;
+      }
+
+    }
+
+  </style>
+
+</Layout>

@@ -1,0 +1,1027 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PrimaryNav from "../../components/PrimaryNav.astro";
+
+const chapters = [
+  { number: 1, title: "Real Numbers", file: "jemh101.pdf" },
+  { number: 2, title: "Polynomials", file: "jemh102.pdf" },
+  { number: 3, title: "Pair of Linear Equations in Two Variables", file: "jemh103.pdf" },
+  { number: 4, title: "Quadratic Equations", file: "jemh104.pdf" },
+  { number: 5, title: "Arithmetic Progressions", file: "jemh105.pdf" },
+  { number: 6, title: "Triangles", file: "jemh106.pdf" },
+  { number: 7, title: "Coordinate Geometry", file: "jemh107.pdf" },
+  { number: 8, title: "Introduction to Trigonometry", file: "jemh108.pdf" },
+  { number: 9, title: "Some Applications of Trigonometry", file: "jemh109.pdf" },
+  { number: 10, title: "Circles", file: "jemh110.pdf" },
+  { number: 11, title: "Areas Related to Circles", file: "jemh111.pdf" },
+  { number: 12, title: "Surface Areas and Volumes", file: "jemh112.pdf" },
+  { number: 13, title: "Statistics", file: "jemh113.pdf" },
+  { number: 14, title: "Probability", file: "jemh114.pdf" },
+];
+---
+
+<Layout title="PRISM | Mathematics Library">
+  <div class="library-page">
+
+    <PrimaryNav active="learning" />
+
+    <main class="page-container">
+
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">
+            <span>CLASS 10</span>
+            <span class="eyebrow-divider">/</span>
+            <span>MATHEMATICS</span>
+          </div>
+
+          <h1>Your Mathematics Library</h1>
+          <p class="page-subtitle">
+            Your textbook, learning resources and personal tutor in one place.
+          </p>
+        </div>
+
+        <div class="workspace-status">
+          <span class="status-dot"></span>
+          Learning workspace
+        </div>
+      </header>
+
+      <div class="library-layout">
+
+        <!-- LEFT: CHAPTER NAVIGATION -->
+        <aside class="left-sidebar">
+
+          <section class="panel textbook-card">
+            <div class="panel-heading">
+              <h2>My textbook</h2>
+              <span class="ncert-tag">NCERT</span>
+            </div>
+
+            <div class="book-cover">
+              <div class="book-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                </svg>
+              </div>
+              <span class="book-label">CLASS 10 TEXTBOOK</span>
+            </div>
+
+            <div class="book-details">
+              <h3>Mathematics</h3>
+              <p>NCERT • 2026–27</p>
+              <span class="chapter-count">14 chapters available</span>
+            </div>
+          </section>
+
+          <section class="panel chapters-card">
+            <div class="chapters-heading">
+              <div>
+                <h2>Chapters</h2>
+                <p>Select a chapter to start reading.</p>
+              </div>
+              <span class="chapter-total">14</span>
+            </div>
+
+            <div class="chapter-list" id="chapter-list">
+              {chapters.map((chapter) => (
+                <button
+                  type="button"
+                  class:list={[
+                    "chapter-item",
+                    chapter.number === 4 && "selected",
+                  ]}
+                  data-chapter={chapter.number}
+                  data-title={chapter.title}
+                  data-file={chapter.file}
+                  aria-pressed={chapter.number === 4 ? "true" : "false"}
+                >
+                  <span class="chapter-number">
+                    {String(chapter.number).padStart(2, "0")}
+                  </span>
+                  <span class="chapter-name">{chapter.title}</span>
+                  <span class="chapter-chevron">›</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+        </aside>
+
+        <!-- CENTRE: PDF READER -->
+        <section class="reader-card">
+
+          <div class="reader-header">
+            <div class="reader-title">
+              <h2 id="reader-title">Quadratic Equations</h2>
+              <p>
+                <span id="reader-chapter">CHAPTER 04</span>
+                <span class="reader-separator">•</span>
+                NCERT Mathematics
+              </p>
+            </div>
+
+            <a
+              id="open-pdf"
+              href="/textbooks/mathematics/jemh104.pdf"
+              target="_blank"
+              class="open-pdf"
+            >
+              Open in new tab ↗
+            </a>
+          </div>
+
+          <div class="pdf-container">
+            <iframe
+              id="textbook-frame"
+              src="/textbooks/mathematics/jemh104.pdf#toolbar=1&navpanes=0&zoom=page-width"
+              title="NCERT Mathematics chapter reader"
+              style="display:block; width:100%; height:calc(100vh - 270px); min-height:720px; border:0; background:white;"
+            ></iframe>
+          </div>
+
+          <div class="reader-footer">
+            <span id="reader-footer-title">Chapter 04 • Quadratic Equations</span>
+            <span>Use PDF controls to navigate pages</span>
+          </div>
+
+        </section>
+
+        <!-- RIGHT: PRISM -->
+        <aside class="right-sidebar">
+
+          <section class="panel tutor-card">
+            <div class="tutor-heading">
+              <div class="tutor-icon">✦</div>
+              <div>
+                <h2>Ask PRISM</h2>
+                <p>Your personal learning tutor</p>
+              </div>
+            </div>
+
+            <div class="tutor-message">
+              <h3>Learn beyond the textbook.</h3>
+              <p>
+                Ask questions, clarify difficult concepts and get explanations
+                adapted to your current mastery.
+              </p>
+            </div>
+
+            <div class="availability-note">
+              <span class="status-dot"></span>
+              Current tutor demo: Quadratic Equations
+            </div>
+
+            <a
+              href="/learn/mathematics/quadratic-equations"
+              class="tutor-action"
+            >
+              <div>
+                <h3>Open PRISM Tutor</h3>
+                <p>Explore personalized explanations</p>
+              </div>
+              <span>→</span>
+            </a>
+          </section>
+
+          <section class="panel assessment-card">
+            <div class="section-heading">
+              <h2>Check your understanding</h2>
+              <p>
+                Test what you've learned and identify concepts that need more practice.
+              </p>
+            </div>
+
+            <a
+              href="/assessment/mathematics/quadratic-equations"
+              class="assessment-action"
+            >
+              <h3>Chapter assessment</h3>
+              <p>Quadratic Equations</p>
+              <span>Start assessment <span>→</span></span>
+            </a>
+          </section>
+
+          <section class="adaptation-card">
+            <div class="adaptation-heading">
+              <span>✦</span>
+              <h2>HOW PRISM HELPS</h2>
+            </div>
+            <p>
+              PRISM considers your mastery of prerequisite concepts to
+              personalize explanations and guide your revision.
+            </p>
+          </section>
+
+        </aside>
+
+      </div>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  const chapterButtons = document.querySelectorAll<HTMLButtonElement>(".chapter-item");
+  const textbookFrame = document.querySelector<HTMLIFrameElement>("#textbook-frame");
+  const readerTitle = document.querySelector<HTMLElement>("#reader-title");
+  const readerChapter = document.querySelector<HTMLElement>("#reader-chapter");
+  const readerFooter = document.querySelector<HTMLElement>("#reader-footer-title");
+  const openPdf = document.querySelector<HTMLAnchorElement>("#open-pdf");
+
+  chapterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const chapterNumber = button.dataset.chapter;
+      const chapterTitle = button.dataset.title;
+      const chapterFile = button.dataset.file;
+
+      if (!chapterNumber || !chapterTitle || !chapterFile) return;
+      if (!textbookFrame || !readerTitle || !readerChapter || !readerFooter || !openPdf) return;
+
+      const pdfUrl = `/textbooks/mathematics/${chapterFile}`;
+
+      textbookFrame.src = `${pdfUrl}#toolbar=1&navpanes=0&zoom=page-width`;
+      textbookFrame.title = `NCERT Chapter ${chapterNumber}: ${chapterTitle}`;
+
+      readerTitle.textContent = chapterTitle;
+      readerChapter.textContent = `CHAPTER ${chapterNumber.padStart(2, "0")}`;
+      readerFooter.textContent = `Chapter ${chapterNumber.padStart(2, "0")} • ${chapterTitle}`;
+      openPdf.href = pdfUrl;
+
+      chapterButtons.forEach((item) => {
+        item.classList.remove("selected");
+        item.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+    });
+  });
+</script>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+  }
+
+  .library-page {
+    min-height: 100vh;
+    background: #f6f7fb;
+    color: #171923;
+  }
+
+  .topbar {
+    width: 100%;
+    background: white;
+    border-bottom: 1px solid #e8e9ef;
+  }
+
+  .topbar-inner {
+    max-width: 1800px;
+    min-height: 72px;
+    margin: auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #171923;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #171923;
+    color: white;
+    font-weight: 700;
+  }
+
+  .brand-name {
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .nav-links a {
+    color: #747b8d;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .nav-links .active-link {
+    color: #6366f1;
+    font-weight: 700;
+  }
+
+  .page-container {
+    max-width: 1800px;
+    margin: auto;
+    padding: 30px 28px 50px;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+
+  .eyebrow {
+    display: flex;
+    gap: 9px;
+    color: #6366f1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .eyebrow-divider {
+    color: #c6c8d3;
+  }
+
+  .page-header h1 {
+    margin: 9px 0 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  .page-subtitle {
+    margin: 8px 0 0;
+    color: #7b8294;
+    font-size: 13px;
+  }
+
+  .workspace-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    border: 1px solid #e6e7ed;
+    border-radius: 999px;
+    background: white;
+    color: #697184;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22b879;
+    flex-shrink: 0;
+  }
+
+  .library-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 300px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .left-sidebar,
+  .right-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    min-width: 0;
+  }
+
+  .panel,
+  .reader-card {
+    overflow: hidden;
+    border: 1px solid #e5e6ed;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(25, 30, 55, 0.025);
+  }
+
+  .textbook-card {
+    padding: 17px;
+  }
+
+  .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .panel-heading h2,
+  .chapters-heading h2,
+  .section-heading h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .ncert-tag {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #f0efff;
+    color: #6366f1;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .book-cover {
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #f8f7ff, #f0efff);
+  }
+
+  .book-icon {
+    color: #7774ed;
+  }
+
+  .book-label {
+    color: #9296a8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .book-details {
+    padding-top: 12px;
+  }
+
+  .book-details h3 {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .book-details p {
+    margin: 5px 0;
+    color: #858b9b;
+    font-size: 11px;
+  }
+
+  .chapter-count {
+    color: #6366f1;
+    font-size: 10px;
+    font-weight: 650;
+  }
+
+  .chapters-card {
+    padding: 17px 12px 12px;
+  }
+
+  .chapters-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px 13px;
+  }
+
+  .chapters-heading p {
+    margin: 5px 0 0;
+    color: #858b9b;
+    font-size: 10px;
+  }
+
+  .chapter-total {
+    display: flex;
+    width: 27px;
+    height: 27px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #f0efff;
+    color: #6366f1;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 510px;
+    overflow-y: auto;
+    padding-right: 3px;
+  }
+
+  .chapter-item {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 27px minmax(0, 1fr) 12px;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 8px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #50586b;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s;
+  }
+
+  .chapter-item:hover {
+    background: #f7f7fc;
+  }
+
+  .chapter-item.selected {
+    border-color: #e5e2ff;
+    background: #f2f0ff;
+    color: #4945a5;
+  }
+
+  .chapter-number {
+    color: #9ba1b1;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .chapter-item.selected .chapter-number {
+    color: #6366f1;
+  }
+
+  .chapter-name {
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 1.45;
+  }
+
+  .chapter-chevron {
+    color: #a2a6b5;
+    font-size: 18px;
+  }
+
+  .chapter-item.selected .chapter-chevron {
+    color: #6366f1;
+  }
+
+  .reader-card {
+    min-width: 0;
+  }
+
+  .reader-header {
+    min-height: 66px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #eeeff3;
+  }
+
+  .reader-header h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .reader-header p {
+    margin: 5px 0 0;
+    color: #8a90a1;
+    font-size: 11px;
+  }
+
+  .reader-separator {
+    margin: 0 5px;
+  }
+
+  .open-pdf {
+    flex-shrink: 0;
+    padding: 7px 11px;
+    border: 1px solid #e5e6ed;
+    border-radius: 8px;
+    color: #596174;
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .open-pdf:hover {
+    background: #f6f7fb;
+  }
+
+  .pdf-container {
+    background: #e9eaf0;
+  }
+
+  .reader-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 11px 17px;
+    border-top: 1px solid #eeeff3;
+    color: #9297a6;
+    font-size: 10px;
+  }
+
+  .tutor-card {
+    padding: 19px;
+  }
+
+  .tutor-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tutor-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #171923;
+    color: white;
+    font-size: 18px;
+  }
+
+  .tutor-heading h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .tutor-heading p {
+    margin: 5px 0 0;
+    color: #9297a6;
+    font-size: 10px;
+  }
+
+  .tutor-message {
+    margin-top: 19px;
+  }
+
+  .tutor-message h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .tutor-message p {
+    margin: 8px 0 0;
+    color: #737b8e;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .availability-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 15px;
+    color: #7d8496;
+    font-size: 10px;
+  }
+
+  .availability-note .status-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .tutor-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 13px;
+    border: 1px solid #e7e7ef;
+    border-radius: 11px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .tutor-action:hover {
+    border-color: #aaa6ff;
+    background: #fafaff;
+  }
+
+  .tutor-action h3 {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .tutor-action p {
+    margin: 5px 0 0;
+    color: #9297a6;
+    font-size: 10px;
+  }
+
+  .tutor-action > span {
+    color: #6366f1;
+    font-size: 18px;
+  }
+
+  .assessment-card {
+    padding: 19px;
+  }
+
+  .section-heading p {
+    margin: 6px 0 0;
+    color: #858b9b;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .assessment-action {
+    display: block;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 11px;
+    background: #171923;
+    color: white;
+    text-decoration: none;
+  }
+
+  .assessment-action:hover {
+    background: #292b38;
+  }
+
+  .assessment-action h3 {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .assessment-action p {
+    margin: 5px 0 13px;
+    color: #c6c8d2;
+    font-size: 10px;
+  }
+
+  .assessment-action > span {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 650;
+  }
+
+  .adaptation-card {
+    padding: 17px;
+    border: 1px solid #e3e0ff;
+    border-radius: 16px;
+    background: #faf9ff;
+  }
+
+  .adaptation-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .adaptation-heading span {
+    color: #6366f1;
+    font-size: 15px;
+  }
+
+  .adaptation-heading h2 {
+    margin: 0;
+    color: #6366f1;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1px;
+  }
+
+  .adaptation-card p {
+    margin: 11px 0 0;
+    color: #777e91;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 1250px) {
+    .library-layout {
+      grid-template-columns: 230px minmax(0, 1fr);
+    }
+
+    .right-sidebar {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .adaptation-card {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .topbar-inner {
+      padding: 12px 18px;
+    }
+
+    .nav-links {
+      gap: 15px;
+    }
+
+    .page-container {
+      padding: 24px 16px 40px;
+    }
+
+    .page-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .page-header h1 {
+      font-size: 25px;
+    }
+
+    .library-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .right-sidebar {
+      grid-column: auto;
+      display: flex;
+    }
+
+    .reader-header {
+      padding: 14px;
+    }
+
+    .reader-footer {
+      flex-direction: column;
+    }
+
+    .chapter-list {
+      max-height: 350px;
+    }
+  }
+
+  /* =================================
+     CHAPTER INDEX - FINAL POLISH
+  ================================= */
+
+  .chapters-card {
+    padding: 18px 12px 12px !important;
+    border: 1px solid #e5e6ed !important;
+    border-radius: 17px !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+  }
+
+  .chapters-heading {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 6px 15px !important;
+    border-bottom: 1px solid #f0f0f5 !important;
+    margin-bottom: 9px !important;
+  }
+
+  .chapters-heading h2 {
+    margin: 0 !important;
+    color: #202235 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+
+  .chapters-heading p {
+    margin: 5px 0 0 !important;
+    color: #9298a8 !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+  }
+
+  .chapter-total {
+    width: 28px !important;
+    height: 28px !important;
+    display: flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    background: #f0efff !important;
+    color: #6366f1 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+  }
+
+  #chapter-list.chapter-list {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 5px !important;
+    width: 100% !important;
+    max-height: 540px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 2px 3px 4px 0 !important;
+  }
+
+  #chapter-list .chapter-item {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 43px !important;
+    display: grid !important;
+    grid-template-columns: 29px minmax(0, 1fr) 14px !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 8px 9px !important;
+    margin: 0 !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    color: #525a6c !important;
+    text-align: left !important;
+    white-space: normal !important;
+    cursor: pointer !important;
+    transition: background 0.18s ease, border-color 0.18s ease !important;
+  }
+
+  #chapter-list .chapter-item:hover {
+    background: #f6f6fc !important;
+    border-color: #ededf5 !important;
+  }
+
+  #chapter-list .chapter-item.selected {
+    background: #f1efff !important;
+    border-color: #e2deff !important;
+    color: #514bb0 !important;
+  }
+
+  #chapter-list .chapter-number {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 27px !important;
+    height: 27px !important;
+    border-radius: 7px !important;
+    background: #f5f5f8 !important;
+    color: #8c92a2 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+  }
+
+  #chapter-list .chapter-item.selected .chapter-number {
+    background: #6366f1 !important;
+    color: #ffffff !important;
+  }
+
+  #chapter-list .chapter-name {
+    display: block !important;
+    min-width: 0 !important;
+    color: inherit !important;
+    font-size: 11px !important;
+    font-weight: 550 !important;
+    line-height: 1.45 !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  #chapter-list .chapter-chevron {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #a0a5b3 !important;
+    font-size: 17px !important;
+    line-height: 1 !important;
+  }
+
+  #chapter-list .chapter-item.selected .chapter-chevron {
+    color: #6366f1 !important;
+  }
+
+  /* Custom scrollbar */
+  #chapter-list::-webkit-scrollbar {
+    width: 4px !important;
+  }
+
+  #chapter-list::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+
+  #chapter-list::-webkit-scrollbar-thumb {
+    background: #dedee9 !important;
+    border-radius: 10px !important;
+  }
+
+  #chapter-list::-webkit-scrollbar-thumb:hover {
+    background: #b9b8d5 !important;
+  }
+
+</style>

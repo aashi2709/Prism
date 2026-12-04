@@ -1,0 +1,138 @@
+experiment_id,timestamp,question_id,question,condition,user_id,target_concept,direct_mastery,effective_mastery,prerequisites,prerequisite_masteries,retrieved_chunk_ids,answer
+59968688-844e-433f-b3ca-e06196d78cc1,2026-12-04T09:00:29.787806+00:00,1,How can a quadratic equation be solved by factorisation?,generic_rag,891e0dee-536c-4732-b03e-fb75f36416fb,MATH-C4-FACTORIZATION,0.9753038454907642,0.9752532185914535,"[{""id"": ""MATH-C4-ROOTS"", ""code"": ""MATH-C4-ROOTS"", ""name"": ""Roots of a quadratic equation""}]",[0.9998961823035052],"[""NCERT-CHUNK-00035"", ""NCERT-CHUNK-00036"", ""NCERT-CHUNK-00026""]","To solve a quadratic equation by factorisation, follow these steps using the example from the NCERT context:  
+
+**Example**: Solve $ 2x^2 - 5x + 3 = 0 $ by factorisation.  
+
+1. **Split the middle term**:  
+   - Identify $ a = 2 $, $ b = -5 $, and $ c = 3 $.  
+   - Find two numbers whose product is $ a \times c = 2 \times 3 = 6 $ and whose sum is $ b = -5 $. These numbers are **-2** and **-3**.  
+   - Rewrite the equation:  
+     $$
+     2x^2 - 2x - 3x + 3 = 0
+     $$
+
+2. **Factor by grouping**:  
+   - Group the terms:  
+     $$
+     (2x^2 - 2x) - (3x - 3) = 0
+     $$  
+   - Factor out common terms:  
+     $$
+     2x(x - 1) - 3(x - 1) = 0
+     $$  
+   - Combine the factors:  
+     $$
+     (2x - 3)(x - 1) = 0
+     $$
+
+3. **Set each factor equal to zero**:  
+   - $ 2x - 3 = 0 $ ⟹ $ x = \frac{3}{2} $  
+   - $ x - 1 = 0 $ ⟹ $ x = 1 $  
+
+**Roots**: $ x = 1 $ and $ x = \frac{3}{2} $.  
+
+**Key Points**:  
+- Factorisation works by splitting the middle term into two parts that allow grouping and factoring.  
+- The roots of the quadratic equation are the values of $ x $ that make either factor zero.  
+- This method is effective only if the quadratic can be factored into two linear terms.  
+
+This approach aligns with the NCERT explanation, which emphasizes that the roots of the equation are the same as the zeroes of the quadratic polynomial."
+df01d7f4-9f13-4ed9-92a9-071e87c50685,2026-12-04T09:01:06.396151+00:00,1,How can a quadratic equation be solved by factorisation?,direct_mastery_rag,891e0dee-536c-4732-b03e-fb75f36416fb,MATH-C4-FACTORIZATION,0.9753038454907642,0.9752532185914535,"[{""id"": ""MATH-C4-ROOTS"", ""code"": ""MATH-C4-ROOTS"", ""name"": ""Roots of a quadratic equation""}]",[0.9998961823035052],"[""NCERT-CHUNK-00035"", ""NCERT-CHUNK-00036"", ""NCERT-CHUNK-00026""]","To solve a quadratic equation by factorisation, follow these steps:  
+1. **Express the equation in standard form**: $ ax^2 + bx + c = 0 $.  
+2. **Split the middle term** $ bx $ into two terms such that their product equals $ a \cdot c $ (the product of the leading coefficient and the constant term) and their sum equals $ b $. For example, in $ 2x^2 - 5x + 3 = 0 $, split $ -5x $ into $ -2x - 3x $ (since $ (-2x)(-3x) = 6x^2 = 2x^2 \cdot 3 $ and $ -2x - 3x = -5x $).  
+3. **Factor by grouping**: Group the terms into pairs and factor out common factors. For instance, $ 2x^2 - 2x - 3x + 3 = 2x(x - 1) - 3(x - 1) $.  
+4. **Write as a product of two binomials**: $ (2x - 3)(x - 1) = 0 $.  
+5. **Set each factor equal to zero**: Solve $ 2x - 3 = 0 $ and $ x - 1 = 0 $, yielding roots $ x = \frac{3}{2} $ and $ x = 1 $.  
+
+This method relies on the principle that if a polynomial equals zero, at least one of its factors must be zero. The roots are the values of $ x $ that satisfy the equation."
+7aedf7f2-41ef-4bd7-8baf-92a0fc4acff0,2026-12-04T09:01:33.419447+00:00,1,How can a quadratic equation be solved by factorisation?,prism,891e0dee-536c-4732-b03e-fb75f36416fb,MATH-C4-FACTORIZATION,0.9753038454907642,0.9752532185914535,"[{""id"": ""MATH-C4-ROOTS"", ""code"": ""MATH-C4-ROOTS"", ""name"": ""Roots of a quadratic equation""}]",[0.9998961823035052],"[""NCERT-CHUNK-00035"", ""NCERT-CHUNK-00036"", ""NCERT-CHUNK-00026""]","To solve a quadratic equation by factorisation, follow these steps:  
+1. **Express the equation** in standard form $ ax^2 + bx + c = 0 $.  
+2. **Split the middle term** $ bx $ into two terms such that their product equals $ a \cdot c $. For example, in $ 2x^2 - 5x + 3 = 0 $, split $ -5x $ into $ -2x - 3x $ (since $ (-2x) \times (-3x) = 6x^2 = 2x^2 \times 3 $).  
+3. **Group and factor** the terms:  
+   $$
+   2x^2 - 2x - 3x + 3 = 2x(x - 1) - 3(x - 1) = (2x - 3)(x - 1).
+   $$  
+4. **Set each factor equal to zero**:  
+   $$
+   2x - 3 = 0 \quad \text{or} \quad x - 1 = 0 \implies x = \frac{3}{2} \quad \text{or} \quad x = 1.
+   $$  
+The roots are the values of $ x $ that satisfy the equation. This method relies on splitting the middle term and factoring the polynomial into linear factors, leveraging the property that the product of factors equals zero if either factor is zero."
+933e3f08-5dd6-4b4a-98f5-9c05ea3c6582,2026-12-04T09:02:01.791736+00:00,2,Why do we equate each factor to zero when solving a quadratic equation?,generic_rag,891e0dee-536c-4732-b03e-fb75f36416fb,MATH-C4-FACTORIZATION,0.9753038454907642,0.9752532185914535,"[{""id"": ""MATH-C4-ROOTS"", ""code"": ""MATH-C4-ROOTS"", ""name"": ""Roots of a quadratic equation""}]",[0.9998961823035052],"[""NCERT-CHUNK-00035"", ""NCERT-CHUNK-00036"", ""NCERT-CHUNK-00037""]","When solving a quadratic equation by factorisation, we equate each factor to zero because of the **zero product property**. This property states that if the product of two expressions is zero (i.e., $ \text{Factor}_1 \times \text{Factor}_2 = 0 $), then **at least one of the factors must be zero**. 
+
+For example, consider the equation $ (2x - 3)(x - 1) = 0 $. Here, the product of the two factors equals zero. To find the solutions, we set each factor individually equal to zero:  
+1. $ 2x - 3 = 0 $ → $ x = \frac{3}{2} $,  
+2. $ x - 1 = 0 $ → $ x = 1 $.  
+
+This works because the quadratic polynomial $ ax^2 + bx + c $ can have **at most two roots** (as stated in the NCERT text). Factorising the polynomial breaks it into linear factors, and each factor corresponds to a root. Thus, solving $ \text{Factor}_1 = 0 $ and $ \text{Factor}_2 = 0 $ gives all possible solutions.  
+
+This method is demonstrated in the NCERT examples (e.g., Example 3 and 4), where factorisation leads to individual equations that are easy to solve."
+f5c94b0c-48f6-428e-aa33-342b3b62e972,2026-12-04T09:02:28.322989+00:00,2,Why do we equate each factor to zero when solving a quadratic equation?,direct_mastery_rag,891e0dee-536c-4732-b03e-fb75f36416fb,MATH-C4-FACTORIZATION,0.9753038454907642,0.9752532185914535,"[{""id"": ""MATH-C4-ROOTS"", ""code"": ""MATH-C4-ROOTS"", ""name"": ""Roots of a quadratic equation""}]",[0.9998961823035052],"[""NCERT-CHUNK-00035"", ""NCERT-CHUNK-00036"", ""NCERT-CHUNK-00037""]","When solving a quadratic equation by factorisation, we equate each factor to zero because **the product of two expressions equals zero only if at least one of the expressions is zero** (zero product property). This principle ensures that all possible solutions (roots) are captured. 
+
+For example, if a quadratic equation is factorised as $(2x - 3)(x - 1) = 0$, the equation holds true if **either** $2x - 3 = 0$ **or** $x - 1 = 0$. Solving each factor separately yields the roots of the original equation. This method works because the roots of the quadratic polynomial (zeroes) correspond exactly to the solutions of the equation $ax^2 + bx + c = 0$. Thus, equating each factor to zero systematically finds all roots, which are at most two for a quadratic equation."
+cd1cf18d-adce-4807-a85c-82f342e0dc47,2026-12-04T09:03:04.546270+00:00,2,Why do we equate each factor to zero when solving a quadratic equation?,prism,891e0dee-536c-4732-b03e-fb75f36416fb,MATH-C4-FACTORIZATION,0.9753038454907642,0.9752532185914535,"[{""id"": ""MATH-C4-ROOTS"", ""code"": ""MATH-C4-ROOTS"", ""name"": ""Roots of a quadratic equation""}]",[0.9998961823035052],"[""NCERT-CHUNK-00035"", ""NCERT-CHUNK-00036"", ""NCERT-CHUNK-00037""]","When solving a quadratic equation by factorisation, we equate each factor to zero because the **zero product property** states that if the product of two expressions equals zero, at least one of the expressions must be zero. 
+
+For example, if a quadratic equation is factored as $(2x - 3)(x - 1) = 0$, the solutions are found by setting each factor individually to zero:  
+- $2x - 3 = 0 \Rightarrow x = \frac{3}{2}$,  
+- $x - 1 = 0 \Rightarrow x = 1$.  
+
+This works because the roots of the quadratic equation (values of $x$ satisfying $ax^2 + bx + c = 0$) correspond to the **zeros of the quadratic polynomial**. Since a quadratic polynomial can have at most two zeros, each factor (linear term) contributes one root. Thus, equating each factor to zero ensures all possible solutions are identified."
+13eed5a5-faa9-496f-af14-a3ccb1202215,2026-12-04T09:03:59.872307+00:00,3,Solve x^2 - 5x + 6 = 0 using factorisation.,generic_rag,891e0dee-536c-4732-b03e-fb75f36416fb,MATH-C4-FACTORIZATION,0.9753038454907642,0.9752532185914535,"[{""id"": ""MATH-C4-ROOTS"", ""code"": ""MATH-C4-ROOTS"", ""name"": ""Roots of a quadratic equation""}]",[0.9998961823035052],"[""NCERT-CHUNK-00037"", ""NCERT-CHUNK-00036"", ""NCERT-CHUNK-00038""]","To solve the quadratic equation $ x^2 - 5x + 6 = 0 $ using factorisation, follow these steps:
+
+1. **Identify the coefficients**:  
+   The equation is in the form $ ax^2 + bx + c = 0 $, where $ a = 1 $, $ b = -5 $, and $ c = 6 $.
+
+2. **Find two numbers that multiply to $ c $ (6) and add to $ b $ (-5)**:  
+   The numbers are **-2** and **-3** because:  
+   $$
+   (-2) \times (-3) = 6 \quad \text{and} \quad (-2) + (-3) = -5
+   $$
+
+3. **Factorise the quadratic**:  
+   Split the middle term using the numbers found:  
+   $$
+   x^2 - 5x + 6 = x^2 - 2x - 3x + 6
+   $$  
+   Group and factor:  
+   $$
+   (x^2 - 2x) - (3x - 6) = x(x - 2) - 3(x - 2) = (x - 2)(x - 3)
+   $$
+
+4. **Set each factor equal to zero**:  
+   $$
+   (x - 2)(x - 3) = 0 \implies x - 2 = 0 \quad \text{or} \quad x - 3 = 0
+   $$  
+   Solving these gives:  
+   $$
+   x = 2 \quad \text{and} \quad x = 3
+   $$
+
+**Final Answer**: The roots of the equation are $ \boxed{2} $ and $ \boxed{3} $."
+e7fb98d5-b016-43b9-bd68-a1d784bab91d,2026-12-04T09:04:47.454864+00:00,3,Solve x^2 - 5x + 6 = 0 using factorisation.,direct_mastery_rag,891e0dee-536c-4732-b03e-fb75f36416fb,MATH-C4-FACTORIZATION,0.9753038454907642,0.9752532185914535,"[{""id"": ""MATH-C4-ROOTS"", ""code"": ""MATH-C4-ROOTS"", ""name"": ""Roots of a quadratic equation""}]",[0.9998961823035052],"[""NCERT-CHUNK-00037"", ""NCERT-CHUNK-00036"", ""NCERT-CHUNK-00038""]","To solve $ x^2 - 5x + 6 = 0 $ by factorisation:  
+1. **Split the middle term**: Find two numbers that multiply to $ 1 \times 6 = 6 $ and add to $-5$. These are $-2$ and $-3$.  
+   Rewrite the equation: $ x^2 - 2x - 3x + 6 = 0 $.  
+2. **Group and factor**:  
+   $ (x^2 - 2x) - (3x - 6) = 0 $  
+   $ x(x - 2) - 3(x - 2) = 0 $.  
+3. **Factor out the common binomial**:  
+   $ (x - 2)(x - 3) = 0 $.  
+4. **Solve each factor**:  
+   $ x - 2 = 0 $ ⟹ $ x = 2 $,  
+   $ x - 3 = 0 $ ⟹ $ x = 3 $.  
+
+**Roots**: $ x = 2 $ and $ x = 3 $.  
+Verification: Substituting both values into the original equation confirms they satisfy $ x^2 - 5x + 6 = 0 $."
+dd9a6e75-531b-4215-b6f4-0330db938c77,2026-12-04T09:05:34.483118+00:00,3,Solve x^2 - 5x + 6 = 0 using factorisation.,prism,891e0dee-536c-4732-b03e-fb75f36416fb,MATH-C4-FACTORIZATION,0.9753038454907642,0.9752532185914535,"[{""id"": ""MATH-C4-ROOTS"", ""code"": ""MATH-C4-ROOTS"", ""name"": ""Roots of a quadratic equation""}]",[0.9998961823035052],"[""NCERT-CHUNK-00037"", ""NCERT-CHUNK-00036"", ""NCERT-CHUNK-00038""]","To solve $ x^2 - 5x + 6 = 0 $ by factorisation:  
+1. **Identify factors of 6 (constant term) that add to -5 (coefficient of x):**  
+   The numbers **-2** and **-3** satisfy:  
+   $ (-2) \times (-3) = 6 $ and $ (-2) + (-3) = -5 $.  
+
+2. **Factorise the quadratic:**  
+   $ x^2 - 5x + 6 = (x - 2)(x - 3) $.  
+
+3. **Set each factor to zero:**  
+   - $ x - 2 = 0 \Rightarrow x = 2 $  
+   - $ x - 3 = 0 \Rightarrow x = 3 $  
+
+**Roots:** $ x = 2 $ and $ x = 3 $.  
+
+This matches the original equation when expanded: $ (x - 2)(x - 3) = x^2 - 5x + 6 $."

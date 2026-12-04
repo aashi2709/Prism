@@ -24,8 +24,10 @@ from app.practice.service import (
     submit_practice_answer,
     get_concept_mastery,
 )
-
-from app.dashboard.service import get_dashboard_data
+from app.dashboard.service import (
+    get_dashboard_data,
+    get_practice_curriculum,
+)
 
 
 router = APIRouter()
@@ -80,6 +82,20 @@ def submit_assessment(request: AssessmentRequest):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+# Keep this static curriculum route BEFORE dynamic practice routes.
+@router.get("/practice/curriculum/{user_id}")
+def practice_curriculum(user_id: str):
+    try:
+        parsed_user_id = uuid.UUID(user_id)
+        return get_practice_curriculum(parsed_user_id)
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc),
+        ) from exc
+
+
 @router.get(
     "/practice/{concept_code}",
     response_model=list[PracticeQuestionResponse],
@@ -124,6 +140,7 @@ def practice_submit(request: PracticeSubmissionRequest):
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+
 @router.get(
     "/practice/{concept_code}/mastery/{user_id}",
     response_model=ConceptMasteryResponse,
@@ -142,6 +159,7 @@ def practice_concept_mastery(concept_code: str, user_id: str):
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
+
 @router.get(
     "/dashboard/{user_id}",
     response_model=DashboardResponse,
@@ -156,6 +174,7 @@ def dashboard(user_id: str):
 
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
 
 @router.get(
     "/recommendations/{user_id}",

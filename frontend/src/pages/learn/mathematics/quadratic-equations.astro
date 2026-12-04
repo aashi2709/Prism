@@ -1,0 +1,911 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+---
+
+<Layout title="PRISM | Mathematics Tutor">
+  <div class="prism-page">
+    <header class="topbar">
+      <div class="nav-left">
+        <a href="/dashboard" class="brand">
+          <span class="brand-mark">P</span>
+          <span>PRISM</span>
+        </a>
+        <span class="nav-divider"></span>
+        <div class="course-label">
+          <span>MATHEMATICS</span>
+          <strong id="nav-chapter">Chapter 4 · Quadratic Equations</strong>
+        </div>
+      </div>
+      <div class="nav-right">
+        <span class="class-pill">Class 10</span>
+        <span class="avatar">A</span>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <div class="breadcrumb">
+        <a href="/dashboard">Dashboard</a>
+        <span>/</span>
+        <a href="/library/mathematics">Mathematics Library</a>
+        <span>/</span>
+        <strong id="breadcrumb-chapter">Quadratic Equations</strong>
+      </div>
+
+      <div class="page-heading">
+        <div>
+          <div class="chapter-kicker" id="chapter-kicker">MATHEMATICS · CHAPTER 4</div>
+          <h1 id="chapter-title">Quadratic Equations</h1>
+          <p>Learn with explanations adapted to your current concept mastery.</p>
+        </div>
+        <div class="heading-actions">
+          <a href="/practice/mathematics" class="practice-link">Practice Centre →</a>
+          <a href="/library/mathematics" class="back-link">← Back to library</a>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <section class="textbook-card">
+          <div class="textbook-header">
+            <div>
+              <span class="eyebrow">NCERT TEXTBOOK</span>
+              <h2 id="textbook-title">Chapter 4 · Quadratic Equations</h2>
+              <p>Read your textbook alongside your personalized tutor.</p>
+            </div>
+            <a id="textbook-new-tab" href="/textbooks/mathematics/jemh104.pdf"
+               target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe id="textbook-frame"
+              src="/textbooks/mathematics/jemh104.pdf#toolbar=1&navpanes=0"
+              title="NCERT Mathematics Chapter 4 textbook"
+              loading="lazy"></iframe>
+          </div>
+          <div class="textbook-footer">
+            NCERT Class 10 Mathematics · Use the PDF toolbar to navigate pages
+          </div>
+        </section>
+
+        <section class="tutor-card">
+          <div class="tutor-header">
+            <div class="tutor-identity">
+              <div class="tutor-avatar">P<span></span></div>
+              <div>
+                <strong>PRISM Tutor</strong>
+                <small>NCERT-based learning assistant</small>
+              </div>
+            </div>
+            <div id="status" class="status"><i></i> Ready</div>
+          </div>
+
+          <div id="messages" class="messages">
+            <div class="message tutor-message">
+              <div class="message-avatar">P</div>
+              <div class="message-content">
+                <span class="message-label">PRISM TUTOR</span>
+                <div class="bubble tutor-bubble" id="welcome-message">
+                  Welcome back. Let's work through Quadratic Equations at a level suited to your current mastery.
+                </div>
+              </div>
+            </div>
+
+            <div class="concept-selector">
+              <label for="concept-select">LEARNING CONCEPT</label>
+              <select id="concept-select"></select>
+              <p>Choose the concept you want PRISM to help you understand.</p>
+            </div>
+
+            <div class="starter">
+              <span>TRY ASKING</span>
+              <button id="starter-question" type="button">
+                How can a quadratic equation be solved by factorisation?
+                <b>↗</b>
+              </button>
+            </div>
+          </div>
+
+          <div id="error" class="error hidden"></div>
+
+          <div class="composer">
+            <form id="chat-form">
+              <textarea
+                id="question"
+                rows="1"
+                placeholder="Ask PRISM about this concept..."
+              ></textarea>
+              <button id="send-button" type="submit" aria-label="Send question">↑</button>
+            </form>
+            <div class="composer-footer">
+              <span>NCERT-grounded response</span>
+              <span>PRISM adapts to your mastery</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="side-card mastery-card">
+            <div class="card-heading">
+              <div>
+                <span class="eyebrow">LEARNER STATE</span>
+                <h2>Your mastery</h2>
+              </div>
+              <span class="live-pill"><i></i> Live</span>
+            </div>
+
+            <div class="mastery-display">
+              <div class="mastery-ring" id="mastery-ring">
+                <div>
+                  <strong id="effective-mastery">--</strong>
+                  <span>EFFECTIVE</span>
+                </div>
+              </div>
+              <div class="mastery-stats">
+                <div>
+                  <span>Selected concept</span>
+                  <strong id="mastery-concept">Not tested</strong>
+                </div>
+                <div>
+                  <span>Effective mastery</span>
+                  <strong id="effective-percent">--</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="mastery-note">
+              Effective mastery combines direct mastery with prerequisite knowledge. It updates when PRISM processes your question.
+            </div>
+          </section>
+
+          <section class="side-card">
+            <div class="card-heading">
+              <div>
+                <span class="eyebrow">KNOWLEDGE GRAPH</span>
+                <h2>Current learning focus</h2>
+              </div>
+            </div>
+            <div class="focus-box">
+              <span class="focus-number">01</span>
+              <div>
+                <strong id="focus-concept">Solving quadratic equations by factorisation</strong>
+                <span>Selected learning concept</span>
+              </div>
+            </div>
+            <p class="side-description">
+              PRISM uses the selected concept to retrieve learner mastery and personalize the explanation.
+            </p>
+          </section>
+
+          <section class="side-card adaptation-card">
+            <div class="adaptation-heading">
+              <div class="spark">✦</div>
+              <div>
+                <span class="eyebrow">PRISM ADAPTATION</span>
+                <h2>Why this lesson looks this way</h2>
+              </div>
+            </div>
+            <div class="adaptation-grid">
+              <div>
+                <span>LANGUAGE</span>
+                <strong id="language-level">Waiting</strong>
+              </div>
+              <div>
+                <span>COVERAGE</span>
+                <strong id="coverage-level">Waiting</strong>
+              </div>
+            </div>
+            <p>PRISM adapts explanation style and depth using your prerequisite-aware effective mastery.</p>
+          </section>
+
+          <section class="research-card">
+            <span class="research-label">RESEARCH POC</span>
+            <h2>See the personalization logic</h2>
+            <p>Compare learners with the same direct mastery but different prerequisite knowledge.</p>
+            <button id="compare-button" type="button">
+              Compare learner states <span>→</span>
+            </button>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <div id="research-modal" class="modal hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div>
+            <span class="chapter-kicker">RESEARCH POC</span>
+            <h2>Same target. Different learner state.</h2>
+            <p>
+              This controlled comparison keeps direct mastery fixed at 60%.
+              Prerequisite mastery changes effective mastery and instructional adaptation.
+            </p>
+          </div>
+          <button id="close-modal" class="close-button" type="button">×</button>
+        </div>
+
+        <div class="learner-grid">
+          <div class="learner">
+            <span>LEARNER A</span>
+            <small>Prerequisite mastery</small>
+            <strong>0%</strong>
+            <hr />
+            <small>Effective mastery</small>
+            <b>30%</b>
+            <p>Foundational<br />High coverage</p>
+          </div>
+          <div class="learner">
+            <span>LEARNER B</span>
+            <small>Prerequisite mastery</small>
+            <strong>50%</strong>
+            <hr />
+            <small>Effective mastery</small>
+            <b>45%</b>
+            <p>Intermediate<br />Moderate coverage</p>
+          </div>
+          <div class="learner selected">
+            <span>LEARNER C</span>
+            <small>Prerequisite mastery</small>
+            <strong>90%</strong>
+            <hr />
+            <small>Effective mastery</small>
+            <b>57%</b>
+            <p>Intermediate<br />Moderate coverage</p>
+          </div>
+        </div>
+
+        <div class="modal-note">
+          Retrieval remains constant across learner states. Only the generation instructions change.
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import katex from "katex";
+  import { marked } from "marked";
+  import "katex/dist/katex.min.css";
+  import { answerQuestion } from "../../../lib/api";
+
+  const USER_ID = "891e0dee-536c-4732-b03e-fb75f36416fb";
+
+  type Concept = {
+    id: string;
+    name: string;
+    starter: string;
+  };
+
+  type Chapter = {
+    number: number;
+    title: string;
+    concepts: Concept[];
+  };
+
+  const chapters: Record<number, Chapter> = {
+    3: {
+      number: 3,
+      title: "Pair of Linear Equations in Two Variables",
+      concepts: [
+        {
+          id: "MATH-C3-GRAPHICAL-SOLUTION",
+          name: "Graphical solution of a pair of linear equations",
+          starter: "How can we solve a pair of linear equations graphically?"
+        },
+        {
+          id: "MATH-C3-CONSISTENCY",
+          name: "Consistency and number of solutions",
+          starter: "How can we determine whether a pair of linear equations has one, no or infinitely many solutions?"
+        },
+        {
+          id: "MATH-C3-SUBSTITUTION",
+          name: "Substitution method",
+          starter: "Explain the substitution method for solving a pair of linear equations."
+        },
+        {
+          id: "MATH-C3-ELIMINATION",
+          name: "Elimination method",
+          starter: "How does the elimination method solve a pair of linear equations?"
+        },
+        {
+          id: "MATH-C3-SITUATIONAL-PROBLEMS",
+          name: "Situational problems using pairs of linear equations",
+          starter: "How can we form a pair of linear equations from a word problem?"
+        }
+      ]
+    },
+
+    4: {
+      number: 4,
+      title: "Quadratic Equations",
+      concepts: [
+        {
+          id: "MATH-C4-QUADRATIC-FORM",
+          name: "Standard form of a quadratic equation",
+          starter: "What is the standard form of a quadratic equation?"
+        },
+        {
+          id: "MATH-C4-ROOTS",
+          name: "Roots of a quadratic equation",
+          starter: "What are the roots of a quadratic equation?"
+        },
+        {
+          id: "MATH-C4-FACTORIZATION",
+          name: "Solving quadratic equations by factorisation",
+          starter: "How can a quadratic equation be solved by factorisation?"
+        },
+        {
+          id: "MATH-C4-QUADRATIC-FORMULA",
+          name: "Quadratic formula",
+          starter: "How do we use the quadratic formula to solve an equation?"
+        },
+        {
+          id: "MATH-C4-DISCRIMINANT",
+          name: "Discriminant and nature of roots",
+          starter: "How does the discriminant tell us the nature of the roots?"
+        },
+        {
+          id: "MATH-C4-SITUATIONAL-PROBLEMS",
+          name: "Situational problems using quadratic equations",
+          starter: "How can we convert a word problem into a quadratic equation?"
+        }
+      ]
+    },
+
+    7: {
+      number: 7,
+      title: "Coordinate Geometry",
+      concepts: [
+        {
+          id: "MATH-C7-COORDINATES",
+          name: "Coordinate geometry fundamentals",
+          starter: "How do coordinates represent the position of a point on a plane?"
+        },
+        {
+          id: "MATH-C7-DISTANCE-FORMULA",
+          name: "Distance formula",
+          starter: "How do we calculate the distance between two points?"
+        },
+        {
+          id: "MATH-C7-SECTION-FORMULA",
+          name: "Section formula",
+          starter: "How does the section formula find a point dividing a line segment?"
+        }
+      ]
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const requestedChapter = Number(params.get("chapter") || 4);
+  const chapter = chapters[requestedChapter] || chapters[4];
+
+  const form = document.querySelector<HTMLFormElement>("#chat-form");
+  const input = document.querySelector<HTMLTextAreaElement>("#question");
+  const messages = document.querySelector<HTMLElement>("#messages");
+  const sendButton = document.querySelector<HTMLButtonElement>("#send-button");
+  const status = document.querySelector<HTMLElement>("#status");
+  const errorBox = document.querySelector<HTMLElement>("#error");
+
+  const conceptSelect = document.querySelector<HTMLSelectElement>("#concept-select");
+  const starterButton = document.querySelector<HTMLButtonElement>("#starter-question");
+
+  const effectiveMastery = document.querySelector<HTMLElement>("#effective-mastery");
+  const effectivePercent = document.querySelector<HTMLElement>("#effective-percent");
+  const masteryRing = document.querySelector<HTMLElement>("#mastery-ring");
+  const masteryConcept = document.querySelector<HTMLElement>("#mastery-concept");
+  const focusConcept = document.querySelector<HTMLElement>("#focus-concept");
+  const languageLevel = document.querySelector<HTMLElement>("#language-level");
+  const coverageLevel = document.querySelector<HTMLElement>("#coverage-level");
+
+  let selectedConcept = chapter.concepts[0];
+  let isSending = false;
+
+  function updateChapterInterface() {
+    const chapterLabel = `Chapter ${chapter.number} · ${chapter.title}`;
+    document.title = `PRISM | ${chapter.title}`;
+
+    const navChapter = document.querySelector("#nav-chapter");
+    const breadcrumb = document.querySelector("#breadcrumb-chapter");
+    const kicker = document.querySelector("#chapter-kicker");
+    const title = document.querySelector("#chapter-title");
+    const welcome = document.querySelector("#welcome-message");
+    const textbookFrame = document.querySelector<HTMLIFrameElement>("#textbook-frame");
+    const textbookTitle = document.querySelector<HTMLElement>("#textbook-title");
+    const textbookNewTab = document.querySelector<HTMLAnchorElement>("#textbook-new-tab");
+
+    // Keep the embedded NCERT textbook synchronized with the selected tutor chapter.
+    const textbookPath = `/textbooks/mathematics/jemh1${String(chapter.number).padStart(2, "0")}.pdf`;
+
+    if (textbookFrame) textbookFrame.src = `${textbookPath}#toolbar=1&navpanes=0`;
+    if (textbookNewTab) textbookNewTab.href = textbookPath;
+    if (textbookTitle) textbookTitle.textContent = `Chapter ${chapter.number} · ${chapter.title}`;
+
+    if (navChapter) navChapter.textContent = chapterLabel;
+    if (breadcrumb) breadcrumb.textContent = chapter.title;
+    if (kicker) kicker.textContent = `MATHEMATICS · CHAPTER ${chapter.number}`;
+    if (title) title.textContent = chapter.title;
+
+    if (welcome) {
+      welcome.textContent =
+        `Welcome back. Let's work through ${chapter.title} at a level suited to your current mastery.`;
+    }
+  }
+
+  function populateConcepts() {
+    if (!conceptSelect) return;
+
+    conceptSelect.innerHTML = "";
+
+    chapter.concepts.forEach((concept) => {
+      const option = document.createElement("option");
+      option.value = concept.id;
+      option.textContent = concept.name;
+      conceptSelect.appendChild(option);
+    });
+
+    selectedConcept = chapter.concepts[0];
+    conceptSelect.value = selectedConcept.id;
+    updateSelectedConcept();
+  }
+
+  function updateSelectedConcept() {
+    if (!conceptSelect || isSending) return;
+
+    const concept = chapter.concepts.find(
+      (item) => item.id === conceptSelect.value
+    );
+
+    if (!concept) return;
+
+    selectedConcept = concept;
+
+    if (starterButton) {
+      starterButton.innerHTML = `${concept.starter} <b>↗</b>`;
+      starterButton.disabled = false;
+      starterButton.closest(".starter")?.classList.remove("hidden");
+    }
+
+    if (masteryConcept) masteryConcept.textContent = "Not tested";
+    if (focusConcept) focusConcept.textContent = concept.name;
+    if (effectiveMastery) effectiveMastery.textContent = "--";
+    if (effectivePercent) effectivePercent.textContent = "--";
+    if (languageLevel) languageLevel.textContent = "Waiting";
+    if (coverageLevel) coverageLevel.textContent = "Waiting";
+
+    if (masteryRing) {
+      masteryRing.style.background =
+        "conic-gradient(#6366f1 0deg 0deg, #ececf1 0deg 360deg)";
+    }
+  }
+
+  function addMessage(text: string, role: "student" | "tutor") {
+    if (!messages) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.className =
+      role === "student"
+        ? "message student-message"
+        : "message tutor-message";
+
+    if (role === "tutor") {
+      const avatar = document.createElement("div");
+      avatar.className = "message-avatar";
+      avatar.textContent = "P";
+      wrapper.appendChild(avatar);
+    }
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    if (role === "tutor") {
+      const label = document.createElement("span");
+      label.className = "message-label";
+      label.textContent = "PRISM TUTOR";
+      content.appendChild(label);
+    }
+
+    const bubble = document.createElement("div");
+    bubble.className =
+      role === "student"
+        ? "bubble student-bubble"
+        : "bubble tutor-bubble";
+
+    if (role === "tutor") {
+      bubble.innerHTML = marked.parse(text) as string;
+
+      bubble.innerHTML = bubble.innerHTML.replace(
+        /\\?\$\$([\s\S]*?)\$\$/g,
+        (_, expression) =>
+          katex.renderToString(expression.trim(), {
+            displayMode: true,
+            throwOnError: false
+          })
+      );
+
+      bubble.innerHTML = bubble.innerHTML.replace(
+        /\$([^$\n]+)\$/g,
+        (_, expression) =>
+          katex.renderToString(expression.trim(), {
+            displayMode: false,
+            throwOnError: false
+          })
+      );
+    } else {
+      bubble.textContent = text;
+    }
+
+    content.appendChild(bubble);
+    wrapper.appendChild(content);
+    messages.appendChild(wrapper);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function updateAdaptation(result: {
+    effective_mastery: number;
+    language_level: string;
+    coverage_level: string;
+  }) {
+    const percentage = Math.round(result.effective_mastery * 100);
+
+    if (effectiveMastery) effectiveMastery.textContent = `${percentage}%`;
+    if (effectivePercent) effectivePercent.textContent = `${percentage}%`;
+    if (masteryConcept) masteryConcept.textContent = "Updated";
+    if (languageLevel) languageLevel.textContent = result.language_level;
+    if (coverageLevel) coverageLevel.textContent = result.coverage_level;
+
+    if (masteryRing) {
+      const degrees = percentage * 3.6;
+      masteryRing.style.background =
+        `conic-gradient(#6366f1 0deg ${degrees}deg, #ececf1 ${degrees}deg 360deg)`;
+    }
+  }
+
+  async function sendQuestion(question: string) {
+    if (!question || !selectedConcept || isSending) return;
+
+    isSending = true;
+    errorBox?.classList.add("hidden");
+
+    // Add the student's message once, then show the same question in the composer
+    // while the tutor is generating its response.
+    addMessage(question, "student");
+
+    if (input) {
+      input.value = question;
+      input.disabled = true;
+    }
+
+    if (conceptSelect) conceptSelect.disabled = true;
+
+    if (starterButton) starterButton.disabled = true;
+
+    if (sendButton) {
+      sendButton.disabled = true;
+      sendButton.textContent = "...";
+    }
+
+    if (status) {
+      status.innerHTML = '<i class="thinking-dot"></i> Thinking';
+    }
+
+    try {
+      const result = await answerQuestion({
+        user_id: USER_ID,
+        target_concept_id: selectedConcept.id,
+        question
+      });
+
+      addMessage(result.answer, "tutor");
+      updateAdaptation(result);
+
+      if (status) status.innerHTML = "<i></i> Ready";
+    } catch (error) {
+      console.error(error);
+
+      if (errorBox) {
+        errorBox.textContent =
+          "PRISM could not reach the learning engine. Check that FastAPI is running on localhost:8000 and inspect the backend error.";
+        errorBox.classList.remove("hidden");
+      }
+
+      if (status) {
+        status.innerHTML = '<i class="offline-dot"></i> Offline';
+      }
+    } finally {
+      isSending = false;
+
+      if (input) {
+        input.value = "";
+        input.disabled = false;
+        input.focus();
+      }
+
+      if (conceptSelect) conceptSelect.disabled = false;
+
+      if (sendButton) {
+        sendButton.disabled = false;
+        sendButton.textContent = "↑";
+      }
+
+      if (starterButton) {
+        starterButton.disabled = false;
+      }
+    }
+  }
+
+  updateChapterInterface();
+  populateConcepts();
+
+  conceptSelect?.addEventListener("change", updateSelectedConcept);
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const question = input?.value.trim();
+    if (question) sendQuestion(question);
+  });
+
+  starterButton?.addEventListener("click", () => {
+    if (!input || !selectedConcept || isSending) return;
+
+    // Put the suggested prompt into the actual composer.
+    input.value = selectedConcept.starter;
+    input.focus();
+
+    // Submit it through exactly the same path as a manually typed question.
+    sendQuestion(input.value.trim());
+  });
+
+  const compareButton = document.querySelector("#compare-button");
+  const modal = document.querySelector("#research-modal");
+  const closeModal = document.querySelector("#close-modal");
+
+  compareButton?.addEventListener("click", () => {
+    modal?.classList.remove("hidden");
+  });
+
+  closeModal?.addEventListener("click", () => {
+    modal?.classList.add("hidden");
+  });
+
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      modal.classList.add("hidden");
+    }
+  });
+</script>
+
+<style>
+  * { box-sizing: border-box; }
+
+  .prism-page {
+    min-height: 100vh;
+    background: #f6f7fa;
+    color: #171923;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .topbar {
+    height: 68px;
+    border-bottom: 1px solid #e7e8ed;
+    background: rgba(255,255,255,.96);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 38px;
+  }
+
+  .nav-left, .nav-right, .brand, .tutor-identity, .card-heading, .adaptation-heading {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-left { gap: 28px; }
+  .brand { gap: 11px; color: #171923; text-decoration: none; font-size: 18px; font-weight: 700; }
+  .brand-mark { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #171923; color: white; font-size: 13px; }
+  .nav-divider { width: 1px; height: 28px; background: #e5e6eb; }
+  .course-label { display: flex; flex-direction: column; gap: 2px; }
+  .course-label span { color: #9aa0af; font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+  .course-label strong { color: #454a59; font-size: 12px; font-weight: 600; }
+  .nav-right { gap: 12px; }
+  .class-pill { padding: 7px 12px; border-radius: 999px; background: #f2f2f6; color: #606675; font-size: 11px; font-weight: 600; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #e9e8fa; color: #5959a9; font-size: 12px; font-weight: 700; }
+
+  .page-container { width: min(1420px, calc(100% - 48px)); margin: 0 auto; padding: 25px 0 45px; }
+  .breadcrumb { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; color: #a0a5b2; font-size: 12px; }
+  .breadcrumb a { color: inherit; text-decoration: none; }
+  .breadcrumb a:hover { color: #555a67; }
+  .breadcrumb strong { color: #626775; font-weight: 600; }
+  .page-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 22px; }
+  .heading-actions { display: flex; align-items: center; gap: 18px; }
+  .practice-link { color: #6366f1; text-decoration: none; font-size: 11px; font-weight: 700; }
+  .practice-link:hover { color: #4547c8; }
+  .chapter-kicker { margin-bottom: 5px; color: #6366f1; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+  .page-heading h1 { margin: 0; font-size: 30px; line-height: 1.1; letter-spacing: -.035em; font-weight: 700; }
+  .page-heading p { margin: 6px 0 0; color: #747b8c; font-size: 13px; }
+  .back-link { color: #6c7280; text-decoration: none; font-size: 11px; font-weight: 600; }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr) 300px;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .textbook-card {
+    min-width: 0;
+    min-height: 760px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e2e3e8;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 10px 35px rgba(23,25,35,.045);
+  }
+
+  .textbook-header {
+    min-height: 112px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    border-bottom: 1px solid #eeeeF1;
+  }
+
+  .textbook-header h2 { margin: 5px 0; color: #252938; font-size: 15px; line-height: 1.35; }
+  .textbook-header p { margin: 0; color: #85899a; font-size: 11px; line-height: 1.5; }
+  .textbook-header a { color: #6366f1; font-size: 11px; font-weight: 700; text-decoration: none; }
+  .textbook-header a:hover { color: #4547c8; }
+
+  .pdf-frame-wrap { flex: 1; min-height: 620px; background: #303030; }
+  .pdf-frame-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 620px;
+    border: 0;
+    background: #303030;
+  }
+
+  .textbook-footer {
+    padding: 12px;
+    color: #969ba8;
+    font-size: 9px;
+    line-height: 1.5;
+    border-top: 1px solid #eeeeF1;
+  }
+
+  .tutor-card { min-height: 690px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e2e3e8; border-radius: 22px; background: white; box-shadow: 0 10px 35px rgba(23,25,35,.045); }
+  .tutor-header { min-height: 70px; padding: 0 24px; border-bottom: 1px solid #eeeeF1; display: flex; align-items: center; justify-content: space-between; }
+  .tutor-identity { gap: 11px; }
+  .tutor-avatar { position: relative; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 11px; background: #171923; color: white; font-size: 12px; font-weight: 700; }
+  .tutor-avatar span { position: absolute; right: -2px; bottom: -2px; width: 9px; height: 9px; border: 2px solid white; border-radius: 50%; background: #31b76b; }
+  .tutor-identity strong { display: block; font-size: 13px; }
+  .tutor-identity small { display: block; margin-top: 2px; color: #9ba0ae; font-size: 10px; }
+  .status { display: flex; align-items: center; gap: 7px; color: #8c92a1; font-size: 11px; font-weight: 600; }
+  .status i { width: 6px; height: 6px; border-radius: 50%; background: #34b76b; }
+  .thinking-dot { background: #6366f1 !important; animation: pulse 1s infinite; }
+  .offline-dot { background: #ef5b68 !important; }
+  @keyframes pulse { 50% { opacity: .3; } }
+
+  .messages { flex: 1; overflow-y: auto; padding: 34px 32px; }
+  .message { display: flex; gap: 11px; margin-bottom: 30px; }
+  .message-avatar { width: 29px; height: 29px; flex: 0 0 29px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: #171923; color: white; font-size: 9px; font-weight: 700; }
+  .message-content { max-width: 700px; }
+  .message-label { display: block; margin-bottom: 6px; color: #a0a5b1; font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+  .bubble { padding: 13px 16px; border-radius: 15px; font-size: 14px; line-height: 1.65; }
+  .tutor-bubble { border-top-left-radius: 5px; background: #f3f3f6; color: #4b5160; }
+  .student-message { justify-content: flex-end; }
+  .student-message .message-content { max-width: 600px; }
+  .student-bubble { border-bottom-right-radius: 5px; background: #171923; color: white; }
+
+  .concept-selector { padding: 14px 16px; margin: 0 0 22px 40px; background: #f8f8fc; border: 1px solid #e8e8f2; border-radius: 12px; }
+  .concept-selector label { display: block; margin-bottom: 8px; color: #777b91; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+  .concept-selector select { width: 100%; padding: 11px 12px; border: 1px solid #dedfee; border-radius: 8px; background: white; color: #25263a; font: inherit; font-size: 13px; outline: none; }
+  .concept-selector select:focus { border-color: #7771e9; }
+  .concept-selector p { margin: 8px 0 0; color: #85899a; font-size: 11px; }
+
+  .starter { margin-left: 40px; }
+  .starter > span { display: block; margin-bottom: 7px; color: #a0a5b1; font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+  .starter button { padding: 11px 14px; border: 1px solid #e4e5e9; border-radius: 13px; background: white; color: #5a6070; cursor: pointer; font: inherit; font-size: 13px; text-align: left; transition: .15s ease; }
+  .starter button:hover { border-color: #c8c8f8; color: #171923; box-shadow: 0 4px 15px rgba(23,25,35,.05); }
+  .starter button b { margin-left: 12px; color: #6366f1; }
+
+  .composer { padding: 16px 20px 13px; border-top: 1px solid #eeeeF1; }
+  .composer form { position: relative; }
+  .composer textarea { width: 100%; min-height: 54px; padding: 16px 56px 13px 15px; resize: vertical; outline: none; border: 1px solid #dedfe5; border-radius: 15px; background: #fafafd; color: #333846; font: inherit; font-size: 12px; }
+  .composer textarea:focus { border-color: #bdbdf3; background: white; box-shadow: 0 0 0 4px rgba(99,102,241,.055); }
+  .composer textarea::placeholder { color: #a4a9b5; }
+  .composer button { position: absolute; right: 8px; bottom: 8px; width: 38px; height: 38px; border: 0; border-radius: 11px; background: #171923; color: white; cursor: pointer; font-size: 16px; }
+  .composer button:disabled { opacity: .45; cursor: default; }
+  .composer-footer { display: flex; justify-content: space-between; padding: 7px 2px 0; color: #adb1bc; font-size: 9px; }
+
+  .sidebar { display: flex; flex-direction: column; gap: 14px; }
+  .side-card { padding: 19px; border: 1px solid #e2e3e8; border-radius: 19px; background: white; box-shadow: 0 7px 25px rgba(23,25,35,.035); }
+  .card-heading { justify-content: space-between; margin-bottom: 17px; }
+  .eyebrow { display: block; color: #9ca2b0; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
+  .card-heading h2 { margin: 4px 0 0; font-size: 14px; }
+  .live-pill { display: flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; background: #f1f0ff; color: #6366f1; font-size: 9px; font-weight: 700; }
+  .live-pill i { width: 5px; height: 5px; border-radius: 50%; background: #6366f1; }
+  .mastery-display { display: flex; align-items: center; gap: 17px; }
+  .mastery-ring { width: 92px; height: 92px; flex: 0 0 92px; padding: 5px; border-radius: 50%; background: conic-gradient(#6366f1 0deg 0deg, #ececf1 0deg 360deg); }
+  .mastery-ring > div { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: white; }
+  .mastery-ring strong { font-size: 21px; letter-spacing: -.04em; }
+  .mastery-ring span { margin-top: 2px; color: #a0a5b1; font-size: 7px; font-weight: 700; letter-spacing: .1em; }
+  .mastery-stats { flex: 1; min-width: 0; }
+  .mastery-stats div { display: flex; flex-direction: column; gap: 4px; padding: 7px 0; border-bottom: 1px solid #f0f0f3; font-size: 10px; }
+  .mastery-stats span { color: #8d93a1; }
+  .mastery-stats strong { color: #383d4a; overflow-wrap: anywhere; }
+  .mastery-note { margin-top: 15px; padding: 10px 11px; border-radius: 10px; background: #f7f7f9; color: #8b909d; font-size: 9px; line-height: 1.55; }
+
+  .focus-box { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid #dcdcff; border-radius: 11px; background: #f8f7ff; }
+  .focus-number { width: 29px; height: 29px; flex: 0 0 29px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #171923; color: white; font-size: 9px; font-weight: 700; }
+  .focus-box strong { display: block; color: #505665; font-size: 10px; line-height: 1.5; }
+  .focus-box span { display: block; margin-top: 4px; color: #a0a5b1; font-size: 8px; }
+  .side-description { margin: 12px 0 0; color: #8b909d; font-size: 9px; line-height: 1.55; }
+
+  .adaptation-card { border-color: #dedeff; background: #faf9ff; }
+  .adaptation-heading { gap: 10px; margin-bottom: 14px; }
+  .spark { width: 31px; height: 31px; flex: 0 0 31px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: #171923; color: white; font-size: 12px; }
+  .adaptation-heading h2 { margin: 3px 0 0; font-size: 12px; }
+  .adaptation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .adaptation-grid div { padding: 11px; border: 1px solid #e6e5f4; border-radius: 11px; background: white; }
+  .adaptation-grid span { display: block; color: #a0a5b1; font-size: 7px; font-weight: 700; letter-spacing: .1em; }
+  .adaptation-grid strong { display: block; margin-top: 4px; font-size: 12px; }
+  .adaptation-card p { margin: 10px 0 0; color: #8b909d; font-size: 9px; line-height: 1.55; }
+
+  .research-card { padding: 19px; border-radius: 19px; background: #171923; color: white; }
+  .research-label { display: inline-block; padding: 5px 7px; border-radius: 6px; background: rgba(255,255,255,.08); color: #858b99; font-size: 7px; font-weight: 700; letter-spacing: .1em; }
+  .research-card h2 { margin: 13px 0 5px; font-size: 13px; }
+  .research-card p { margin: 0; color: #8f94a1; font-size: 9px; line-height: 1.55; }
+  .research-card button { width: 100%; margin-top: 14px; padding: 10px; border: 0; border-radius: 10px; background: white; color: #171923; cursor: pointer; font: inherit; font-size: 9px; font-weight: 700; }
+  .research-card button span { float: right; }
+
+  .error { margin: 0 20px 10px; padding: 10px 12px; border: 1px solid #ffd9dc; border-radius: 10px; background: #fff5f6; color: #c44753; font-size: 10px; }
+  .hidden { display: none !important; }
+
+  .modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(23,25,35,.5); backdrop-filter: blur(7px); }
+  .modal-box { width: min(760px, 100%); padding: 28px; border-radius: 23px; background: white; box-shadow: 0 30px 80px rgba(0,0,0,.2); }
+  .modal-header { display: flex; justify-content: space-between; gap: 20px; }
+  .modal-header h2 { margin: 4px 0 6px; font-size: 21px; letter-spacing: -.03em; }
+  .modal-header p { max-width: 570px; margin: 0; color: #818795; font-size: 11px; line-height: 1.6; }
+  .close-button { width: 34px; height: 34px; flex: 0 0 34px; border: 0; border-radius: 9px; background: #f1f1f4; color: #666b77; cursor: pointer; font-size: 19px; }
+  .learner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+  .learner { padding: 17px; border: 1px solid #e2e3e8; border-radius: 15px; }
+  .learner.selected { border-color: #d5d4ff; background: #faf9ff; }
+  .learner > span { display: block; color: #9297a4; font-size: 8px; font-weight: 700; letter-spacing: .1em; }
+  .learner small { display: block; margin-top: 18px; color: #969ba8; font-size: 9px; }
+  .learner > strong { display: block; margin-top: 3px; font-size: 24px; }
+  .learner hr { margin: 13px 0; border: 0; border-top: 1px solid #eeeef2; }
+  .learner b { display: block; margin-top: 3px; font-size: 16px; }
+  .learner p { margin: 10px 0 0; color: #777d8a; font-size: 9px; line-height: 1.5; }
+  .modal-note { margin-top: 14px; padding: 11px; border-radius: 10px; background: #f7f7f9; color: #888d9a; font-size: 9px; }
+
+  @media (max-width: 1200px) {
+    .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .sidebar {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .research-card { grid-column: span 2; }
+  }
+
+  @media (max-width: 700px) {
+    .topbar { padding: 0 16px; }
+    .course-label, .nav-divider, .class-pill, .back-link { display: none; }
+    .page-container { width: calc(100% - 24px); padding-top: 17px; }
+    .page-heading { display: block; }
+    .page-heading h1 { font-size: 23px; }
+    .heading-actions { margin-top: 15px; }
+    .workspace { grid-template-columns: 1fr; }
+    .textbook-card { min-height: 650px; }
+    .pdf-frame-wrap, .pdf-frame-wrap iframe { min-height: 550px; }
+    .tutor-card { min-height: 600px; }
+    .sidebar { display: flex; }
+    .messages { padding: 25px 18px; }
+    .concept-selector, .starter { margin-left: 0; }
+    .composer { padding: 12px; }
+    .learner-grid { grid-template-columns: 1fr; }
+  }
+</style>

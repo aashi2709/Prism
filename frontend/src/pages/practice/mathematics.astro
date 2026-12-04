@@ -1,0 +1,1147 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="PRISM | Practice Centre">
+  <div class="practice-page">
+    <header class="topbar">
+      <a href="/dashboard" class="brand">
+        <span class="brand-mark">P</span>
+        <span>PRISM</span>
+      </a>
+      <div class="page-label">
+        <span>YOUR PERSONAL LEARNING SPACE</span>
+        <strong>Practice Centre</strong>
+      </div>
+      <a href="/dashboard" class="exit-link">Dashboard ↗</a>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <div>
+          <div class="eyebrow">LEARN · PRACTISE · MASTER</div>
+          <h1>Strengthen what you've learned.</h1>
+          <p>Choose a subject, explore your chapters and practise the topics that need your attention.</p>
+        </div>
+        <div class="intro-mark">✦</div>
+      </section>
+
+      <div id="loading-state" class="message-card">
+        <span class="loader"></span>
+        <strong>Preparing your learning space...</strong>
+        <small>Loading your curriculum and mastery progress</small>
+      </div>
+
+      <div id="error-state" class="message-card hidden">
+        <strong>We couldn't load your curriculum.</strong>
+        <p id="curriculum-error"></p>
+        <button id="reload-button" class="primary-button">Try again →</button>
+      </div>
+
+      <section id="selection-area" class="hidden">
+        <div class="step-heading">
+          <div>
+            <span class="eyebrow">STEP 01</span>
+            <h2>Choose your subject</h2>
+            <p>Select the subject you want to practise today.</p>
+          </div>
+        </div>
+
+        <div id="subject-grid" class="subject-grid"></div>
+
+        <section id="chapter-section" class="selection-section hidden">
+          <div class="step-heading">
+            <div>
+              <span class="eyebrow">STEP 02</span>
+              <h2>Choose a chapter</h2>
+              <p id="chapter-subtitle">Explore chapters and your topic progress.</p>
+            </div>
+            <button id="back-subjects" class="text-button">← Change subject</button>
+          </div>
+          <div id="chapter-grid" class="chapter-grid"></div>
+        </section>
+
+        <section id="topic-section" class="selection-section hidden">
+          <div class="step-heading">
+            <div>
+              <span class="eyebrow">STEP 03</span>
+              <h2 id="topic-heading">Choose your topics</h2>
+              <p id="topic-subtitle">See your mastery and available practice questions.</p>
+            </div>
+            <button id="back-chapters" class="text-button">← Change chapter</button>
+          </div>
+
+          <div class="topic-layout">
+            <div class="topic-panel">
+              <div class="topic-panel-heading">
+                <strong>Chapter topics</strong>
+                <span id="topic-count"></span>
+              </div>
+              <div id="topic-list" class="topic-list"></div>
+            </div>
+
+            <aside class="practice-options">
+              <span class="eyebrow">YOUR PRACTICE PLAN</span>
+              <h3>How would you like to practise?</h3>
+              <p>Choose a practice mode. PRISM will use the questions currently available for your selected topics.</p>
+
+              <button class="mode-button" id="mode-selected">
+                <span class="mode-icon">◎</span>
+                <span>
+                  <strong>Test selected topics</strong>
+                  <small>Practise the topics you select</small>
+                </span>
+                <span class="mode-arrow">→</span>
+              </button>
+
+              <button class="mode-button" id="mode-weak">
+                <span class="mode-icon">↗</span>
+                <span>
+                  <strong>Revise weak topics</strong>
+                  <small>Focus on topics needing review</small>
+                </span>
+                <span class="mode-arrow">→</span>
+              </button>
+
+              <button class="mode-button" id="mode-chapter">
+                <span class="mode-icon">▤</span>
+                <span>
+                  <strong>Chapter practice</strong>
+                  <small>Test every available topic in this chapter</small>
+                </span>
+                <span class="mode-arrow">→</span>
+              </button>
+
+              <button class="mode-button" id="mode-subject">
+                <span class="mode-icon">✧</span>
+                <span>
+                  <strong>Subject practice</strong>
+                  <small>Test available topics across this subject</small>
+                </span>
+                <span class="mode-arrow">→</span>
+              </button>
+
+              <div id="selection-notice" class="selection-notice hidden"></div>
+              <a id="textbook-link" href="/library/mathematics" class="textbook-link">Open NCERT textbook ↗</a>
+            </aside>
+          </div>
+        </section>
+      </section>
+
+      <section id="session-area" class="hidden">
+        <div class="session-top">
+          <button id="back-selection" class="text-button">← Back to topics</button>
+          <span id="session-label" class="session-label">PRACTICE SESSION</span>
+        </div>
+
+        <div class="session-layout">
+          <section class="question-panel">
+            <div class="practice-heading">
+              <div>
+                <span class="eyebrow">YOUR PRACTICE SESSION</span>
+                <h2 id="selected-concept">Loading topic...</h2>
+                <p id="session-subtitle"></p>
+              </div>
+              <span id="difficulty-badge" class="difficulty-badge">EASY</span>
+            </div>
+
+            <div class="question-progress">
+              <div class="progress-labels">
+                <span id="question-counter">Question 1</span>
+                <span id="progress-percent">0% completed</span>
+              </div>
+              <div class="progress-track">
+                <div id="question-progress-bar" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-card-header">
+                <span>YOUR QUESTION</span>
+                <span id="question-id">QUESTION 01</span>
+              </div>
+              <h3 id="question-text">Loading your question...</h3>
+
+              <form id="practice-form">
+                <label for="student-answer">Your answer</label>
+                <textarea id="student-answer" rows="5" placeholder="Write your answer here. Show your working where needed..." required></textarea>
+                <p class="answer-hint">Take your time. Your answer is evaluated by PRISM.</p>
+
+                <div id="feedback" class="feedback hidden" aria-live="polite">
+                  <div class="feedback-heading">
+                    <span id="feedback-icon"></span>
+                    <strong id="feedback-title"></strong>
+                  </div>
+                  <p id="feedback-explanation"></p>
+                  <div id="expected-answer" class="expected-answer"></div>
+                  <div id="mastery-change" class="mastery-change"></div>
+                </div>
+
+                <div id="error-message" class="error-message hidden" role="alert"></div>
+
+                <div class="action-row">
+                  <button type="button" id="retry-button" class="secondary-button hidden">Try again</button>
+                  <button type="submit" id="submit-button" class="primary-button">
+                    <span>Check my answer</span><span>→</span>
+                  </button>
+                  <button type="button" id="next-button" class="primary-button hidden">
+                    <span>Next question</span><span>→</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="mastery-card">
+              <div class="mastery-icon">✦</div>
+              <div class="mastery-copy">
+                <span>CONCEPT MASTERY</span>
+                <strong id="mastery-value">Complete a question to update</strong>
+                <small id="mastery-description">Your mastery estimate updates after each submitted answer.</small>
+              </div>
+              <div class="mastery-visual">
+                <div class="mastery-track"><div id="mastery-bar" class="mastery-fill"></div></div>
+                <span id="mastery-percent">--</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="session-sidebar">
+            <span class="eyebrow">SESSION OVERVIEW</span>
+            <h3>Your progress</h3>
+            <div class="session-stat">
+              <strong id="session-total">0</strong>
+              <small>Questions in this session</small>
+            </div>
+            <div class="session-stat">
+              <strong id="session-answered">0</strong>
+              <small>Questions completed</small>
+            </div>
+            <div class="session-stat">
+              <strong id="session-topics">0</strong>
+              <small>Topics included</small>
+            </div>
+            <div class="sidebar-note">
+              <strong>Keep going.</strong>
+              <p>Every attempt gives PRISM more information about your learning progress.</p>
+            </div>
+            <a id="session-textbook" href="/library/mathematics" class="textbook-link">Open NCERT textbook ↗</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    import {
+      getPracticeQuestions,
+      getConceptMastery,
+      submitPracticeAnswer,
+      type PracticeQuestion,
+      type PracticeSubmissionResponse,
+    } from "../../lib/api";
+
+    const USER_ID = "891e0dee-536c-4732-b03e-fb75f36416fb";
+    const API_BASE_URL = "http://localhost:8000";
+
+    type Topic = {
+      code: string;
+      name: string;
+      mastery: number | null;
+      status: "mastered" | "learning" | "needs_review" | "not_started";
+      practice_available: boolean;
+      question_count: number;
+      ncert_sections: string[];
+    };
+
+    type Chapter = {
+      chapter_number: number;
+      chapter_name: string;
+      topics: Topic[];
+    };
+
+    type Subject = {
+      name: string;
+      total_topics: number;
+      mastered: number;
+      learning: number;
+      needs_review: number;
+      not_started: number;
+      chapters: Chapter[];
+    };
+
+    type Curriculum = { subjects: Subject[] };
+
+    type SessionQuestion = {
+      question: PracticeQuestion;
+      conceptCode: string;
+      conceptName: string;
+    };
+
+    const $ = (selector: string) => document.querySelector(selector);
+    const loadingState = $("#loading-state")!;
+    const errorState = $("#error-state")!;
+    const selectionArea = $("#selection-area")!;
+    const subjectGrid = $("#subject-grid")!;
+    const chapterSection = $("#chapter-section")!;
+    const chapterGrid = $("#chapter-grid")!;
+    const topicSection = $("#topic-section")!;
+    const topicList = $("#topic-list")!;
+    const sessionArea = $("#session-area")!;
+
+    const USER_LABELS: Record<string, string> = {
+      mathematics: "Mathematics",
+      science: "Science",
+    };
+
+    const STATUS_LABELS: Record<string, string> = {
+      mastered: "Mastered",
+      learning: "Learning",
+      needs_review: "Needs review",
+      not_started: "Not started",
+    };
+
+    let curriculum: Curriculum | null = null;
+    let selectedSubject: Subject | null = null;
+    let selectedChapter: Chapter | null = null;
+    let selectedTopics = new Set<string>();
+
+    let sessionQuestions: SessionQuestion[] = [];
+    let currentIndex = 0;
+    let answeredCount = 0;
+    let isSubmitting = false;
+    let hasSubmitted = false;
+    let latestResult: PracticeSubmissionResponse | null = null;
+    let masteryByCode: Record<string, number> = {};
+    let sessionTitle = "";
+
+    const form = $("#practice-form") as HTMLFormElement;
+    const answerInput = $("#student-answer") as HTMLTextAreaElement;
+    const submitButton = $("#submit-button") as HTMLButtonElement;
+    const nextButton = $("#next-button") as HTMLButtonElement;
+    const retryButton = $("#retry-button") as HTMLButtonElement;
+
+    function escapeHtml(value: string): string {
+      return value.replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[char] || char);
+    }
+
+    function showOnly(element: Element) {
+      [loadingState, errorState, selectionArea, sessionArea].forEach((item) => {
+        item.classList.add("hidden");
+      });
+      element.classList.remove("hidden");
+    }
+
+    function statusMarkup(status: string) {
+      return `<span class="status status-${status}">${STATUS_LABELS[status] || status}</span>`;
+    }
+
+    async function loadCurriculum() {
+      showOnly(loadingState);
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/practice/curriculum/${USER_ID}`);
+        if (!response.ok) {
+          throw new Error(`Curriculum request failed (${response.status}).`);
+        }
+
+        curriculum = await response.json() as Curriculum;
+        renderSubjects();
+        showOnly(selectionArea);
+      } catch (error) {
+        $("#curriculum-error")!.textContent =
+          error instanceof Error ? error.message : "Could not connect to PRISM.";
+        showOnly(errorState);
+      }
+    }
+
+    function renderSubjects() {
+      if (!curriculum) return;
+
+      subjectGrid.innerHTML = curriculum.subjects.map((subject) => {
+        const label = USER_LABELS[subject.name.toLowerCase()] || subject.name;
+        const isMath = subject.name.toLowerCase() === "mathematics";
+
+        return `
+          <button class="subject-card" data-subject="${escapeHtml(subject.name)}">
+            <span class="subject-symbol">${isMath ? "∑" : "⚛"}</span>
+            <span class="subject-card-content">
+              <strong>${escapeHtml(label)}</strong>
+              <small>${subject.total_topics} topics · ${subject.chapters.length} chapters</small>
+              <span class="subject-progress">
+                <span style="width:${subject.total_topics ? subject.mastered / subject.total_topics * 100 : 0}%"></span>
+              </span>
+              <small>${subject.mastered} mastered · ${subject.needs_review} need review · ${subject.not_started} not started</small>
+            </span>
+            <span class="card-arrow">→</span>
+          </button>
+        `;
+      }).join("");
+
+      subjectGrid.querySelectorAll<HTMLButtonElement>("[data-subject]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const subject = curriculum?.subjects.find((item) => item.name === button.dataset.subject);
+          if (subject) selectSubject(subject);
+        });
+      });
+    }
+
+    function selectSubject(subject: Subject) {
+      selectedSubject = subject;
+      selectedChapter = null;
+      selectedTopics.clear();
+
+      $("#chapter-subtitle")!.textContent =
+        `${subject.total_topics} topics across ${subject.chapters.length} chapters. Choose where you'd like to begin.`;
+
+      renderChapters();
+      chapterSection.classList.remove("hidden");
+      topicSection.classList.add("hidden");
+      chapterSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderChapters() {
+      if (!selectedSubject) return;
+
+      chapterGrid.innerHTML = selectedSubject.chapters.map((chapter) => {
+        const total = chapter.topics.length;
+        const mastered = chapter.topics.filter((topic) => topic.status === "mastered").length;
+        const available = chapter.topics.filter((topic) => topic.practice_available).length;
+        const percent = total ? Math.round(mastered / total * 100) : 0;
+
+        return `
+          <button class="chapter-card" data-chapter="${chapter.chapter_number}">
+            <span class="chapter-kicker">CHAPTER ${String(chapter.chapter_number).padStart(2, "0")}</span>
+            <strong>${escapeHtml(chapter.chapter_name)}</strong>
+            <span class="chapter-meta">${total} topics · ${available} topics with questions</span>
+            <span class="chapter-progress"><span style="width:${percent}%"></span></span>
+            <span class="chapter-footer">
+              <small>${mastered} of ${total} mastered</small>
+              <span>Explore →</span>
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      chapterGrid.querySelectorAll<HTMLButtonElement>("[data-chapter]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const chapter = selectedSubject?.chapters.find(
+            (item) => item.chapter_number === Number(button.dataset.chapter),
+          );
+          if (chapter) selectChapter(chapter);
+        });
+      });
+    }
+
+    function selectChapter(chapter: Chapter) {
+      selectedChapter = chapter;
+      selectedTopics = new Set();
+
+      $("#topic-heading")!.textContent = chapter.chapter_name;
+      $("#topic-subtitle")!.textContent =
+        "Select the topics you want to include in your practice session.";
+      $("#topic-count")!.textContent = `${chapter.topics.length} topics`;
+
+      const isMath = selectedSubject?.name.toLowerCase() === "mathematics";
+      const libraryLink = isMath ? "/library/mathematics" : "/library/mathematics";
+      ($("#textbook-link") as HTMLAnchorElement).href = libraryLink;
+
+      renderTopics();
+      updateModeAvailability();
+
+      topicSection.classList.remove("hidden");
+      topicSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderTopics() {
+      if (!selectedChapter) return;
+
+      topicList.innerHTML = selectedChapter.topics.map((topic, index) => {
+        const mastery = topic.mastery === null ? "--" : `${Math.round(topic.mastery * 100)}%`;
+        const disabled = !topic.practice_available;
+
+        return `
+          <label class="topic-row ${disabled ? "topic-unavailable" : ""}">
+            <input
+              type="checkbox"
+              data-topic="${escapeHtml(topic.code)}"
+              ${selectedTopics.has(topic.code) ? "checked" : ""}
+              ${disabled ? "disabled" : ""}
+            />
+            <span class="topic-index">${String(index + 1).padStart(2, "0")}</span>
+            <span class="topic-details">
+              <strong>${escapeHtml(topic.name)}</strong>
+              <small>${topic.question_count} practice questions ${topic.ncert_sections?.length ? `· NCERT ${escapeHtml(topic.ncert_sections.join(", "))}` : ""}</small>
+              ${disabled ? '<small class="unavailable-note">Practice questions coming soon</small>' : ""}
+            </span>
+            <span class="topic-status">
+              ${statusMarkup(topic.status)}
+              <small>${mastery}</small>
+            </span>
+          </label>
+        `;
+      }).join("");
+
+      topicList.querySelectorAll<HTMLInputElement>("[data-topic]").forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+          const code = checkbox.dataset.topic!;
+          if (checkbox.checked) selectedTopics.add(code);
+          else selectedTopics.delete(code);
+          updateModeAvailability();
+        });
+      });
+    }
+
+    function updateModeAvailability() {
+      const availableTopics = selectedChapter?.topics.filter((topic) => topic.practice_available) || [];
+      const weakTopics = availableTopics.filter((topic) =>
+        topic.status === "needs_review" || topic.status === "learning",
+      );
+
+      const selectedAvailable = availableTopics.filter((topic) => selectedTopics.has(topic.code));
+
+      setModeButton("mode-selected", selectedAvailable.length > 0);
+      setModeButton("mode-weak", weakTopics.length > 0);
+      setModeButton("mode-chapter", availableTopics.length > 0);
+      setModeButton("mode-subject", (selectedSubject?.chapters || []).some((chapter) =>
+        chapter.topics.some((topic) => topic.practice_available),
+      ));
+
+      const notice = $("#selection-notice")!;
+      notice.classList.remove("hidden");
+      notice.textContent = `${selectedAvailable.length} topics selected · ${selectedAvailable.reduce((sum, topic) => sum + topic.question_count, 0)} questions available`;
+    }
+
+    function setModeButton(id: string, enabled: boolean) {
+      const button = $(`#${id}`) as HTMLButtonElement;
+      button.disabled = !enabled;
+    }
+
+    function allAvailableTopics(chapters: Chapter[]) {
+      return chapters.flatMap((chapter) =>
+        chapter.topics.filter((topic) => topic.practice_available),
+      );
+    }
+
+    async function startPractice(topics: Topic[], title: string) {
+      const uniqueTopics = [...new Map(topics.map((topic) => [topic.code, topic])).values()];
+      const usableTopics = uniqueTopics.filter((topic) => topic.practice_available);
+
+      if (!usableTopics.length) {
+        alert("There are no practice questions available for this selection yet.");
+        return;
+      }
+
+      const buttons = document.querySelectorAll<HTMLButtonElement>(".mode-button");
+      buttons.forEach((button) => button.disabled = true);
+
+      sessionTitle = title;
+      sessionQuestions = [];
+      currentIndex = 0;
+      answeredCount = 0;
+      masteryByCode = {};
+
+      try {
+        for (const topic of usableTopics) {
+          const questions = await getPracticeQuestions(topic.code);
+
+          let savedMastery: number | undefined;
+          try {
+            const saved = await getConceptMastery(USER_ID, topic.code);
+            savedMastery = saved.mastery;
+          } catch {
+            savedMastery = topic.mastery ?? undefined;
+          }
+
+          if (savedMastery !== undefined) masteryByCode[topic.code] = savedMastery;
+
+          for (const question of questions) {
+            sessionQuestions.push({
+              question,
+              conceptCode: topic.code,
+              conceptName: topic.name,
+            });
+          }
+        }
+
+        if (!sessionQuestions.length) {
+          throw new Error("No questions could be loaded for this selection.");
+        }
+
+        $("#session-label")!.textContent = title.toUpperCase();
+        $("#session-total")!.textContent = String(sessionQuestions.length);
+        $("#session-answered")!.textContent = "0";
+        $("#session-topics")!.textContent = String(usableTopics.length);
+        $("#session-subtitle")!.textContent = `${usableTopics.length} topic(s) · ${sessionQuestions.length} questions`;
+        ($("#session-textbook") as HTMLAnchorElement).href =
+          selectedSubject?.name.toLowerCase() === "mathematics"
+            ? "/library/mathematics"
+            : "/library/mathematics";
+
+        showOnly(sessionArea);
+        renderQuestion();
+      } catch (error) {
+        alert(error instanceof Error ? error.message : "Unable to start this practice session.");
+        buttons.forEach((button) => button.disabled = false);
+      }
+    }
+
+    function updateMasteryDisplay(value: number) {
+      const percentage = Math.round(value * 100);
+      $("#mastery-value")!.textContent = `${percentage}% mastery`;
+      $("#mastery-description")!.textContent = "Your latest answer has updated your concept mastery.";
+      ($("#mastery-bar") as HTMLElement).style.width = `${percentage}%`;
+      $("#mastery-percent")!.textContent = `${percentage}%`;
+    }
+
+    function renderQuestion() {
+      const item = sessionQuestions[currentIndex];
+      if (!item) return;
+
+      const question = item.question;
+      $("#selected-concept")!.textContent = item.conceptName;
+      $("#question-text")!.textContent = question.question;
+      $("#question-id")!.textContent = `QUESTION ${String(currentIndex + 1).padStart(2, "0")}`;
+
+      const badge = $("#difficulty-badge")!;
+      badge.textContent = question.difficulty.toUpperCase();
+      badge.className = `difficulty-badge ${question.difficulty}`;
+
+      const percent = Math.round((currentIndex / sessionQuestions.length) * 100);
+      $("#question-counter")!.textContent = `Question ${currentIndex + 1} of ${sessionQuestions.length}`;
+      $("#progress-percent")!.textContent = `${percent}% completed`;
+      ($("#question-progress-bar") as HTMLElement).style.width = `${percent}%`;
+
+      answerInput.value = "";
+      answerInput.disabled = false;
+      $("#feedback")!.classList.add("hidden");
+      retryButton.classList.add("hidden");
+      nextButton.classList.add("hidden");
+      submitButton.classList.remove("hidden");
+      submitButton.disabled = false;
+      submitButton.innerHTML = "<span>Check my answer</span><span>→</span>";
+      $("#error-message")!.classList.add("hidden");
+
+      hasSubmitted = false;
+      latestResult = null;
+
+      const mastery = masteryByCode[item.conceptCode];
+      if (mastery !== undefined) updateMasteryDisplay(mastery);
+      else {
+        $("#mastery-value")!.textContent = "Complete a question to update";
+        $("#mastery-description")!.textContent = "Your mastery estimate updates after each submitted answer.";
+        ($("#mastery-bar") as HTMLElement).style.width = "0%";
+        $("#mastery-percent")!.textContent = "--";
+      }
+    }
+
+    function showError(message: string) {
+      const element = $("#error-message")!;
+      element.textContent = message;
+      element.classList.remove("hidden");
+    }
+
+    function showResult(result: PracticeSubmissionResponse) {
+      latestResult = result;
+      hasSubmitted = true;
+      answeredCount += 1;
+      answerInput.disabled = true;
+
+      const feedback = $("#feedback")!;
+      feedback.classList.remove("hidden", "correct-feedback", "incorrect-feedback");
+      feedback.classList.add(result.correct ? "correct-feedback" : "incorrect-feedback");
+
+      $("#feedback-icon")!.textContent = result.correct ? "✓" : "!";
+      $("#feedback-title")!.textContent = result.correct ? "Correct answer!" : "Not quite. Keep learning!";
+      $("#feedback-explanation")!.textContent = result.explanation;
+      $("#expected-answer")!.textContent = `Expected answer: ${result.expected_answer}`;
+
+      const before = Math.round(result.mastery_before * 100);
+      const after = Math.round(result.mastery_after * 100);
+      $("#mastery-change")!.textContent = `Mastery: ${before}% → ${after}%`;
+
+      const item = sessionQuestions[currentIndex];
+      masteryByCode[item.conceptCode] = result.mastery_after;
+      updateMasteryDisplay(result.mastery_after);
+
+      $("#session-answered")!.textContent = String(answeredCount);
+
+      submitButton.classList.add("hidden");
+      retryButton.classList.remove("hidden");
+      nextButton.classList.remove("hidden");
+
+      nextButton.innerHTML = currentIndex === sessionQuestions.length - 1
+        ? "<span>Finish session</span><span>→</span>"
+        : "<span>Next question</span><span>→</span>";
+
+      $("#progress-percent")!.textContent =
+        `${Math.round(((currentIndex + 1) / sessionQuestions.length) * 100)}% completed`;
+      ($("#question-progress-bar") as HTMLElement).style.width =
+        `${((currentIndex + 1) / sessionQuestions.length) * 100}%`;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (isSubmitting || hasSubmitted) return;
+
+      const studentAnswer = answerInput.value.trim();
+      if (!studentAnswer) {
+        showError("Please enter your answer before submitting.");
+        return;
+      }
+
+      const item = sessionQuestions[currentIndex];
+      if (!item) return;
+
+      isSubmitting = true;
+      $("#error-message")!.classList.add("hidden");
+      submitButton.disabled = true;
+      submitButton.innerHTML = "<span>Checking your answer...</span>";
+
+      try {
+        const result = await submitPracticeAnswer({
+          user_id: USER_ID,
+          concept_code: item.conceptCode,
+          question_id: item.question.id,
+          student_answer: studentAnswer,
+        });
+        showResult(result);
+      } catch (error) {
+        showError(error instanceof Error ? error.message : "Submission failed.");
+        submitButton.disabled = false;
+        submitButton.innerHTML = "<span>Try again</span><span>→</span>";
+      } finally {
+        isSubmitting = false;
+      }
+    });
+
+    retryButton.addEventListener("click", () => {
+      if (isSubmitting || !latestResult) return;
+
+      answerInput.disabled = false;
+      answerInput.value = "";
+      answerInput.focus();
+      $("#feedback")!.classList.add("hidden");
+      retryButton.classList.add("hidden");
+      nextButton.classList.add("hidden");
+      submitButton.classList.remove("hidden");
+      submitButton.disabled = false;
+      submitButton.innerHTML = "<span>Check my answer</span><span>→</span>";
+      hasSubmitted = false;
+      latestResult = null;
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (isSubmitting || !hasSubmitted) return;
+
+      if (currentIndex < sessionQuestions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        answerInput.disabled = true;
+        $("#question-text")!.textContent = "Session complete! Great work. Your submitted answers have updated your mastery.";
+        $("#question-id")!.textContent = "SESSION COMPLETE";
+        $("#question-counter")!.textContent = "All questions completed";
+        $("#progress-percent")!.textContent = "100% completed";
+        ($("#question-progress-bar") as HTMLElement).style.width = "100%";
+        submitButton.classList.add("hidden");
+        retryButton.classList.add("hidden");
+        nextButton.classList.add("hidden");
+        $("#feedback")!.classList.add("hidden");
+      }
+    });
+
+    $("#mode-selected")!.addEventListener("click", () => {
+      if (!selectedChapter) return;
+      const topics = selectedChapter.topics.filter((topic) => selectedTopics.has(topic.code));
+      startPractice(topics, "Selected topics");
+    });
+
+    $("#mode-weak")!.addEventListener("click", () => {
+      if (!selectedChapter) return;
+      const topics = selectedChapter.topics.filter((topic) =>
+        topic.practice_available && (topic.status === "needs_review" || topic.status === "learning"),
+      );
+      startPractice(topics, "Weak topic revision");
+    });
+
+    $("#mode-chapter")!.addEventListener("click", () => {
+      if (!selectedChapter) return;
+      startPractice(selectedChapter.topics, selectedChapter.chapter_name);
+    });
+
+    $("#mode-subject")!.addEventListener("click", () => {
+      if (!selectedSubject) return;
+      startPractice(
+        allAvailableTopics(selectedSubject.chapters),
+        `${USER_LABELS[selectedSubject.name.toLowerCase()] || selectedSubject.name} practice`,
+      );
+    });
+
+    $("#back-subjects")!.addEventListener("click", () => {
+      chapterSection.classList.add("hidden");
+      topicSection.classList.add("hidden");
+      selectedSubject = null;
+      selectedChapter = null;
+      selectedTopics.clear();
+    });
+
+    $("#back-chapters")!.addEventListener("click", () => {
+      topicSection.classList.add("hidden");
+      selectedChapter = null;
+      selectedTopics.clear();
+    });
+
+    $("#back-selection")!.addEventListener("click", () => {
+      showOnly(selectionArea);
+      if (selectedChapter) {
+        topicSection.classList.remove("hidden");
+        topicSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      document.querySelectorAll<HTMLButtonElement>(".mode-button").forEach((button) => {
+        button.disabled = false;
+      });
+    });
+
+    $("#reload-button")!.addEventListener("click", loadCurriculum);
+
+    loadCurriculum();
+  </script>
+
+  <style is:global>
+    * { box-sizing: border-box; }
+
+    .practice-page {
+      min-height: 100vh;
+      background: #f7f7fb;
+      color: #202131;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .topbar {
+      height: 70px;
+      padding: 0 5%;
+      background: white;
+      border-bottom: 1px solid #e9e9ef;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #202131;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      height: 36px;
+      width: 36px;
+      display: grid;
+      place-items: center;
+      background: #202131;
+      color: white;
+      border-radius: 11px;
+    }
+
+    .page-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .page-label span, .eyebrow {
+      color: #7775c7;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .14em;
+    }
+
+    .page-label strong { color: #55596a; font-size: 12px; }
+    .exit-link { color: #777d8c; text-decoration: none; font-size: 12px; font-weight: 650; }
+
+    .container { width: min(1240px, calc(100% - 48px)); margin: auto; padding: 48px 0 75px; }
+
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 38px;
+    }
+
+    .intro h1 {
+      margin: 10px 0 8px;
+      font-size: clamp(29px, 4vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -.05em;
+    }
+
+    .intro p, .step-heading p {
+      margin: 0;
+      color: #858a99;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .intro-mark {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: #efeeff;
+      color: #7775c7;
+      font-size: 29px;
+    }
+
+    .step-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .step-heading h2 { margin: 6px 0 5px; font-size: 23px; letter-spacing: -.04em; }
+
+    .subject-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+    .subject-card, .chapter-card {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      border: 1px solid #e5e5ed;
+      border-radius: 18px;
+      background: white;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+
+    .subject-card {
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      padding: 23px;
+    }
+
+    .subject-card:hover, .chapter-card:hover {
+      border-color: #c9c7ed;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(35, 34, 75, .06);
+    }
+
+    .subject-symbol {
+      width: 52px;
+      height: 52px;
+      flex: 0 0 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: #f0efff;
+      color: #6966bd;
+      font-size: 25px;
+    }
+
+    .subject-card-content { display: flex; flex-direction: column; gap: 7px; min-width: 0; flex: 1; }
+    .subject-card-content strong { font-size: 17px; }
+    .subject-card-content small { color: #9296a4; font-size: 10px; }
+    .subject-progress, .chapter-progress { height: 5px; overflow: hidden; border-radius: 20px; background: #efeff4; }
+    .subject-progress span, .chapter-progress span { display: block; height: 100%; background: #7775c7; border-radius: inherit; }
+    .card-arrow { color: #7775c7; font-size: 20px; }
+
+    .selection-section { margin-top: 50px; scroll-margin-top: 25px; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+
+    .chapter-card { min-height: 175px; display: flex; flex-direction: column; gap: 11px; padding: 20px; }
+    .chapter-kicker { color: #7775c7; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+    .chapter-card strong { font-size: 15px; line-height: 1.4; }
+    .chapter-meta, .chapter-footer small { color: #9296a4; font-size: 10px; }
+    .chapter-progress { margin-top: auto; }
+    .chapter-footer { display: flex; justify-content: space-between; align-items: center; }
+    .chapter-footer span { color: #7775c7; font-size: 10px; font-weight: 750; }
+
+    .text-button {
+      border: 0;
+      background: transparent;
+      color: #7775c7;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .topic-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, .8fr); gap: 20px; align-items: start; }
+
+    .topic-panel, .practice-options, .question-panel, .session-sidebar {
+      min-width: 0;
+      border: 1px solid #e5e6ed;
+      border-radius: 18px;
+      background: white;
+      padding: 22px;
+    }
+
+    .topic-panel-heading { display: flex; justify-content: space-between; margin-bottom: 13px; font-size: 12px; }
+    .topic-panel-heading span { color: #9296a4; font-size: 10px; }
+    .topic-list { display: flex; flex-direction: column; gap: 7px; }
+
+    .topic-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 10px;
+      border: 1px solid #ededf2;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .topic-row:has(input:checked) { border-color: #d8d6f2; background: #f8f7ff; }
+    .topic-row input { accent-color: #7775c7; width: 15px; height: 15px; flex: 0 0 15px; }
+    .topic-index { color: #a0a3b0; font-size: 9px; font-weight: 800; }
+    .topic-details { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+    .topic-details strong { color: #343746; font-size: 11px; line-height: 1.45; }
+    .topic-details small { color: #999daa; font-size: 9px; }
+    .topic-status { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .topic-status > small { color: #999daa; font-size: 9px; }
+
+    .status { padding: 5px 7px; border-radius: 20px; font-size: 8px; font-weight: 750; white-space: nowrap; }
+    .status-mastered { background: #edf7f0; color: #43835b; }
+    .status-learning { background: #fff6e8; color: #a97730; }
+    .status-needs_review { background: #fff0f0; color: #b45e5e; }
+    .status-not_started { background: #f0f1f5; color: #7b8090; }
+
+    .topic-unavailable { opacity: .55; cursor: not-allowed; }
+    .topic-unavailable input { cursor: not-allowed; }
+    .unavailable-note { color: #b16f45 !important; }
+
+    .practice-options h3 { margin: 8px 0; font-size: 18px; letter-spacing: -.035em; }
+    .practice-options > p { margin: 0 0 17px; color: #9296a4; font-size: 10px; line-height: 1.7; }
+
+    .mode-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 12px 10px;
+      border: 1px solid #ececf2;
+      border-radius: 12px;
+      background: white;
+      text-align: left;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+
+    .mode-button:hover:not(:disabled) { border-color: #cfceed; background: #faf9ff; }
+    .mode-button:disabled { opacity: .4; cursor: not-allowed; }
+    .mode-icon { width: 31px; height: 31px; flex: 0 0 31px; display: grid; place-items: center; border-radius: 9px; background: #f0efff; color: #7775c7; }
+    .mode-button > span:nth-child(2) { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .mode-button strong { color: #3c3e4c; font-size: 10px; }
+    .mode-button small { color: #9a9eaa; font-size: 9px; }
+    .mode-arrow { color: #7775c7; }
+    .selection-notice { margin-top: 14px; padding: 11px; border-radius: 10px; background: #f5f4ff; color: #6966bd; font-size: 10px; }
+    .textbook-link { display: inline-block; margin-top: 17px; color: #7775c7; text-decoration: none; font-size: 10px; font-weight: 750; }
+
+    .session-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .session-label { color: #999daa; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+    .session-layout { display: grid; grid-template-columns: minmax(0, 1fr) 245px; gap: 18px; align-items: start; }
+    .question-panel { padding: 27px; }
+    .practice-heading { display: flex; justify-content: space-between; gap: 15px; align-items: center; }
+    .practice-heading h2 { margin: 6px 0; font-size: 21px; letter-spacing: -.035em; }
+    .practice-heading p { margin: 0; color: #9296a4; font-size: 10px; }
+
+    .difficulty-badge { padding: 7px 10px; border-radius: 20px; background: #f0f1f5; color: #777d8c; font-size: 9px; font-weight: 800; }
+    .difficulty-badge.easy { background: #edf7f0; color: #43835b; }
+    .difficulty-badge.medium { background: #fff6e8; color: #a97730; }
+    .difficulty-badge.hard { background: #fff0f0; color: #b95b5b; }
+
+    .question-progress { margin: 24px 0 18px; }
+    .progress-labels { display: flex; justify-content: space-between; margin-bottom: 8px; color: #8a8f9d; font-size: 10px; }
+    .progress-track, .mastery-track { height: 6px; overflow: hidden; border-radius: 20px; background: #eff0f4; }
+    .progress-fill, .mastery-fill { height: 100%; width: 0; border-radius: inherit; background: #7775c7; transition: width .25s ease; }
+
+    .question-card { padding: 22px; border: 1px solid #e8e9ef; border-radius: 15px; background: #fdfdff; }
+    .question-card-header { display: flex; justify-content: space-between; color: #a1a5b0; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+    .question-card h3 { min-height: 55px; margin: 22px 0; color: #292c3a; font-size: 17px; font-weight: 650; line-height: 1.65; }
+
+    #practice-form label { display: block; margin-bottom: 9px; color: #555a68; font-size: 11px; font-weight: 700; }
+    #student-answer { display: block; width: 100%; min-height: 120px; padding: 13px; resize: vertical; border: 1px solid #e0e1e8; border-radius: 11px; outline: none; background: white; color: #303342; font: inherit; font-size: 12px; line-height: 1.65; }
+    #student-answer:focus { border-color: #aaa8df; box-shadow: 0 0 0 4px rgba(119,117,202,.08); }
+    #student-answer:disabled { background: #f6f6f9; cursor: not-allowed; }
+    .answer-hint { margin: 8px 0 0; color: #a1a5b0; font-size: 9px; }
+
+    .action-row { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; }
+    .primary-button, .secondary-button { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 15px; border: 0; border-radius: 10px; cursor: pointer; font: inherit; font-size: 10px; font-weight: 700; }
+    .primary-button { min-width: 155px; background: #202131; color: white; }
+    .primary-button:disabled { opacity: .5; cursor: not-allowed; }
+    .secondary-button { background: #f0f0f6; color: #62647c; }
+
+    .feedback { margin-top: 17px; padding: 15px; border: 1px solid; border-radius: 12px; font-size: 11px; line-height: 1.65; }
+    .correct-feedback { border-color: #d7eadd; background: #f2f9f3; color: #356b47; }
+    .incorrect-feedback { border-color: #f0dddd; background: #fff5f4; color: #9e4c4c; }
+    .feedback-heading { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    #feedback-explanation { margin: 8px 0; }
+    .expected-answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid currentColor; opacity: .85; font-weight: 650; }
+    .mastery-change { margin-top: 7px; font-weight: 750; }
+
+    .error-message { margin-top: 13px; padding: 12px; border-radius: 10px; background: #fff0f0; color: #a44848; font-size: 11px; }
+    .mastery-card { display: flex; align-items: center; gap: 13px; margin-top: 16px; padding: 17px; border: 1px solid #e7e7ef; border-radius: 14px; }
+    .mastery-icon { width: 37px; height: 37px; flex: 0 0 37px; display: grid; place-items: center; border-radius: 11px; background: #f0efff; color: #7775ca; }
+    .mastery-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .mastery-copy span { color: #9b9eaa; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+    .mastery-copy strong { color: #373a48; font-size: 12px; }
+    .mastery-copy small { color: #9a9eaa; font-size: 9px; line-height: 1.5; }
+    .mastery-visual { display: flex; align-items: center; gap: 8px; width: 115px; margin-left: auto; }
+    .mastery-visual .mastery-track { flex: 1; }
+    #mastery-percent { color: #6764b3; font-size: 10px; font-weight: 750; }
+
+    .session-sidebar h3 { margin: 8px 0 18px; font-size: 17px; }
+    .session-stat { display: flex; flex-direction: column; gap: 3px; padding: 13px 0; border-bottom: 1px solid #eeeef3; }
+    .session-stat strong { font-size: 23px; letter-spacing: -.04em; }
+    .session-stat small { color: #969aa7; font-size: 10px; }
+    .sidebar-note { margin-top: 18px; padding: 13px; border-radius: 11px; background: #f5f4ff; }
+    .sidebar-note strong { color: #6865b8; font-size: 11px; }
+    .sidebar-note p { margin: 6px 0 0; color: #8583ae; font-size: 10px; line-height: 1.6; }
+
+    .message-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 55px 20px; border: 1px solid #e7e7ef; border-radius: 18px; background: white; text-align: center; }
+    .message-card strong { font-size: 14px; }
+    .message-card small, .message-card p { color: #9296a4; font-size: 11px; }
+    .loader { width: 24px; height: 24px; border: 3px solid #e8e7f8; border-top-color: #7775c7; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topic-layout, .session-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 0 17px; }
+      .page-label { display: none; }
+      .container { width: calc(100% - 24px); padding-top: 30px; }
+      .intro-mark { display: none; }
+      .subject-grid, .chapter-grid { grid-template-columns: 1fr; }
+      .subject-card { min-height: 120px; }
+      .step-heading { align-items: flex-start; }
+      .topic-panel, .practice-options, .question-panel, .session-sidebar { padding: 17px; }
+      .topic-row { gap: 7px; padding: 10px 7px; }
+      .topic-status .status { font-size: 7px; }
+      .question-card { padding: 16px; }
+      .mastery-card { flex-wrap: wrap; }
+      .mastery-visual { width: 100%; }
+      .action-row { flex-wrap: wrap; }
+    }
+  </style>
+</Layout>
