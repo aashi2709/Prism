@@ -1,0 +1,4 @@
+# Generated local experiment outputs and Python cache
+results/
+__pycache__/
+*.pyc
