@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "http://localhost:8000";
+const API_BASE_URL = "/api";
 
 export interface AnswerRequest {
   user_id: string;
@@ -210,4 +210,27 @@ export async function getRecommendations(
   );
 
   return handleResponse<Recommendation[]>(response);
+}
+
+export interface LearnerRegistrationRequest {
+  name: string;
+}
+
+export interface LearnerRegistrationResponse {
+  user_id: string;
+  name: string;
+}
+
+export async function registerLearner(
+  request: LearnerRegistrationRequest,
+): Promise<LearnerRegistrationResponse> {
+  const response = await fetch(`${API_BASE_URL}/users/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(request),
+  });
+
+  return handleResponse<LearnerRegistrationResponse>(response);
 }

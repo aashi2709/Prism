@@ -29,6 +29,18 @@ CHAPTER_NAMES = {
 }
 
 
+def get_mastery_status(mastery: float | None) -> str:
+    """Classify mastery consistently across dashboard and practice."""
+
+    if mastery is None or mastery <= 0.0:
+        return "not_started"
+    if mastery >= 0.70:
+        return "mastered"
+    if mastery >= 0.40:
+        return "learning"
+    return "needs_review"
+
+
 def get_dashboard_data(user_id: uuid.UUID) -> dict:
     """Return persisted learner progress grouped by subject."""
 
@@ -53,14 +65,8 @@ def get_dashboard_data(user_id: uuid.UUID) -> dict:
     subjects = {}
 
     for code, name, subject, mastery in rows:
-        value = float(mastery)
-
-        if value >= 0.70:
-            status = "mastered"
-        elif value >= 0.40:
-            status = "learning"
-        else:
-            status = "needs_review"
+        value = float(mastery) if mastery is not None else 0.0
+        status = get_mastery_status(value)
 
         concept = {
             "code": code,
@@ -79,6 +85,7 @@ def get_dashboard_data(user_id: uuid.UUID) -> dict:
                 "mastered": 0,
                 "learning": 0,
                 "needs_review": 0,
+                "not_started": 0,
                 "average_mastery": 0.0,
             }
 
@@ -101,13 +108,24 @@ def get_dashboard_data(user_id: uuid.UUID) -> dict:
 
     return {
         "total_concepts": total,
-        "mastered": sum(c["status"] == "mastered" for c in concepts),
-        "learning": sum(c["status"] == "learning" for c in concepts),
+        "mastered": sum(
+            concept["status"] == "mastered"
+            for concept in concepts
+        ),
+        "learning": sum(
+            concept["status"] == "learning"
+            for concept in concepts
+        ),
         "needs_review": sum(
-            c["status"] == "needs_review" for c in concepts
+            concept["status"] == "needs_review"
+            for concept in concepts
+        ),
+        "not_started": sum(
+            concept["status"] == "not_started"
+            for concept in concepts
         ),
         "average_mastery": (
-            sum(c["mastery"] for c in concepts) / total
+            sum(concept["mastery"] for concept in concepts) / total
             if total else 0.0
         ),
         "subjects": list(subjects.values()),
@@ -138,7 +156,9 @@ def get_practice_curriculum(user_id: uuid.UUID) -> dict:
         )
 
         for code, mastery in rows:
-            mastery_by_code[code] = float(mastery)
+            mastery_by_code[code] = (
+                float(mastery) if mastery is not None else None
+            )
 
     subjects = []
 
@@ -154,16 +174,7 @@ def get_practice_curriculum(user_id: uuid.UUID) -> dict:
             concept_code = concept["concept_id"]
 
             mastery = mastery_by_code.get(concept_code)
-
-            # A missing or zero mastery value is treated as not started.
-            if mastery is None or mastery <= 0.0:
-                status = "not_started"
-            elif mastery >= 0.70:
-                status = "mastered"
-            elif mastery >= 0.40:
-                status = "learning"
-            else:
-                status = "needs_review"
+            status = get_mastery_status(mastery)
 
             questions = QUESTION_BANK.get(concept_code, [])
 

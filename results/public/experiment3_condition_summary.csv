@@ -1,0 +1,5 @@
+condition,n_questions,mean_correctness,sd_correctness,mean_groundedness,sd_groundedness,mean_explanation_completeness,sd_explanation_completeness,mean_prerequisite_coverage,sd_prerequisite_coverage
+generic_rag,20,4.775,0.5955,4.45,0.6863,4.225,0.4723,3.9,0.5282
+direct_mastery_rag,20,4.7,0.7145,4.35,0.709,4.075,0.4064,3.7,0.5231
+prism_strong_prerequisites,20,4.625,0.7048,4.375,0.6043,4.2,0.5477,3.875,0.6043
+prism_weak_prerequisites,20,4.4,0.7539,4.075,0.7122,4.6,0.6407,4.4,0.5982

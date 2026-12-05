@@ -4,6 +4,6 @@ from app.core.config import settings
 
 
 driver = GraphDatabase.driver(
-    "bolt://localhost:7687",
+    settings.neo4j_uri,
     auth=("neo4j", settings.neo4j_password),
 )

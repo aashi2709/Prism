@@ -240,9 +240,10 @@ import Layout from "../../layouts/Layout.astro";
       type PracticeQuestion,
       type PracticeSubmissionResponse,
     } from "../../lib/api";
+    import { requireCurrentUser } from "../../lib/session";
 
-    const USER_ID = "891e0dee-536c-4732-b03e-fb75f36416fb";
-    const API_BASE_URL = "http://localhost:8000";
+    const USER_ID = requireCurrentUser().userId;
+    const API_BASE_URL = "/api";
 
     type Topic = {
       code: string;

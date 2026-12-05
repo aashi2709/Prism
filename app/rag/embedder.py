@@ -5,6 +5,8 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct
 from sentence_transformers import SentenceTransformer
 
+from app.core.config import settings
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -44,7 +46,7 @@ def main():
 
     print(f"Embedding shape: {embeddings.shape}")
 
-    client = QdrantClient(url="http://localhost:6333")
+    client = QdrantClient(url=settings.qdrant_url)
 
     points = []
 

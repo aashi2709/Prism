@@ -9,6 +9,11 @@ class Settings(BaseSettings):
     database_url: str
     neo4j_password: str
 
+    neo4j_uri: str = "bolt://localhost:7687"
+    qdrant_url: str = "http://localhost:6333"
+    ollama_url: str = "http://localhost:11434/api/generate"
+    ollama_model: str = "qwen3:8b"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

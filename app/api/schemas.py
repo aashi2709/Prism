@@ -60,12 +60,14 @@ class ConceptMasteryResponse(BaseModel):
     concept_code: str
     mastery: float
 
+
 class DashboardSubjectResponse(BaseModel):
     name: str
     total: int
     mastered: int
     learning: int
     needs_review: int
+    not_started: int
     average_mastery: float
 
 
@@ -82,9 +84,12 @@ class DashboardResponse(BaseModel):
     mastered: int
     learning: int
     needs_review: int
+    not_started: int
     average_mastery: float
     subjects: list[DashboardSubjectResponse]
     concepts: list[DashboardConceptResponse]
+
+
 
 
 class RecommendationResponse(BaseModel):
@@ -97,3 +102,12 @@ class RecommendationResponse(BaseModel):
     reason: str
     suggested_action: str
     related_concept: str | None = None
+
+
+class LearnerRegistrationRequest(BaseModel):
+    name: str
+
+
+class LearnerRegistrationResponse(BaseModel):
+    user_id: str
+    name: str

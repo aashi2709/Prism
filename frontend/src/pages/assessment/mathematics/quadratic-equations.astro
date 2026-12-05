@@ -103,9 +103,9 @@ import Layout from "../../../layouts/Layout.astro";
   <script>
 
     import { submitAssessment } from "../../../lib/api";
+    import { requireCurrentUser } from "../../../lib/session";
 
-    const USER_ID =
-      "891e0dee-536c-4732-b03e-fb75f36416fb";
+    const USER_ID = requireCurrentUser().userId;
 
     const CONCEPT_ID =
       "50d12e93-a8e4-4fa2-8ee9-22b6eeb90431";

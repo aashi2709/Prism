@@ -1,4 +1,3 @@
-
 ---
 import Layout from "../layouts/Layout.astro";
 import PrimaryNav from "../components/PrimaryNav.astro";
@@ -27,9 +26,15 @@ const subjects = [
 
     <main class="mx-auto max-w-7xl px-6 py-10">
       <section class="mb-10">
-        <p class="mb-2 text-sm font-medium text-[#6366f1]">CLASS 10 • YOUR LEARNING SPACE</p>
-        <h1 class="text-3xl font-semibold tracking-tight text-[#171923] md:text-4xl">Good morning, Aashi.</h1>
-        <p class="mt-2 text-gray-500">Continue building your mastery, one concept at a time.</p>
+        <p class="mb-2 text-sm font-medium text-[#6366f1]">
+          CLASS 10 • YOUR LEARNING SPACE
+        </p>
+        <h1 id="learner-greeting" class="text-3xl font-semibold tracking-tight text-[#171923] md:text-4xl">
+          Welcome to PRISM.
+        </h1>
+        <p class="mt-2 text-gray-500">
+          Continue building your mastery, one concept at a time.
+        </p>
         <p id="dashboard-error" class="mt-3 hidden text-sm text-red-600">
           Unable to load your learning data. Please check that the PRISM backend is running.
         </p>
@@ -39,20 +44,32 @@ const subjects = [
       <section class="mb-10">
         <div class="mb-4 flex items-center justify-between">
           <h2 class="text-lg font-semibold text-[#171923]">Continue learning</h2>
-          <span class="text-xs font-medium uppercase tracking-wider text-gray-400">Pick up where you left off</span>
+          <span class="text-xs font-medium uppercase tracking-wider text-gray-400">
+            Pick up where you left off
+          </span>
         </div>
 
-        <a href="/learn/mathematics/quadratic-equations"
-          class="group block overflow-hidden rounded-3xl border border-gray-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <a
+          href="/learn/mathematics/quadratic-equations?chapter=4"
+          class="group block overflow-hidden rounded-3xl border border-gray-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+        >
           <div class="flex flex-col justify-between gap-7 md:flex-row md:items-center">
             <div class="flex items-start gap-5">
-              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f0efff] text-xl font-semibold text-[#6366f1]">∑</div>
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f0efff] text-xl font-semibold text-[#6366f1]">
+                ∑
+              </div>
               <div>
                 <div class="mb-1 flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-medium uppercase tracking-wider text-gray-400">Mathematics • Chapter 4</span>
-                  <span class="rounded-full bg-[#eef2ff] px-2.5 py-1 text-[11px] font-medium text-[#5558b7]">In progress</span>
+                  <span class="text-xs font-medium uppercase tracking-wider text-gray-400">
+                    Mathematics • Chapter 4
+                  </span>
+                  <span class="rounded-full bg-[#eef2ff] px-2.5 py-1 text-[11px] font-medium text-[#5558b7]">
+                    In progress
+                  </span>
                 </div>
-                <h3 class="text-xl font-semibold text-[#171923]">Quadratic Equations</h3>
+                <h3 class="text-xl font-semibold text-[#171923]">
+                  Quadratic Equations
+                </h3>
                 <p class="mt-1 max-w-xl text-sm leading-6 text-gray-500">
                   Continue learning equations, roots, and factorisation with explanations adapted to your current mastery.
                 </p>
@@ -63,13 +80,21 @@ const subjects = [
               <div class="w-40">
                 <div class="mb-2 flex justify-between text-xs">
                   <span class="font-medium text-gray-500">Concept mastery</span>
-                  <span id="quadratic-progress-text" class="font-semibold text-[#171923]">Loading...</span>
+                  <span id="quadratic-progress-text" class="font-semibold text-[#171923]">
+                    Loading...
+                  </span>
                 </div>
                 <div class="h-2 overflow-hidden rounded-full bg-gray-100">
-                  <div id="quadratic-progress-bar" class="h-full rounded-full bg-[#6366f1] transition-all duration-500" style="width: 0%"></div>
+                  <div
+                    id="quadratic-progress-bar"
+                    class="h-full rounded-full bg-[#6366f1] transition-all duration-500"
+                    style="width: 0%"
+                  ></div>
                 </div>
               </div>
-              <span class="text-xl text-gray-300 transition group-hover:translate-x-1 group-hover:text-gray-500">→</span>
+              <span class="text-xl text-gray-300 transition group-hover:translate-x-1 group-hover:text-gray-500">
+                →
+              </span>
             </div>
           </div>
         </a>
@@ -79,17 +104,23 @@ const subjects = [
       <section class="mb-10">
         <div class="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#6366f1]">Personalized for your progress</p>
-            <h2 class="text-lg font-semibold text-[#171923]">Recommended next steps</h2>
+            <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#6366f1]">
+              Personalized for your progress
+            </p>
+            <h2 class="text-lg font-semibold text-[#171923]">
+              Recommended next steps
+            </h2>
             <p class="mt-1 text-sm text-gray-500">
               Concepts selected using your mastery and prerequisite relationships.
             </p>
           </div>
-          <span class="text-xs font-medium text-gray-400">Powered by PRISM recommendations</span>
+          <span class="text-xs font-medium text-gray-400">
+            Powered by PRISM recommendations
+          </span>
         </div>
 
         <div id="recommendations-list" class="grid gap-4">
-          <div id="recommendations-loading" class="rounded-2xl border border-gray-200 bg-white p-6 text-sm text-gray-500">
+          <div class="rounded-2xl border border-gray-200 bg-white p-6 text-sm text-gray-500">
             Finding the concepts you should focus on next...
           </div>
         </div>
@@ -99,35 +130,60 @@ const subjects = [
       <section class="mb-10">
         <div class="mb-4">
           <h2 class="text-lg font-semibold text-[#171923]">My subjects</h2>
-          <p class="mt-1 text-sm text-gray-500">Your concept mastery across the PRISM curriculum.</p>
+          <p class="mt-1 text-sm text-gray-500">
+            Your concept mastery across the PRISM curriculum.
+          </p>
         </div>
 
         <div class="grid gap-5 md:grid-cols-2">
           {subjects.map((subject) => (
-            <a href={subject.href} class="group rounded-3xl border border-gray-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <a
+              href={subject.href}
+              class="group rounded-3xl border border-gray-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
               <div class="mb-8 flex items-start justify-between">
-                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f4f4f8] text-lg font-semibold text-[#30313d]">{subject.icon}</div>
-                <span class="text-xs font-medium text-gray-400">{subject.chapters} chapters</span>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f4f4f8] text-lg font-semibold text-[#30313d]">
+                  {subject.icon}
+                </div>
+                <span class="text-xs font-medium text-gray-400">
+                  {subject.chapters} chapters
+                </span>
               </div>
 
-              <h3 class="text-xl font-semibold text-[#171923]">{subject.name}</h3>
-              <p class="mt-2 min-h-10 text-sm leading-5 text-gray-500">{subject.description}</p>
+              <h3 class="text-xl font-semibold text-[#171923]">
+                {subject.name}
+              </h3>
+              <p class="mt-2 min-h-10 text-sm leading-5 text-gray-500">
+                {subject.description}
+              </p>
 
               <div class="mt-7">
                 <div class="mb-2 flex justify-between text-xs">
-                  <span class="font-medium text-gray-500">Average concept mastery</span>
+                  <span class="font-medium text-gray-500">
+                    Average concept mastery
+                  </span>
                   <span class="font-semibold text-[#171923]">
-                    <span data-subject-progress={subject.name.toLowerCase()}>Loading...</span>
+                    <span data-subject-progress={subject.name.toLowerCase()}>
+                      Loading...
+                    </span>
                   </span>
                 </div>
                 <div class="h-2 overflow-hidden rounded-full bg-gray-100">
-                  <div data-subject-bar={subject.name.toLowerCase()} class="h-full rounded-full bg-[#6366f1] transition-all duration-500" style="width: 0%"></div>
+                  <div
+                    data-subject-bar={subject.name.toLowerCase()}
+                    class="h-full rounded-full bg-[#6366f1] transition-all duration-500"
+                    style="width: 0%"
+                  ></div>
                 </div>
               </div>
 
               <div class="mt-6 flex items-center justify-between border-t border-gray-100 pt-5">
-                <span class="text-sm font-medium text-gray-600">View subject</span>
-                <span class="text-gray-300 transition group-hover:translate-x-1 group-hover:text-gray-700">→</span>
+                <span class="text-sm font-medium text-gray-600">
+                  View subject
+                </span>
+                <span class="text-gray-300 transition group-hover:translate-x-1 group-hover:text-gray-700">
+                  →
+                </span>
               </div>
             </a>
           ))}
@@ -137,40 +193,71 @@ const subjects = [
       <!-- Learning profile -->
       <section>
         <div class="mb-4">
-          <h2 class="text-lg font-semibold text-[#171923]">Your learning profile</h2>
-          <p class="mt-1 text-sm text-gray-500">A snapshot of your concept-level learning state.</p>
+          <h2 class="text-lg font-semibold text-[#171923]">
+            Your learning profile
+          </h2>
+          <p class="mt-1 text-sm text-gray-500">
+            A snapshot of your concept-level learning state.
+          </p>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-3">
           <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <p class="text-sm text-gray-500">Concepts mastered</p>
-            <p id="mastered-count" class="mt-2 text-3xl font-semibold text-[#171923]">--</p>
+            <p id="mastered-count" class="mt-2 text-3xl font-semibold text-[#171923]">
+              --
+            </p>
           </div>
           <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <p class="text-sm text-gray-500">Currently learning</p>
-            <p id="learning-count" class="mt-2 text-3xl font-semibold text-[#171923]">--</p>
+            <p id="learning-count" class="mt-2 text-3xl font-semibold text-[#171923]">
+              --
+            </p>
           </div>
           <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <p class="text-sm text-gray-500">Needs review</p>
-            <p id="review-count" class="mt-2 text-3xl font-semibold text-[#171923]">--</p>
+            <p id="review-count" class="mt-2 text-3xl font-semibold text-[#171923]">
+              --
+            </p>
           </div>
         </div>
 
-        <p id="tracked-concepts" class="mt-4 text-sm text-gray-400">Loading tracked concepts...</p>
+        <p id="tracked-concepts" class="mt-4 text-sm text-gray-400">
+          Loading tracked concepts...
+        </p>
       </section>
     </main>
 
-    <a href="/learn/mathematics/quadratic-equations"
-      class="fixed bottom-6 right-6 flex items-center gap-3 rounded-full bg-[#171923] px-5 py-3.5 text-sm font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#292b38]">
-      <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/10">✦</span>
+    <a
+      href="/ask-prism"
+      class="fixed bottom-6 right-6 flex items-center gap-3 rounded-full bg-[#171923] px-5 py-3.5 text-sm font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#292b38]"
+    >
+      <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/10">
+        ✦
+      </span>
       Ask PRISM
     </a>
   </div>
 
   <script>
     import { getDashboardData, getRecommendations } from "../lib/api";
+    import { requireCurrentUser } from "../lib/session";
 
-    const USER_ID = "891e0dee-536c-4732-b03e-fb75f36416fb";
+    const currentUser = requireCurrentUser();
+    const USER_ID = currentUser.userId;
+
+    const greetingElement = document.querySelector<HTMLElement>("#learner-greeting");
+    const currentHour = new Date().getHours();
+
+    const greeting = currentHour < 12
+      ? "Good morning"
+      : currentHour < 17
+        ? "Good afternoon"
+        : "Good evening";
+
+    if (greetingElement) {
+      greetingElement.textContent = `${greeting}, ${currentUser.name}.`;
+    }
 
     function createTextElement(tag: string, className: string, text: string) {
       const element = document.createElement(tag);
@@ -179,8 +266,40 @@ const subjects = [
       return element;
     }
 
-    function renderRecommendations(items: Awaited<ReturnType<typeof getRecommendations>>) {
-      const container = document.querySelector<HTMLElement>("#recommendations-list");
+    function getRecommendationDestination(
+      conceptCode: string,
+      subject: string
+    ): string {
+      if (subject.toLowerCase() !== "mathematics") {
+        return "";
+      }
+
+      const chapterMatch = conceptCode.match(/^MATH-C(\d+)-/);
+
+      if (!chapterMatch) {
+        return "/library/mathematics";
+      }
+
+      const chapterNumber = chapterMatch[1];
+
+      if (!["3", "4", "7"].includes(chapterNumber)) {
+        return "/library/mathematics";
+      }
+
+      return (
+        `/learn/mathematics/quadratic-equations` +
+        `?chapter=${chapterNumber}` +
+        `&concept=${encodeURIComponent(conceptCode)}`
+      );
+    }
+
+    function renderRecommendations(
+      items: Awaited<ReturnType<typeof getRecommendations>>
+    ) {
+      const container = document.querySelector<HTMLElement>(
+        "#recommendations-list"
+      );
+
       if (!container) return;
 
       container.replaceChildren();
@@ -198,15 +317,25 @@ const subjects = [
 
       items.forEach((item, index) => {
         const card = document.createElement("article");
-        card.className = "rounded-2xl border border-gray-200 bg-white p-6 shadow-sm";
+        card.className =
+          "rounded-2xl border border-gray-200 bg-white p-6 shadow-sm";
 
         const top = document.createElement("div");
-        top.className = "flex flex-col justify-between gap-3 sm:flex-row sm:items-start";
+        top.className =
+          "flex flex-col justify-between gap-3 sm:flex-row sm:items-start";
 
         const heading = document.createElement("div");
         heading.append(
-          createTextElement("p", "text-xs font-semibold uppercase tracking-wider text-[#6366f1]", `${item.subject} • Recommended concept`),
-          createTextElement("h3", "mt-2 text-lg font-semibold text-[#171923]", item.concept_name)
+          createTextElement(
+            "p",
+            "text-xs font-semibold uppercase tracking-wider text-[#6366f1]",
+            `${item.subject} • Recommended concept`
+          ),
+          createTextElement(
+            "h3",
+            "mt-2 text-lg font-semibold text-[#171923]",
+            item.concept_name
+          )
         );
 
         const priority = createTextElement(
@@ -220,39 +349,66 @@ const subjects = [
 
         const metrics = document.createElement("div");
         metrics.className = "mt-4 flex flex-wrap gap-5 text-xs text-gray-500";
+
         metrics.append(
-          createTextElement("span", "", `Current mastery: ${Math.round(item.mastery * 100)}%`),
-          createTextElement("span", "", `Recommendation: ${item.recommendation_type.replaceAll("_", " ")}`)
+          createTextElement(
+            "span",
+            "",
+            `Current mastery: ${Math.round(item.mastery * 100)}%`
+          ),
+          createTextElement(
+            "span",
+            "",
+            `Recommendation: ${item.recommendation_type.replaceAll("_", " ")}`
+          )
         );
+
         card.append(metrics);
 
         card.append(
-          createTextElement("p", "mt-4 text-sm leading-6 text-gray-600", item.reason),
-          createTextElement("p", "mt-2 text-sm leading-6 text-[#30313d]", item.suggested_action)
+          createTextElement(
+            "p",
+            "mt-4 text-sm leading-6 text-gray-600",
+            item.reason
+          ),
+          createTextElement(
+            "p",
+            "mt-2 text-sm leading-6 text-[#30313d]",
+            item.suggested_action
+          )
         );
 
         if (item.related_concept) {
           card.append(
-            createTextElement("p", "mt-3 text-xs text-gray-400", `Prerequisite for: ${item.related_concept}`)
+            createTextElement(
+              "p",
+              "mt-3 text-xs text-gray-400",
+              `Prerequisite for: ${item.related_concept}`
+            )
           );
         }
 
-        let destination = "";
-        if (item.concept_code.startsWith("MATH-C4-")) {
-          destination = "/learn/mathematics/quadratic-equations";
-        } else if (item.subject.toLowerCase() === "mathematics") {
-          destination = "/library/mathematics";
-        }
+        const destination = getRecommendationDestination(
+          item.concept_code,
+          item.subject
+        );
 
         if (destination) {
           const link = document.createElement("a");
           link.href = destination;
-          link.className = "mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#5558b7] transition hover:gap-3";
+          link.className =
+            "mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#5558b7] transition hover:gap-3";
           link.textContent = "Open learning space →";
           card.append(link);
         } else {
           card.append(
-            createTextElement("p", "mt-5 text-xs text-gray-400", "Science learning journey is being prepared.")
+            createTextElement(
+              "p",
+              "mt-5 text-xs text-gray-400",
+              item.subject.toLowerCase() === "science"
+                ? "Science learning journey is being prepared."
+                : "Open your Mathematics Library to explore this concept."
+            )
           );
         }
 
@@ -262,7 +418,9 @@ const subjects = [
     }
 
     async function loadRecommendations() {
-      const container = document.querySelector<HTMLElement>("#recommendations-list");
+      const container = document.querySelector<HTMLElement>(
+        "#recommendations-list"
+      );
 
       try {
         const recommendations = await getRecommendations(USER_ID, 5);
@@ -283,57 +441,104 @@ const subjects = [
     }
 
     async function loadDashboard() {
-      const errorElement = document.querySelector<HTMLElement>("#dashboard-error");
+      const errorElement = document.querySelector<HTMLElement>(
+        "#dashboard-error"
+      );
 
       try {
         const data = await getDashboardData(USER_ID);
 
-        const masteredElement = document.querySelector<HTMLElement>("#mastered-count");
-        const learningElement = document.querySelector<HTMLElement>("#learning-count");
-        const reviewElement = document.querySelector<HTMLElement>("#review-count");
-        const trackedElement = document.querySelector<HTMLElement>("#tracked-concepts");
+        const masteredElement =
+          document.querySelector<HTMLElement>("#mastered-count");
+        const learningElement =
+          document.querySelector<HTMLElement>("#learning-count");
+        const reviewElement =
+          document.querySelector<HTMLElement>("#review-count");
+        const trackedElement =
+          document.querySelector<HTMLElement>("#tracked-concepts");
 
-        if (masteredElement) masteredElement.textContent = String(data.mastered);
-        if (learningElement) learningElement.textContent = String(data.learning);
-        if (reviewElement) reviewElement.textContent = String(data.needs_review);
+        if (masteredElement) {
+          masteredElement.textContent = String(data.mastered);
+        }
+
+        if (learningElement) {
+          learningElement.textContent = String(data.learning);
+        }
+
+        if (reviewElement) {
+          reviewElement.textContent = String(data.needs_review);
+        }
 
         if (trackedElement) {
-          trackedElement.textContent = `${data.total_concepts} concepts currently tracked across your subjects.`;
+          trackedElement.textContent =
+            `${data.total_concepts} concepts currently tracked across your subjects.`;
         }
 
         data.subjects.forEach((subject) => {
           const key = subject.name.toLowerCase();
           const percentage = Math.round(subject.average_mastery * 100);
 
-          const progressText = document.querySelector<HTMLElement>(`[data-subject-progress="${key}"]`);
-          const progressBar = document.querySelector<HTMLElement>(`[data-subject-bar="${key}"]`);
+          const progressText = document.querySelector<HTMLElement>(
+            `[data-subject-progress="${key}"]`
+          );
 
-          if (progressText) progressText.textContent = `${percentage}%`;
-          if (progressBar) progressBar.style.width = `${percentage}%`;
+          const progressBar = document.querySelector<HTMLElement>(
+            `[data-subject-bar="${key}"]`
+          );
+
+          if (progressText) {
+            progressText.textContent = `${percentage}%`;
+          }
+
+          if (progressBar) {
+            progressBar.style.width = `${percentage}%`;
+          }
         });
 
         const quadraticConcepts = data.concepts.filter(
           (concept) => concept.code.startsWith("MATH-C4-")
         );
 
-        const quadraticMastery = quadraticConcepts.length > 0
-          ? quadraticConcepts.reduce((total, concept) => total + concept.mastery, 0) / quadraticConcepts.length
-          : 0;
+        const quadraticMastery =
+          quadraticConcepts.length > 0
+            ? quadraticConcepts.reduce(
+                (total, concept) => total + concept.mastery,
+                0
+              ) / quadraticConcepts.length
+            : 0;
 
         const quadraticPercentage = Math.round(quadraticMastery * 100);
-        const quadraticText = document.querySelector<HTMLElement>("#quadratic-progress-text");
-        const quadraticBar = document.querySelector<HTMLElement>("#quadratic-progress-bar");
 
-        if (quadraticText) quadraticText.textContent = `${quadraticPercentage}%`;
-        if (quadraticBar) quadraticBar.style.width = `${quadraticPercentage}%`;
+        const quadraticText = document.querySelector<HTMLElement>(
+          "#quadratic-progress-text"
+        );
 
+        const quadraticBar = document.querySelector<HTMLElement>(
+          "#quadratic-progress-bar"
+        );
+
+        if (quadraticText) {
+          quadraticText.textContent = `${quadraticPercentage}%`;
+        }
+
+        if (quadraticBar) {
+          quadraticBar.style.width = `${quadraticPercentage}%`;
+        }
       } catch (error) {
         console.error("Dashboard loading failed:", error);
 
-        if (errorElement) errorElement.classList.remove("hidden");
+        if (errorElement) {
+          errorElement.classList.remove("hidden");
+        }
 
-        const trackedElement = document.querySelector<HTMLElement>("#tracked-concepts");
-        if (trackedElement) trackedElement.textContent = "Your learning data could not be loaded.";
+        const trackedElement = document.querySelector<HTMLElement>(
+          "#tracked-concepts"
+        );
+
+        if (trackedElement) {
+          trackedElement.textContent =
+            "Your learning data could not be loaded.";
+        }
       }
     }
 

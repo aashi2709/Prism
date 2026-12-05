@@ -1,6 +1,8 @@
 from qdrant_client import QdrantClient
 from sentence_transformers import SentenceTransformer
 
+from app.core.config import settings
+
 
 COLLECTION_NAME = "prism_ncert"
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
@@ -8,7 +10,7 @@ MODEL_NAME = "BAAI/bge-small-en-v1.5"
 
 model = SentenceTransformer(MODEL_NAME)
 
-client = QdrantClient(url="http://localhost:6333")
+client = QdrantClient(url=settings.qdrant_url)
 
 
 def retrieve(query: str, limit: int = 5) -> list[dict]:

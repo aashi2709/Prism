@@ -14,6 +14,8 @@ from app.api.schemas import (
     ConceptMasteryResponse,
     DashboardResponse,
     RecommendationResponse,
+    LearnerRegistrationRequest,
+    LearnerRegistrationResponse,
 )
 from app.recommendations.service import get_recommendations
 from app.quizzes.service import submit_answer
@@ -24,6 +26,9 @@ from app.practice.service import (
     submit_practice_answer,
     get_concept_mastery,
 )
+from app.db.database import SessionLocal
+from app.models.user import User
+
 from app.dashboard.service import (
     get_dashboard_data,
     get_practice_curriculum,
@@ -199,3 +204,30 @@ def recommendations(user_id: str, limit: int = 5):
 
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+
+@router.post(
+    "/users/register",
+    response_model=LearnerRegistrationResponse,
+    status_code=201,
+)
+def register_learner(request: LearnerRegistrationRequest):
+    name = request.name.strip()
+
+    if not name:
+        raise HTTPException(
+            status_code=422,
+            detail="Learner name cannot be empty.",
+        )
+
+    with SessionLocal() as session:
+        learner = User(name=name)
+        session.add(learner)
+        session.commit()
+        session.refresh(learner)
+
+        return LearnerRegistrationResponse(
+            user_id=str(learner.id),
+            name=learner.name,
+        )

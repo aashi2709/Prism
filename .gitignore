@@ -44,3 +44,39 @@ data/ncert/
 # Local CBSE source PDFs
 data/curriculum/cbse/mathematics/*.pdf
 data/curriculum/cbse/science/*.pdf
+
+# Local deployment backups
+.deployment-backup/
+
+# Extracted textbook content: regenerate locally from permitted source copies
+data/curriculum/*_raw.json
+data/curriculum/*_sections.json
+data/curriculum/*_sections_clean.json
+data/curriculum/ncert_poc_chunks.json
+data/curriculum/ncert_poc_chunk_concept_map.json
+
+# Local textbook copies
+frontend/public/textbooks/
+data/ncert/
+data/curriculum/cbse/mathematics/*.pdf
+data/curriculum/cbse/science/*.pdf
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Raw and private experiment records stay local
+results/*
+
+# Allow only deliberately curated, publication-safe results
+!results/public/
+results/public/*
+!results/public/README.md
+!results/public/*.csv
+!results/public/STATISTICAL_METHODS.md
+
+# Local-only research and audit files
+scripts/run_experiment3_backup.py
+scripts/run_generation_ablation.py
+scripts/analyze_experiment3_errors.py
+prism_file_inventory.txt

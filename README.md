@@ -1,43 +1,196 @@
 # PRISM
-
 ## Prerequisite-aware Retrieval for Individualized Student Mastery
 
-PRISM is an adaptive Retrieval-Augmented Generation (RAG) learning assistant designed to personalize educational support according to a learner's concept-level mastery.
+PRISM is a research proof of concept exploring how prerequisite relationships and learner concept mastery can inform personalized educational explanations using Retrieval-Augmented Generation (RAG).
 
-### Core Ideas
+**Status:** Research prototype, not a production-ready educational platform.
 
-- Curriculum-derived prerequisite knowledge graph
-- Persistent learner knowledge tracing
-- Bayesian Knowledge Tracing (BKT)
-- Confidence-discount prerequisite propagation
-- Adaptive language difficulty
-- Adaptive content coverage
-- Retrieval-Augmented Generation
-- Personalized lessons and assessments
+## Research Motivation
 
-### Initial Curriculum
+Conventional RAG systems retrieve information primarily through semantic similarity. PRISM explores whether learner mastery and prerequisite relationships can help condition LLM-generated educational explanations.
 
-- Grade 10 NCERT
-- Mathematics
-- Science
-- History
+The current implementation primarily evaluates learner-conditioned generation using fixed retrieved context. It does not establish that prerequisite-aware document retrieval improves learning outcomes.
 
-### Technology Stack
+## Core Components
 
-- Python
-- FastAPI
-- Qdrant
-- SQLite/PostgreSQL
-- JWT authentication
-- Large Language Model
-- React-based frontend
+- Concept-level learner mastery tracking.
+- Bayesian Knowledge Tracing (BKT).
+- Curriculum prerequisite knowledge graph.
+- Effective mastery calculation incorporating prerequisite mastery.
+- Dense vector retrieval over curriculum chunks.
+- Learner-conditioned LLM answer generation.
+- Adaptive explanation difficulty and content coverage.
 
-### Status
+## Technology Stack
 
-🚧 Under active development
+| Layer | Technology |
+|---|---|
+| Frontend | Astro 7, TypeScript, Tailwind CSS 4 |
+| Backend | Python, FastAPI |
+| Relational database | PostgreSQL |
+| Knowledge graph | Neo4j 5 |
+| Vector database | Qdrant |
+| Embeddings | Sentence Transformers, BAAI/bge-small-en-v1.5 |
+| Generation | Ollama, Qwen3:8b |
 
-### Project Name
+## Mastery Model
+
+The current effective mastery calculation is:
+
+`M_effective = M_direct * [(1-d) + d * mean(prerequisite_masteries)]`
+
+The prerequisite discount factor is currently 0.5. The implementation uses a simplified, single-hop adjustment. Missing prerequisite mastery records are skipped. Edge strength and evidence are not incorporated.
+
+Adaptation thresholds:
+- Below 0.40: foundational explanation, high coverage.
+- 0.40 to below 0.70: intermediate explanation, moderate coverage.
+- 0.70 or above: advanced explanation, low coverage.
+
+These are prototype parameters, not empirically calibrated educational thresholds.
+
+## Research Dataset
+
+Selected NCERT Class 10 curriculum material:
+
+| Item | Scope |
+|---|---:|
+| Mathematics chapters | 3, 4, 7 |
+| Science chapters | 9, 10 |
+| Mathematics chunks | 68 |
+| Science chunks | 124 |
+| Total chunks | 192 |
+| Curriculum concepts | 34 |
+| Prerequisite edges | 27 |
+
+Textbook PDFs and extracted textbook content are not distributed in this repository. Users must obtain curriculum source material independently and comply with applicable NCERT/CBSE terms.
+
+## Experiment 3
+
+Four generation conditions were compared using 20 benchmark questions, producing 80 generated answers:
+
+1. Generic RAG
+2. Direct mastery RAG
+3. PRISM with strong prerequisite mastery
+4. PRISM with weak prerequisite mastery
+
+Retrieved context was frozen and reused across conditions. This experiment therefore investigates learner-context conditioning of generated explanations, not prerequisite-aware document retrieval.
+
+Two AI evaluators independently rated correctness, groundedness, explanation completeness and prerequisite coverage on a five-point scale.
+
+### Main findings
+
+- Generic RAG achieved the highest average correctness and groundedness.
+- Weak-prerequisite PRISM achieved the highest average explanation completeness and prerequisite coverage.
+- Results indicate a trade-off, not uniform superiority.
+
+Paired statistical analysis uses the 20 questions as the unit of analysis and includes Wilcoxon signed-rank tests, bootstrap confidence intervals and Holm correction.
+
+Evaluator agreement is weaker for explanation completeness and prerequisite coverage than for correctness. The results are exploratory and require cautious interpretation.
+
+Limitations:
+- Only 20 benchmark questions.
+- Synthetic learner profiles.
+- Two AI evaluators, without independent human expert validation.
+- No student learning outcomes measured.
+- No evaluation of prerequisite-aware document retrieval.
+
+Aggregate results are in `results/public/`.
+
+## Repository Structure
+
+- `app/`: FastAPI application and research logic.
+- `data/curriculum/`: Concept and prerequisite metadata.
+- `frontend/`: Astro application.
+- `results/public/`: Curated aggregate research results.
+- `scripts/`: Data preparation and experiment scripts.
+- `compose.yaml`: Local infrastructure services.
+- `requirements.txt`: Python dependencies.
+- `.env.example`: Environment configuration template.
+
+Private experiment records, credentials, extracted textbook content and local PDFs are excluded from version control.
+
+## Local Setup
+
+Prerequisites:
+- Python 3.12 recommended for a fresh environment.
+- Node.js 22.12 or later.
+- Docker and Docker Compose.
+- Ollama with Qwen3:8b available.
+
+Clone the repository:
+
+    git clone https://github.com/aashi2709/Prism.git
+    cd Prism
+
+Configure environment:
+
+    cp .env.example .env
+
+Edit `.env` and replace placeholder passwords. Never commit `.env`.
+
+Start infrastructure:
+
+    docker compose up -d
+
+This starts PostgreSQL, Neo4j and Qdrant only. It does not start the backend, frontend or Ollama.
+
+Install Python dependencies:
+
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+Start backend:
+
+    uvicorn app.main:app --reload
+
+API documentation: http://localhost:8000/docs
+
+Install and start frontend:
+
+    cd frontend
+    npm ci
+    npm run dev
+
+Ensure Ollama is running and the configured model is available:
+
+    ollama pull qwen3:8b
+
+The RAG workflow also requires locally prepared curriculum corpus data and a populated Qdrant collection. The repository does not provide a one-command full-stack deployment.
+
+For production deployment, configure the hosting environment to route `/api` requests to the FastAPI backend. The proxy in `frontend/astro.config.mjs` is for local development only.
+
+## Research Reproducibility
+
+Useful scripts:
+- `scripts/run_experiment3.py`
+- `scripts/resume_experiment3.py`
+- `scripts/experiment3_preflight.py`
+- `scripts/analyze_experiment3_statistics.py`
+- `scripts/run_controlled_ablation_v2.py`
+
+These workflows may require local corpus data, initialized databases, a populated vector collection and a running Ollama instance.
+
+Raw experiment records and evaluator-level data are intentionally excluded. Only curated aggregate results are published.
+
+## Limitations and Future Work
+
+1. Prerequisite relationships currently influence learner context and generation rather than dense document retrieval.
+2. Mastery propagation is simplified and uses fixed parameters.
+3. The curriculum dataset is limited to selected chapters.
+4. Learner profiles are synthetic.
+5. AI evaluation needs independent human expert validation.
+6. No controlled study with actual students has been conducted.
+7. Production security, scalability and reliability have not been validated.
+
+Future work includes prerequisite-aware retrieval and reranking, calibrated learner modelling, larger benchmarks, human evaluation and controlled student studies.
+
+## Attribution
+
+Curriculum metadata is based on selected NCERT/CBSE Class 10 Mathematics and Science material. NCERT textbook content remains the property of its respective rights holders. This repository does not redistribute textbook PDFs or extracted textbook passages.
+
+---
 
 **PRISM**
-
-**Prerequisite-aware Retrieval for Individualized Student Mastery**
+Prerequisite-aware Retrieval for Individualized Student Mastery
+Research proof of concept for prerequisite-informed personalization in educational RAG systems.

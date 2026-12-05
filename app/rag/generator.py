@@ -1,15 +1,13 @@
 import requests
 
-
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "qwen3:8b"
+from app.core.config import settings
 
 
 def generate_answer(prompt: str) -> str:
     response = requests.post(
-        OLLAMA_URL,
+        settings.ollama_url,
         json={
-            "model": MODEL_NAME,
+            "model": settings.ollama_model,
             "prompt": prompt,
             "stream": False,
         },

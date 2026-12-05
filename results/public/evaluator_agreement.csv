@@ -1,0 +1,5 @@
+dimension,n_paired_ratings,exact_agreement,mean_absolute_difference,claude_mean,chatgpt_mean,quadratic_weighted_cohens_kappa
+correctness,80,0.7625,0.25,4.5625,4.6875,0.7504
+groundedness,80,0.45,0.575,4.05,4.575,0.543
+explanation_completeness,80,0.3125,0.825,3.9,4.65,0.2308
+prerequisite_coverage,80,0.1875,1.0375,3.475,4.4625,0.2461

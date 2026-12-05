@@ -1,3 +1,4 @@
+
 ---
 import Layout from "../../../layouts/Layout.astro";
 ---
@@ -44,6 +45,42 @@ import Layout from "../../../layouts/Layout.astro";
       </div>
 
       <div class="workspace">
+        <nav class="chapter-nav" aria-label="Mathematics chapters">
+          <span class="eyebrow">MATHEMATICS</span>
+          <h2>Chapters</h2>
+
+          <a class="chapter-link" data-chapter="3"
+            href="/learn/mathematics/quadratic-equations?chapter=3&concept=MATH-C3-GRAPHICAL-SOLUTION">
+            <span class="chapter-number">03</span>
+            <span>
+              <strong>Pair of Linear Equations</strong>
+              <small>Two variables</small>
+            </span>
+          </a>
+
+          <a class="chapter-link" data-chapter="4"
+            href="/learn/mathematics/quadratic-equations?chapter=4&concept=MATH-C4-QUADRATIC-FORM">
+            <span class="chapter-number">04</span>
+            <span>
+              <strong>Quadratic Equations</strong>
+              <small>Roots and factorisation</small>
+            </span>
+          </a>
+
+          <a class="chapter-link" data-chapter="7"
+            href="/learn/mathematics/quadratic-equations?chapter=7&concept=MATH-C7-COORDINATES">
+            <span class="chapter-number">07</span>
+            <span>
+              <strong>Coordinate Geometry</strong>
+              <small>Distance and section</small>
+            </span>
+          </a>
+
+          <div class="chapter-nav-note">
+            Choose a chapter to open its NCERT textbook and learning concepts.
+          </div>
+        </nav>
+
         <section class="textbook-card">
           <div class="textbook-header">
             <div>
@@ -51,159 +88,174 @@ import Layout from "../../../layouts/Layout.astro";
               <h2 id="textbook-title">Chapter 4 · Quadratic Equations</h2>
               <p>Read your textbook alongside your personalized tutor.</p>
             </div>
-            <a id="textbook-new-tab" href="/textbooks/mathematics/jemh104.pdf"
-               target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+            <a
+              id="textbook-new-tab"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="display: none;"
+            >Open PDF ↗</a>
           </div>
+
           <div class="pdf-frame-wrap">
-            <iframe id="textbook-frame"
+            <iframe
+              id="textbook-frame"
               src="/textbooks/mathematics/jemh104.pdf#toolbar=1&navpanes=0"
-              title="NCERT Mathematics Chapter 4 textbook"
-              loading="lazy"></iframe>
+              title="NCERT Mathematics textbook"
+              loading="lazy">
+            </iframe>
           </div>
+
           <div class="textbook-footer">
             NCERT Class 10 Mathematics · Use the PDF toolbar to navigate pages
           </div>
         </section>
 
-        <section class="tutor-card">
-          <div class="tutor-header">
-            <div class="tutor-identity">
-              <div class="tutor-avatar">P<span></span></div>
-              <div>
-                <strong>PRISM Tutor</strong>
-                <small>NCERT-based learning assistant</small>
-              </div>
-            </div>
-            <div id="status" class="status"><i></i> Ready</div>
-          </div>
-
-          <div id="messages" class="messages">
-            <div class="message tutor-message">
-              <div class="message-avatar">P</div>
-              <div class="message-content">
-                <span class="message-label">PRISM TUTOR</span>
-                <div class="bubble tutor-bubble" id="welcome-message">
-                  Welcome back. Let's work through Quadratic Equations at a level suited to your current mastery.
+        <div class="learning-panel">
+          <section class="tutor-card">
+            <div class="tutor-header">
+              <div class="tutor-identity">
+                <div class="tutor-avatar">P<span></span></div>
+                <div>
+                  <strong>PRISM Tutor</strong>
+                  <small>NCERT-based learning assistant</small>
                 </div>
               </div>
+              <div id="status" class="status"><i></i> Ready</div>
             </div>
 
-            <div class="concept-selector">
-              <label for="concept-select">LEARNING CONCEPT</label>
-              <select id="concept-select"></select>
-              <p>Choose the concept you want PRISM to help you understand.</p>
+            <div id="messages" class="messages">
+              <div class="message tutor-message">
+                <div class="message-avatar">P</div>
+                <div class="message-content">
+                  <span class="message-label">PRISM TUTOR</span>
+                  <div class="bubble tutor-bubble" id="welcome-message">
+                    Welcome back. Let's work through Quadratic Equations at a level suited to your current mastery.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-selector">
+                <label for="concept-select">LEARNING CONCEPT</label>
+                <select id="concept-select"></select>
+                <p>Choose the concept you want PRISM to help you understand.</p>
+              </div>
+
+              <div class="starter">
+                <span>TRY ASKING</span>
+                <button id="starter-question" type="button">
+                  How can a quadratic equation be solved by factorisation?
+                  <b>↗</b>
+                </button>
+              </div>
             </div>
 
-            <div class="starter">
-              <span>TRY ASKING</span>
-              <button id="starter-question" type="button">
-                How can a quadratic equation be solved by factorisation?
-                <b>↗</b>
+            <div id="error" class="error hidden"></div>
+
+            <div class="composer">
+              <form id="chat-form">
+                <textarea
+                  id="question"
+                  rows="1"
+                  placeholder="Ask PRISM about this concept...">
+                </textarea>
+                <button id="send-button" type="submit" aria-label="Send question">↑</button>
+              </form>
+              <div class="composer-footer">
+                <span>NCERT-grounded response</span>
+                <span>PRISM adapts to your mastery</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="sidebar">
+            <section class="side-card mastery-card">
+              <div class="card-heading">
+                <div>
+                  <span class="eyebrow">LEARNER STATE</span>
+                  <h2>Your mastery</h2>
+                </div>
+                <span class="live-pill"><i></i> Live</span>
+              </div>
+
+              <div class="mastery-display">
+                <div class="mastery-ring" id="mastery-ring">
+                  <div>
+                    <strong id="effective-mastery">--</strong>
+                    <span>EFFECTIVE</span>
+                  </div>
+                </div>
+                <div class="mastery-stats">
+                  <div>
+                    <span>Selected concept</span>
+                    <strong id="mastery-concept">Not tested</strong>
+                  </div>
+                  <div>
+                    <span>Effective mastery</span>
+                    <strong id="effective-percent">--</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mastery-note">
+                Effective mastery combines direct mastery with prerequisite knowledge. It updates when PRISM processes your question.
+              </div>
+            </section>
+
+            <section class="side-card">
+              <div class="card-heading">
+                <div>
+                  <span class="eyebrow">KNOWLEDGE GRAPH</span>
+                  <h2>Current learning focus</h2>
+                </div>
+              </div>
+              <div class="focus-box">
+                <span class="focus-number">01</span>
+                <div>
+                  <strong id="focus-concept">Solving quadratic equations by factorisation</strong>
+                  <span>Selected learning concept</span>
+                </div>
+              </div>
+              <p class="side-description">
+                PRISM uses the selected concept to retrieve learner mastery and personalize the explanation.
+              </p>
+            </section>
+
+            <section class="side-card adaptation-card">
+              <div class="adaptation-heading">
+                <div class="spark">✦</div>
+                <div>
+                  <span class="eyebrow">PRISM ADAPTATION</span>
+                  <h2>Why this lesson looks this way</h2>
+                </div>
+              </div>
+              <div class="adaptation-grid">
+                <div>
+                  <span>LANGUAGE</span>
+                  <strong id="language-level">Waiting</strong>
+                </div>
+                <div>
+                  <span>COVERAGE</span>
+                  <strong id="coverage-level">Waiting</strong>
+                </div>
+              </div>
+              <p>
+                PRISM adapts explanation style and depth using your prerequisite-aware effective mastery.
+              </p>
+            </section>
+
+            <section class="research-card">
+              <span class="research-label">RESEARCH POC</span>
+              <h2>See the personalization logic</h2>
+              <p>
+                Compare learners with the same direct mastery but different prerequisite knowledge.
+              </p>
+              <button id="compare-button" type="button">
+                Compare learner states <span>→</span>
               </button>
-            </div>
-          </div>
-
-          <div id="error" class="error hidden"></div>
-
-          <div class="composer">
-            <form id="chat-form">
-              <textarea
-                id="question"
-                rows="1"
-                placeholder="Ask PRISM about this concept..."
-              ></textarea>
-              <button id="send-button" type="submit" aria-label="Send question">↑</button>
-            </form>
-            <div class="composer-footer">
-              <span>NCERT-grounded response</span>
-              <span>PRISM adapts to your mastery</span>
-            </div>
-          </div>
-        </section>
-
-        <aside class="sidebar">
-          <section class="side-card mastery-card">
-            <div class="card-heading">
-              <div>
-                <span class="eyebrow">LEARNER STATE</span>
-                <h2>Your mastery</h2>
-              </div>
-              <span class="live-pill"><i></i> Live</span>
-            </div>
-
-            <div class="mastery-display">
-              <div class="mastery-ring" id="mastery-ring">
-                <div>
-                  <strong id="effective-mastery">--</strong>
-                  <span>EFFECTIVE</span>
-                </div>
-              </div>
-              <div class="mastery-stats">
-                <div>
-                  <span>Selected concept</span>
-                  <strong id="mastery-concept">Not tested</strong>
-                </div>
-                <div>
-                  <span>Effective mastery</span>
-                  <strong id="effective-percent">--</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="mastery-note">
-              Effective mastery combines direct mastery with prerequisite knowledge. It updates when PRISM processes your question.
-            </div>
-          </section>
-
-          <section class="side-card">
-            <div class="card-heading">
-              <div>
-                <span class="eyebrow">KNOWLEDGE GRAPH</span>
-                <h2>Current learning focus</h2>
-              </div>
-            </div>
-            <div class="focus-box">
-              <span class="focus-number">01</span>
-              <div>
-                <strong id="focus-concept">Solving quadratic equations by factorisation</strong>
-                <span>Selected learning concept</span>
-              </div>
-            </div>
-            <p class="side-description">
-              PRISM uses the selected concept to retrieve learner mastery and personalize the explanation.
-            </p>
-          </section>
-
-          <section class="side-card adaptation-card">
-            <div class="adaptation-heading">
-              <div class="spark">✦</div>
-              <div>
-                <span class="eyebrow">PRISM ADAPTATION</span>
-                <h2>Why this lesson looks this way</h2>
-              </div>
-            </div>
-            <div class="adaptation-grid">
-              <div>
-                <span>LANGUAGE</span>
-                <strong id="language-level">Waiting</strong>
-              </div>
-              <div>
-                <span>COVERAGE</span>
-                <strong id="coverage-level">Waiting</strong>
-              </div>
-            </div>
-            <p>PRISM adapts explanation style and depth using your prerequisite-aware effective mastery.</p>
-          </section>
-
-          <section class="research-card">
-            <span class="research-label">RESEARCH POC</span>
-            <h2>See the personalization logic</h2>
-            <p>Compare learners with the same direct mastery but different prerequisite knowledge.</p>
-            <button id="compare-button" type="button">
-              Compare learner states <span>→</span>
-            </button>
-          </section>
-        </aside>
+            </section>
+          </aside>
+        </div>
       </div>
     </main>
 
@@ -264,8 +316,9 @@ import Layout from "../../../layouts/Layout.astro";
   import { marked } from "marked";
   import "katex/dist/katex.min.css";
   import { answerQuestion } from "../../../lib/api";
+  import { requireCurrentUser } from "../../../lib/session";
 
-  const USER_ID = "891e0dee-536c-4732-b03e-fb75f36416fb";
+  const USER_ID = requireCurrentUser().userId;
 
   type Concept = {
     id: string;
@@ -374,6 +427,7 @@ import Layout from "../../../layouts/Layout.astro";
 
   const params = new URLSearchParams(window.location.search);
   const requestedChapter = Number(params.get("chapter") || 4);
+  const requestedConcept = params.get("concept");
   const chapter = chapters[requestedChapter] || chapters[4];
 
   const form = document.querySelector<HTMLFormElement>("#chat-form");
@@ -397,6 +451,13 @@ import Layout from "../../../layouts/Layout.astro";
   let selectedConcept = chapter.concepts[0];
   let isSending = false;
 
+  // Automatically display the matching local NCERT textbook for each chapter.
+  const chapterPdfUrls: Record<number, string> = {
+    3: "/textbooks/mathematics/jemh103.pdf",
+    4: "/textbooks/mathematics/jemh104.pdf",
+    7: "/textbooks/mathematics/jemh107.pdf",
+  };
+
   function updateChapterInterface() {
     const chapterLabel = `Chapter ${chapter.number} · ${chapter.title}`;
     document.title = `PRISM | ${chapter.title}`;
@@ -410,12 +471,21 @@ import Layout from "../../../layouts/Layout.astro";
     const textbookTitle = document.querySelector<HTMLElement>("#textbook-title");
     const textbookNewTab = document.querySelector<HTMLAnchorElement>("#textbook-new-tab");
 
-    // Keep the embedded NCERT textbook synchronized with the selected tutor chapter.
-    const textbookPath = `/textbooks/mathematics/jemh1${String(chapter.number).padStart(2, "0")}.pdf`;
+    const textbookPdfUrl = chapterPdfUrls[chapter.number];
 
-    if (textbookFrame) textbookFrame.src = `${textbookPath}#toolbar=1&navpanes=0`;
-    if (textbookNewTab) textbookNewTab.href = textbookPath;
-    if (textbookTitle) textbookTitle.textContent = `Chapter ${chapter.number} · ${chapter.title}`;
+    // Display the chapter's bundled NCERT PDF automatically.
+    if (textbookFrame && textbookPdfUrl) {
+      textbookFrame.src = `${textbookPdfUrl}#toolbar=1&navpanes=0`;
+    }
+
+    if (textbookNewTab && textbookPdfUrl) {
+      textbookNewTab.href = textbookPdfUrl;
+      textbookNewTab.style.display = "inline";
+    }
+
+    if (textbookTitle) {
+      textbookTitle.textContent = `Chapter ${chapter.number} · ${chapter.title}`;
+    }
 
     if (navChapter) navChapter.textContent = chapterLabel;
     if (breadcrumb) breadcrumb.textContent = chapter.title;
@@ -426,6 +496,17 @@ import Layout from "../../../layouts/Layout.astro";
       welcome.textContent =
         `Welcome back. Let's work through ${chapter.title} at a level suited to your current mastery.`;
     }
+
+    document.querySelectorAll<HTMLAnchorElement>(".chapter-link").forEach((link) => {
+      const isActive = Number(link.dataset.chapter) === chapter.number;
+      link.classList.toggle("active", isActive);
+
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
   }
 
   function populateConcepts() {
@@ -440,7 +521,10 @@ import Layout from "../../../layouts/Layout.astro";
       conceptSelect.appendChild(option);
     });
 
-    selectedConcept = chapter.concepts[0];
+    selectedConcept =
+      chapter.concepts.find((concept) => concept.id === requestedConcept) ||
+      chapter.concepts[0];
+
     conceptSelect.value = selectedConcept.id;
     updateSelectedConcept();
   }
@@ -563,8 +647,6 @@ import Layout from "../../../layouts/Layout.astro";
     isSending = true;
     errorBox?.classList.add("hidden");
 
-    // Add the student's message once, then show the same question in the composer
-    // while the tutor is generating its response.
     addMessage(question, "student");
 
     if (input) {
@@ -573,7 +655,6 @@ import Layout from "../../../layouts/Layout.astro";
     }
 
     if (conceptSelect) conceptSelect.disabled = true;
-
     if (starterButton) starterButton.disabled = true;
 
     if (sendButton) {
@@ -645,11 +726,9 @@ import Layout from "../../../layouts/Layout.astro";
   starterButton?.addEventListener("click", () => {
     if (!input || !selectedConcept || isSending) return;
 
-    // Put the suggested prompt into the actual composer.
     input.value = selectedConcept.starter;
     input.focus();
 
-    // Submit it through exactly the same path as a manually typed question.
     sendQuestion(input.value.trim());
   });
 
@@ -673,7 +752,9 @@ import Layout from "../../../layouts/Layout.astro";
 </script>
 
 <style>
-  * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+  }
 
   .prism-page {
     min-height: 100vh;
@@ -692,7 +773,12 @@ import Layout from "../../../layouts/Layout.astro";
     padding: 0 38px;
   }
 
-  .nav-left, .nav-right, .brand, .tutor-identity, .card-heading, .adaptation-heading {
+  .nav-left,
+  .nav-right,
+  .brand,
+  .tutor-identity,
+  .card-heading,
+  .adaptation-heading {
     display: flex;
     align-items: center;
   }
@@ -708,12 +794,32 @@ import Layout from "../../../layouts/Layout.astro";
   .class-pill { padding: 7px 12px; border-radius: 999px; background: #f2f2f6; color: #606675; font-size: 11px; font-weight: 600; }
   .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #e9e8fa; color: #5959a9; font-size: 12px; font-weight: 700; }
 
-  .page-container { width: min(1420px, calc(100% - 48px)); margin: 0 auto; padding: 25px 0 45px; }
-  .breadcrumb { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; color: #a0a5b2; font-size: 12px; }
+  .page-container {
+    width: min(1540px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 25px 0 45px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+    color: #a0a5b2;
+    font-size: 12px;
+  }
+
   .breadcrumb a { color: inherit; text-decoration: none; }
   .breadcrumb a:hover { color: #555a67; }
   .breadcrumb strong { color: #626775; font-weight: 600; }
-  .page-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 22px; }
+
+  .page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 22px;
+  }
+
   .heading-actions { display: flex; align-items: center; gap: 18px; }
   .practice-link { color: #6366f1; text-decoration: none; font-size: 11px; font-weight: 700; }
   .practice-link:hover { color: #4547c8; }
@@ -722,16 +828,101 @@ import Layout from "../../../layouts/Layout.astro";
   .page-heading p { margin: 6px 0 0; color: #747b8c; font-size: 13px; }
   .back-link { color: #6c7280; text-decoration: none; font-size: 11px; font-weight: 600; }
 
+  /* Main workspace: chapter navigation, dominant textbook, tutor panel. */
   .workspace {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr) 300px;
-    gap: 18px;
+    grid-template-columns: 190px minmax(0, 1.9fr) minmax(340px, 1fr);
+    gap: 16px;
     align-items: start;
+  }
+
+  .chapter-nav {
+    position: sticky;
+    top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 13px;
+    border: 1px solid #e2e3e8;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 7px 25px rgba(23,25,35,.035);
+  }
+
+  .chapter-nav h2 {
+    margin: -5px 0 5px;
+    color: #252938;
+    font-size: 16px;
+  }
+
+  .chapter-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px 9px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: #626879;
+    text-decoration: none;
+    transition: .15s ease;
+  }
+
+  .chapter-number {
+    display: flex;
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #f0f1f5;
+    color: #777d8c;
+    font-size: 9px;
+    font-weight: 800;
+  }
+
+  .chapter-link strong {
+    display: block;
+    color: #555b69;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .chapter-link small {
+    display: block;
+    margin-top: 4px;
+    color: #9ba0ad;
+    font-size: 8px;
+    line-height: 1.4;
+  }
+
+  .chapter-link:hover,
+  .chapter-link.active {
+    border-color: #dedfff;
+    background: #f8f7ff;
+  }
+
+  .chapter-link.active .chapter-number {
+    background: #171923;
+    color: white;
+  }
+
+  .chapter-link.active strong { color: #4e50bd; }
+
+  .chapter-nav-note {
+    margin-top: 5px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #f7f7fa;
+    color: #9297a4;
+    font-size: 9px;
+    line-height: 1.55;
   }
 
   .textbook-card {
     min-width: 0;
-    min-height: 760px;
+    height: min(82vh, 980px);
+    min-height: 720px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -742,27 +933,32 @@ import Layout from "../../../layouts/Layout.astro";
   }
 
   .textbook-header {
-    min-height: 112px;
-    padding: 17px;
+    min-height: 90px;
+    padding: 15px 18px;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     border-bottom: 1px solid #eeeeF1;
   }
 
   .textbook-header h2 { margin: 5px 0; color: #252938; font-size: 15px; line-height: 1.35; }
   .textbook-header p { margin: 0; color: #85899a; font-size: 11px; line-height: 1.5; }
-  .textbook-header a { color: #6366f1; font-size: 11px; font-weight: 700; text-decoration: none; }
+  .textbook-header a { flex: 0 0 auto; color: #6366f1; font-size: 11px; font-weight: 700; text-decoration: none; }
   .textbook-header a:hover { color: #4547c8; }
 
-  .pdf-frame-wrap { flex: 1; min-height: 620px; background: #303030; }
+  .pdf-frame-wrap {
+    flex: 1;
+    min-height: 0;
+    background: #303030;
+  }
+
   .pdf-frame-wrap iframe {
     display: block;
     width: 100%;
     height: 100%;
-    min-height: 620px;
+    min-height: 0;
     border: 0;
     background: #303030;
   }
@@ -775,8 +971,33 @@ import Layout from "../../../layouts/Layout.astro";
     border-top: 1px solid #eeeeF1;
   }
 
-  .tutor-card { min-height: 690px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e2e3e8; border-radius: 22px; background: white; box-shadow: 0 10px 35px rgba(23,25,35,.045); }
-  .tutor-header { min-height: 70px; padding: 0 24px; border-bottom: 1px solid #eeeeF1; display: flex; align-items: center; justify-content: space-between; }
+  .learning-panel {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tutor-card {
+    min-height: 570px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e2e3e8;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 10px 35px rgba(23,25,35,.045);
+  }
+
+  .tutor-header {
+    min-height: 70px;
+    padding: 0 18px;
+    border-bottom: 1px solid #eeeeF1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .tutor-identity { gap: 11px; }
   .tutor-avatar { position: relative; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 11px; background: #171923; color: white; font-size: 12px; font-weight: 700; }
   .tutor-avatar span { position: absolute; right: -2px; bottom: -2px; width: 9px; height: 9px; border: 2px solid white; border-radius: 50%; background: #31b76b; }
@@ -786,82 +1007,112 @@ import Layout from "../../../layouts/Layout.astro";
   .status i { width: 6px; height: 6px; border-radius: 50%; background: #34b76b; }
   .thinking-dot { background: #6366f1 !important; animation: pulse 1s infinite; }
   .offline-dot { background: #ef5b68 !important; }
-  @keyframes pulse { 50% { opacity: .3; } }
 
-  .messages { flex: 1; overflow-y: auto; padding: 34px 32px; }
-  .message { display: flex; gap: 11px; margin-bottom: 30px; }
+  @keyframes pulse {
+    50% { opacity: .3; }
+  }
+
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px 20px;
+  }
+
+  .message { display: flex; gap: 11px; margin-bottom: 24px; }
   .message-avatar { width: 29px; height: 29px; flex: 0 0 29px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: #171923; color: white; font-size: 9px; font-weight: 700; }
-  .message-content { max-width: 700px; }
+  .message-content { max-width: 700px; min-width: 0; }
   .message-label { display: block; margin-bottom: 6px; color: #a0a5b1; font-size: 9px; font-weight: 700; letter-spacing: .1em; }
-  .bubble { padding: 13px 16px; border-radius: 15px; font-size: 14px; line-height: 1.65; }
+  .bubble { padding: 13px 16px; border-radius: 15px; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
   .tutor-bubble { border-top-left-radius: 5px; background: #f3f3f6; color: #4b5160; }
   .student-message { justify-content: flex-end; }
   .student-message .message-content { max-width: 600px; }
   .student-bubble { border-bottom-right-radius: 5px; background: #171923; color: white; }
 
-  .concept-selector { padding: 14px 16px; margin: 0 0 22px 40px; background: #f8f8fc; border: 1px solid #e8e8f2; border-radius: 12px; }
+  .concept-selector {
+    padding: 14px 16px;
+    margin: 0 0 20px 40px;
+    background: #f8f8fc;
+    border: 1px solid #e8e8f2;
+    border-radius: 12px;
+  }
+
   .concept-selector label { display: block; margin-bottom: 8px; color: #777b91; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
-  .concept-selector select { width: 100%; padding: 11px 12px; border: 1px solid #dedfee; border-radius: 8px; background: white; color: #25263a; font: inherit; font-size: 13px; outline: none; }
+  .concept-selector select { width: 100%; padding: 11px 12px; border: 1px solid #dedfee; border-radius: 8px; background: white; color: #25263a; font: inherit; font-size: 12px; outline: none; }
   .concept-selector select:focus { border-color: #7771e9; }
   .concept-selector p { margin: 8px 0 0; color: #85899a; font-size: 11px; }
 
   .starter { margin-left: 40px; }
   .starter > span { display: block; margin-bottom: 7px; color: #a0a5b1; font-size: 9px; font-weight: 700; letter-spacing: .1em; }
-  .starter button { padding: 11px 14px; border: 1px solid #e4e5e9; border-radius: 13px; background: white; color: #5a6070; cursor: pointer; font: inherit; font-size: 13px; text-align: left; transition: .15s ease; }
+  .starter button { padding: 11px 14px; border: 1px solid #e4e5e9; border-radius: 13px; background: white; color: #5a6070; cursor: pointer; font: inherit; font-size: 12px; text-align: left; transition: .15s ease; }
   .starter button:hover { border-color: #c8c8f8; color: #171923; box-shadow: 0 4px 15px rgba(23,25,35,.05); }
-  .starter button b { margin-left: 12px; color: #6366f1; }
+  .starter button b { margin-left: 8px; color: #6366f1; }
 
-  .composer { padding: 16px 20px 13px; border-top: 1px solid #eeeeF1; }
+  .composer { padding: 14px 16px 12px; border-top: 1px solid #eeeeF1; }
   .composer form { position: relative; }
   .composer textarea { width: 100%; min-height: 54px; padding: 16px 56px 13px 15px; resize: vertical; outline: none; border: 1px solid #dedfe5; border-radius: 15px; background: #fafafd; color: #333846; font: inherit; font-size: 12px; }
   .composer textarea:focus { border-color: #bdbdf3; background: white; box-shadow: 0 0 0 4px rgba(99,102,241,.055); }
   .composer textarea::placeholder { color: #a4a9b5; }
   .composer button { position: absolute; right: 8px; bottom: 8px; width: 38px; height: 38px; border: 0; border-radius: 11px; background: #171923; color: white; cursor: pointer; font-size: 16px; }
   .composer button:disabled { opacity: .45; cursor: default; }
-  .composer-footer { display: flex; justify-content: space-between; padding: 7px 2px 0; color: #adb1bc; font-size: 9px; }
+  .composer-footer { display: flex; justify-content: space-between; gap: 8px; padding: 7px 2px 0; color: #adb1bc; font-size: 9px; }
 
-  .sidebar { display: flex; flex-direction: column; gap: 14px; }
-  .side-card { padding: 19px; border: 1px solid #e2e3e8; border-radius: 19px; background: white; box-shadow: 0 7px 25px rgba(23,25,35,.035); }
-  .card-heading { justify-content: space-between; margin-bottom: 17px; }
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .side-card {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #e2e3e8;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 7px 25px rgba(23,25,35,.035);
+  }
+
+  .sidebar .research-card { grid-column: 1 / -1; }
+  .card-heading { justify-content: space-between; margin-bottom: 12px; }
   .eyebrow { display: block; color: #9ca2b0; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
-  .card-heading h2 { margin: 4px 0 0; font-size: 14px; }
+  .card-heading h2 { margin: 4px 0 0; font-size: 13px; }
   .live-pill { display: flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; background: #f1f0ff; color: #6366f1; font-size: 9px; font-weight: 700; }
   .live-pill i { width: 5px; height: 5px; border-radius: 50%; background: #6366f1; }
-  .mastery-display { display: flex; align-items: center; gap: 17px; }
-  .mastery-ring { width: 92px; height: 92px; flex: 0 0 92px; padding: 5px; border-radius: 50%; background: conic-gradient(#6366f1 0deg 0deg, #ececf1 0deg 360deg); }
+
+  .mastery-display { display: flex; align-items: center; gap: 9px; }
+  .mastery-ring { width: 66px; height: 66px; flex: 0 0 66px; padding: 4px; border-radius: 50%; background: conic-gradient(#6366f1 0deg 0deg, #ececf1 0deg 360deg); }
   .mastery-ring > div { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: white; }
-  .mastery-ring strong { font-size: 21px; letter-spacing: -.04em; }
+  .mastery-ring strong { font-size: 17px; letter-spacing: -.04em; }
   .mastery-ring span { margin-top: 2px; color: #a0a5b1; font-size: 7px; font-weight: 700; letter-spacing: .1em; }
   .mastery-stats { flex: 1; min-width: 0; }
-  .mastery-stats div { display: flex; flex-direction: column; gap: 4px; padding: 7px 0; border-bottom: 1px solid #f0f0f3; font-size: 10px; }
+  .mastery-stats div { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; border-bottom: 1px solid #f0f0f3; font-size: 9px; }
   .mastery-stats span { color: #8d93a1; }
   .mastery-stats strong { color: #383d4a; overflow-wrap: anywhere; }
-  .mastery-note { margin-top: 15px; padding: 10px 11px; border-radius: 10px; background: #f7f7f9; color: #8b909d; font-size: 9px; line-height: 1.55; }
+  .mastery-note { margin-top: 11px; padding: 9px; border-radius: 10px; background: #f7f7f9; color: #8b909d; font-size: 8px; line-height: 1.55; }
 
-  .focus-box { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid #dcdcff; border-radius: 11px; background: #f8f7ff; }
-  .focus-number { width: 29px; height: 29px; flex: 0 0 29px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #171923; color: white; font-size: 9px; font-weight: 700; }
-  .focus-box strong { display: block; color: #505665; font-size: 10px; line-height: 1.5; }
+  .focus-box { display: flex; align-items: center; gap: 9px; padding: 10px; border: 1px solid #dcdcff; border-radius: 11px; background: #f8f7ff; }
+  .focus-number { width: 27px; height: 27px; flex: 0 0 27px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #171923; color: white; font-size: 9px; font-weight: 700; }
+  .focus-box strong { display: block; color: #505665; font-size: 9px; line-height: 1.5; }
   .focus-box span { display: block; margin-top: 4px; color: #a0a5b1; font-size: 8px; }
-  .side-description { margin: 12px 0 0; color: #8b909d; font-size: 9px; line-height: 1.55; }
+  .side-description { margin: 10px 0 0; color: #8b909d; font-size: 8px; line-height: 1.55; }
 
   .adaptation-card { border-color: #dedeff; background: #faf9ff; }
-  .adaptation-heading { gap: 10px; margin-bottom: 14px; }
-  .spark { width: 31px; height: 31px; flex: 0 0 31px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: #171923; color: white; font-size: 12px; }
-  .adaptation-heading h2 { margin: 3px 0 0; font-size: 12px; }
-  .adaptation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .adaptation-grid div { padding: 11px; border: 1px solid #e6e5f4; border-radius: 11px; background: white; }
+  .adaptation-heading { gap: 9px; margin-bottom: 12px; }
+  .spark { width: 29px; height: 29px; flex: 0 0 29px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: #171923; color: white; font-size: 12px; }
+  .adaptation-heading h2 { margin: 3px 0 0; font-size: 11px; }
+  .adaptation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .adaptation-grid div { padding: 9px; border: 1px solid #e6e5f4; border-radius: 10px; background: white; }
   .adaptation-grid span { display: block; color: #a0a5b1; font-size: 7px; font-weight: 700; letter-spacing: .1em; }
-  .adaptation-grid strong { display: block; margin-top: 4px; font-size: 12px; }
-  .adaptation-card p { margin: 10px 0 0; color: #8b909d; font-size: 9px; line-height: 1.55; }
+  .adaptation-grid strong { display: block; margin-top: 4px; font-size: 11px; }
+  .adaptation-card p { margin: 9px 0 0; color: #8b909d; font-size: 8px; line-height: 1.55; }
 
-  .research-card { padding: 19px; border-radius: 19px; background: #171923; color: white; }
+  .research-card { padding: 15px; border-radius: 17px; background: #171923; color: white; }
   .research-label { display: inline-block; padding: 5px 7px; border-radius: 6px; background: rgba(255,255,255,.08); color: #858b99; font-size: 7px; font-weight: 700; letter-spacing: .1em; }
-  .research-card h2 { margin: 13px 0 5px; font-size: 13px; }
-  .research-card p { margin: 0; color: #8f94a1; font-size: 9px; line-height: 1.55; }
-  .research-card button { width: 100%; margin-top: 14px; padding: 10px; border: 0; border-radius: 10px; background: white; color: #171923; cursor: pointer; font: inherit; font-size: 9px; font-weight: 700; }
+  .research-card h2 { margin: 10px 0 5px; font-size: 12px; }
+  .research-card p { margin: 0; color: #8f94a1; font-size: 8px; line-height: 1.55; }
+  .research-card button { width: 100%; margin-top: 12px; padding: 10px; border: 0; border-radius: 10px; background: white; color: #171923; cursor: pointer; font: inherit; font-size: 9px; font-weight: 700; }
   .research-card button span { float: right; }
 
-  .error { margin: 0 20px 10px; padding: 10px 12px; border: 1px solid #ffd9dc; border-radius: 10px; background: #fff5f6; color: #c44753; font-size: 10px; }
+  .error { margin: 0 16px 10px; padding: 10px 12px; border: 1px solid #ffd9dc; border-radius: 10px; background: #fff5f6; color: #c44753; font-size: 10px; }
   .hidden { display: none !important; }
 
   .modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(23,25,35,.5); backdrop-filter: blur(7px); }
@@ -881,14 +1132,30 @@ import Layout from "../../../layouts/Layout.astro";
   .learner p { margin: 10px 0 0; color: #777d8a; font-size: 9px; line-height: 1.5; }
   .modal-note { margin-top: 14px; padding: 11px; border-radius: 10px; background: #f7f7f9; color: #888d9a; font-size: 9px; }
 
-  @media (max-width: 1200px) {
-    .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .sidebar {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 1250px) {
+    .workspace {
+      grid-template-columns: 165px minmax(0, 1.5fr) minmax(310px, 1fr);
+      gap: 12px;
     }
-    .research-card { grid-column: span 2; }
+    .chapter-nav { padding: 14px 9px; }
+    .chapter-link { padding: 9px 6px; }
+    .messages { padding: 25px 16px; }
+  }
+
+  @media (max-width: 980px) {
+    .workspace {
+      grid-template-columns: 155px minmax(0, 1fr);
+    }
+    .textbook-card {
+      grid-column: 2;
+      grid-row: 1;
+      height: 760px;
+    }
+    .learning-panel { grid-column: 2; }
+    .chapter-nav {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
   }
 
   @media (max-width: 700px) {
@@ -899,10 +1166,29 @@ import Layout from "../../../layouts/Layout.astro";
     .page-heading h1 { font-size: 23px; }
     .heading-actions { margin-top: 15px; }
     .workspace { grid-template-columns: 1fr; }
-    .textbook-card { min-height: 650px; }
-    .pdf-frame-wrap, .pdf-frame-wrap iframe { min-height: 550px; }
+
+    .chapter-nav {
+      position: static;
+      grid-column: 1;
+      grid-row: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .chapter-nav > .eyebrow,
+    .chapter-nav h2,
+    .chapter-nav-note {
+      grid-column: 1 / -1;
+    }
+
+    .chapter-link { flex-direction: column; gap: 6px; }
+    .textbook-card, .learning-panel { grid-column: 1; grid-row: auto; }
+    .textbook-card { height: 680px; min-height: 0; }
+    .pdf-frame-wrap, .pdf-frame-wrap iframe { min-height: 0; }
     .tutor-card { min-height: 600px; }
-    .sidebar { display: flex; }
+    .sidebar { grid-template-columns: 1fr; }
+    .sidebar .research-card { grid-column: auto; }
     .messages { padding: 25px 18px; }
     .concept-selector, .starter { margin-left: 0; }
     .composer { padding: 12px; }

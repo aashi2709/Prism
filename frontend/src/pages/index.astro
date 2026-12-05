@@ -98,27 +98,46 @@ import Layout from "../layouts/Layout.astro";
   </main>
 
   <script>
-    const form = document.querySelector("#login-form");
+    import { registerLearner } from "../lib/api";
 
-    form?.addEventListener("submit", (event) => {
+    const form = document.querySelector("#login-form") as HTMLFormElement | null;
+    const submitButton = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+
+    form?.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      const nameInput = document.querySelector("#name") as HTMLInputElement;
+      const nameInput = document.querySelector("#name") as HTMLInputElement | null;
+      const name = nameInput?.value.trim();
 
-      const name = nameInput.value.trim();
+      if (!name || !submitButton) return;
 
-      if (!name) return;
+      submitButton.disabled = true;
+      submitButton.textContent = "Connecting...";
 
-      localStorage.setItem(
-        "prism_user",
-        JSON.stringify({
-          name,
-          grade: 10,
-          userId: "891e0dee-536c-4732-b03e-fb75f36416fb",
-        })
-      );
+      try {
+        const learner = await registerLearner({ name });
 
-      window.location.href = "/dashboard";
+        localStorage.setItem(
+          "prism_user",
+          JSON.stringify({
+            name: learner.name,
+            grade: 10,
+            userId: learner.user_id,
+          })
+        );
+
+        window.location.href = "/dashboard";
+      } catch (error) {
+        console.error("Learner registration failed:", error);
+        alert(
+          error instanceof Error
+            ? `Could not register with PRISM: ${error.message}`
+            : "Could not connect to PRISM. Please try again."
+        );
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Enter PRISM";
+      }
     });
   </script>
 </Layout>
