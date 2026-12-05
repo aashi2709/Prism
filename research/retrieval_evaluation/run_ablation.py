@@ -130,7 +130,7 @@ def main():
 
     user_id = uuid.UUID(args.user_id)
 
-    queries = load_json(DATA / "retrieval_eval.json")
+    queries = load_json(DATA / "retrieval_eval_expanded_candidate.json")
     chunks = load_json(DATA / "ncert_poc_chunks.json")
     mappings = load_json(DATA / "ncert_poc_chunk_concept_map.json")
     mapping = concept_map_by_chunk(mappings)

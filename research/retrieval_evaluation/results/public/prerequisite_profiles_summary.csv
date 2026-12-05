@@ -1,0 +1,6 @@
+profile,query_count,mean_precision_at_k,mean_recall_at_k,mean_ndcg_at_k,mean_concept_coverage_at_k,mean_concept_redundancy_at_k,mean_prerequisite_coverage_at_k,mean_selected_prerequisite_passage_count
+query_only_dense_baseline,8,0.675,0.4839,0.70307,1.0,0.67083,0.375,1.5
+high_mastery,8,0.575,0.42879,0.60052,1.0,0.4375,0.875,2.125
+low_mastery,8,0.55,0.42046,0.59642,1.0,0.42917,0.875,2.25
+mixed_mastery,8,0.55,0.43295,0.58901,1.0,0.42917,0.875,2.375
+unknown_mastery,8,0.575,0.42879,0.60052,1.0,0.4375,0.875,2.125

@@ -1,7 +1,7 @@
 """Run a reproducible V0/V1/V2 retrieval comparison.
 
 Relevance labels are weak labels derived from exact expected-section
-membership in data/curriculum/retrieval_eval.json.
+membership in data/curriculum/retrieval_eval_expanded_candidate.json.
 """
 
 import argparse
@@ -173,7 +173,7 @@ def main():
 
     user_id = uuid.UUID(args.user_id)
 
-    queries = load_json(DATA / "retrieval_eval.json")
+    queries = load_json(DATA / "retrieval_eval_expanded_candidate.json")
     chunks = load_json(DATA / "ncert_poc_chunks.json")
     mappings = load_json(DATA / "ncert_poc_chunk_concept_map.json")
     mapping = concept_map_by_chunk(mappings)

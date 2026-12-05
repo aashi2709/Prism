@@ -1,0 +1,6 @@
+strategy,query_count,mean_precision_at_k,mean_recall_at_k,mean_ndcg_at_k,mean_direct_concept_coverage,mean_prerequisite_coverage,mean_direct_passage_count,mean_prerequisite_passage_count,mean_concept_redundancy_at_k,mean_returned_count
+A_direct_only,40,0.615,0.50827,0.68017,0.99375,0.075,4.8,0.1,0.61875,4.8
+B_prerequisite_only,40,0.02,0.0125,0.02172,0.0,0.54167,0.0,1.75,0.45833,1.75
+C_combined,40,0.525,0.44071,0.59358,0.98875,0.54167,4.075,0.85,0.42,4.85
+D_balanced,40,0.48,0.41338,0.58463,0.97875,0.54167,3.75,1.175,0.38833,4.85
+E_adaptive,40,0.505,0.42862,0.57566,0.98875,0.54167,3.95,0.975,0.40583,4.85

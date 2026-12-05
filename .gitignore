@@ -80,3 +80,9 @@ scripts/run_experiment3_backup.py
 scripts/run_generation_ablation.py
 scripts/analyze_experiment3_errors.py
 prism_file_inventory.txt
+
+# Curated PRISM research results for reproducibility and review
+!research/retrieval_evaluation/results/
+!research/retrieval_evaluation/results/public/
+!research/retrieval_evaluation/results/public/*.csv
+!research/retrieval_evaluation/results/public/*.md

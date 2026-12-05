@@ -1,0 +1,242 @@
+[
+  {
+    "query": "How can a quadratic equation be solved by factorisation?",
+    "subject": "mathematics",
+    "chapter": 4,
+    "expected_section": "4.3"
+  },
+  {
+    "query": "How do you find the distance between two points?",
+    "subject": "mathematics",
+    "chapter": 7,
+    "expected_section": "7.2"
+  },
+  {
+    "query": "What is the section formula used for?",
+    "subject": "mathematics",
+    "chapter": 7,
+    "expected_section": "7.3"
+  },
+  {
+    "query": "What is the nature of the roots of a quadratic equation?",
+    "subject": "mathematics",
+    "chapter": 4,
+    "expected_section": "4.4"
+  },
+  {
+    "query": "What is the refractive index?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.3.2"
+  },
+  {
+    "query": "What is the power of a lens?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.3.8"
+  },
+  {
+    "query": "What is power of accommodation of the human eye?",
+    "subject": "science",
+    "chapter": 10,
+    "expected_section": "10.1.1"
+  },
+  {
+    "query": "Why is the clear sky blue?",
+    "subject": "science",
+    "chapter": 10,
+    "expected_section": "10.6.2"
+  },
+  {
+    "query": "How do intersecting, parallel and coincident lines relate to solutions?",
+    "subject": "mathematics",
+    "chapter": 3,
+    "expected_section": "3.2"
+  },
+  {
+    "query": "What is an inconsistent pair of linear equations?",
+    "subject": "mathematics",
+    "chapter": 3,
+    "expected_section": "3.2"
+  },
+  {
+    "query": "How does substitution help determine whether a pair of linear equations has infinitely many solutions?",
+    "subject": "mathematics",
+    "chapter": 3,
+    "expected_section": "3.3.1"
+  },
+  {
+    "query": "What are the steps involved in solving equations by substitution?",
+    "subject": "mathematics",
+    "chapter": 3,
+    "expected_section": "3.3.1"
+  },
+  {
+    "query": "What is the elimination method for solving linear equations?",
+    "subject": "mathematics",
+    "chapter": 3,
+    "expected_section": "3.3.2"
+  },
+  {
+    "query": "What happens when elimination produces a false statement involving no variable?",
+    "subject": "mathematics",
+    "chapter": 3,
+    "expected_section": "3.3.2"
+  },
+  {
+    "query": "How can a real-life area problem be converted into a quadratic equation?",
+    "subject": "mathematics",
+    "chapter": 4,
+    "expected_section": "4.1"
+  },
+  {
+    "query": "What is the standard form of a quadratic equation?",
+    "subject": "mathematics",
+    "chapter": 4,
+    "expected_section": "4.2"
+  },
+  {
+    "query": "How can we identify whether an equation is quadratic?",
+    "subject": "mathematics",
+    "chapter": 4,
+    "expected_section": "4.2"
+  },
+  {
+    "query": "What does it mean for a number to be a root of a quadratic equation?",
+    "subject": "mathematics",
+    "chapter": 4,
+    "expected_section": "4.3"
+  },
+  {
+    "query": "What are abscissa and ordinate in coordinate geometry?",
+    "subject": "mathematics",
+    "chapter": 7,
+    "expected_section": "7.1"
+  },
+  {
+    "query": "How are the coordinates of points on the coordinate axes represented?",
+    "subject": "mathematics",
+    "chapter": 7,
+    "expected_section": "7.1"
+  },
+  {
+    "query": "How is the distance formula derived using the Pythagorean theorem?",
+    "subject": "mathematics",
+    "chapter": 7,
+    "expected_section": "7.2"
+  },
+  {
+    "query": "How is the distance of a point from the origin calculated using its coordinates?",
+    "subject": "mathematics",
+    "chapter": 7,
+    "expected_section": "7.2"
+  },
+  {
+    "query": "How do we find the coordinates of a point dividing a line segment in a given ratio?",
+    "subject": "mathematics",
+    "chapter": 7,
+    "expected_section": "7.3"
+  },
+  {
+    "query": "How can the section formula be used to find an unknown ratio?",
+    "subject": "mathematics",
+    "chapter": 7,
+    "expected_section": "7.3"
+  },
+  {
+    "query": "What are the two laws of reflection of light?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.1"
+  },
+  {
+    "query": "What is the difference between concave and convex mirrors?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.2"
+  },
+  {
+    "query": "How does the position of an object affect image formation by a concave mirror?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.2.1"
+  },
+  {
+    "query": "Which rays are used to construct spherical mirror ray diagrams?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.2.2"
+  },
+  {
+    "query": "What is the mirror formula relating object distance, image distance and focal length?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.2.4"
+  },
+  {
+    "query": "Why does light change direction when it enters another transparent medium?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.3"
+  },
+  {
+    "query": "What happens to a light ray when it passes through a rectangular glass slab?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.3.1"
+  },
+  {
+    "query": "How are convex and concave lenses distinguished by their shape and effect on light?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.3.3"
+  },
+  {
+    "query": "How does a convex lens form images at different object positions?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.3.4"
+  },
+  {
+    "query": "What is the lens formula relating object distance, image distance and focal length?",
+    "subject": "science",
+    "chapter": 9,
+    "expected_section": "9.3.7"
+  },
+  {
+    "query": "What are the main parts of the human eye involved in image formation?",
+    "subject": "science",
+    "chapter": 10,
+    "expected_section": "10.1"
+  },
+  {
+    "query": "How does the retina help us see objects?",
+    "subject": "science",
+    "chapter": 10,
+    "expected_section": "10.1"
+  },
+  {
+    "query": "What causes myopia and how is it corrected?",
+    "subject": "science",
+    "chapter": 10,
+    "expected_section": "10.2"
+  },
+  {
+    "query": "What is dispersion of white light through a glass prism?",
+    "subject": "science",
+    "chapter": 10,
+    "expected_section": "10.4"
+  },
+  {
+    "query": "Why do different colours of light bend through different angles in a prism?",
+    "subject": "science",
+    "chapter": 10,
+    "expected_section": "10.4"
+  },
+  {
+    "query": "Why do stars appear to twinkle due to atmospheric refraction?",
+    "subject": "science",
+    "chapter": 10,
+    "expected_section": "10.5"
+  }
+]

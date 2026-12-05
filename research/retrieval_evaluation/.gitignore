@@ -2,3 +2,11 @@
 results/
 __pycache__/
 *.pyc
+
+# Allow curated research outputs to be committed
+!results/
+results/*
+!results/public/
+results/public/*
+!results/public/*.csv
+!results/public/*.md

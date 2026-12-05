@@ -1,0 +1,5 @@
+method,query_count,mean_precision_at_k,mean_recall_at_k,mean_ndcg_at_k,mean_concept_coverage_at_k,mean_concept_redundancy_at_k,mean_processing_latency_ms
+V0_dense,40,0.56,0.45493,0.63787,0.9875,0.45417,0.0
+V1_learner_aware,40,0.18,0.16011,0.24123,0.8625,0.0375,11.3112
+V1_verified,40,0.21,0.18459,0.34777,1.0,0.02083,8.75095
+V2_query_conditioned,40,0.61,0.5047,0.67927,0.975,0.61583,4.1597

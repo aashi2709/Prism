@@ -1,0 +1,6 @@
+method,query_count,mean_precision_at_k,mean_recall_at_k,mean_ndcg_at_k,mean_concept_coverage_at_k,mean_concept_redundancy_at_k
+A_V1_verified_no_filter,40,0.21,0.18459,0.34777,1.0,0.02083
+B_V1_verified_with_filter,40,0.605,0.4997,0.67922,0.975,0.62
+C_V2_all_concepts_no_filter,40,0.21,0.18459,0.34417,1.0,0.02083
+D_V2_query_conditioned_with_filter,40,0.61,0.5047,0.67927,0.975,0.61583
+E_dense_query_filtered_no_personalization,40,0.61,0.5047,0.67482,0.975,0.61583

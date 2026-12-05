@@ -1,0 +1,5 @@
+profile,query_count,mean_precision_at_k,mean_recall_at_k,mean_ndcg_at_k,mean_concept_coverage_at_k,mean_concept_redundancy_at_k
+high_mastery,8,0.7,0.52557,0.72576,1.0,0.65833
+low_mastery,8,0.675,0.50057,0.73173,1.0,0.65833
+mixed_mastery,8,0.65,0.48807,0.69488,1.0,0.66667
+unknown_mastery,8,0.675,0.4839,0.70307,1.0,0.67083
