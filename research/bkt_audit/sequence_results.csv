@@ -1,0 +1,41 @@
+sequence,step,response,legacy_before,legacy_after,standard_before,standard_after,absolute_difference
+Consistently correct,1,correct,0.3,0.726829,0.3,0.726829,0.0
+Consistently correct,2,correct,0.726829,0.938334,0.726829,0.938334,0.0
+Consistently correct,3,correct,0.938334,0.988485,0.938334,0.988485,0.0
+Consistently correct,4,correct,0.988485,0.997934,0.988485,0.997934,0.0
+Consistently correct,5,correct,0.997934,0.999632,0.997934,0.999632,0.0
+Consistently correct,6,correct,0.999632,0.999935,0.999632,0.999935,0.0
+Consistently correct,7,correct,0.999935,0.999988,0.999935,0.999988,0.0
+Consistently correct,8,correct,0.999988,0.999998,0.999988,0.999998,0.0
+Consistently correct,9,correct,0.999998,1.0,0.999998,1.0,0.0
+Consistently correct,10,correct,1.0,1.0,1.0,1.0,0.0
+Consistently incorrect,1,incorrect,0.3,0.050847,0.3,0.240678,0.189831
+Consistently incorrect,2,incorrect,0.050847,0.006652,0.240678,0.230488,0.223837
+Consistently incorrect,3,incorrect,0.006652,0.000836,0.230488,0.228872,0.228035
+Consistently incorrect,4,incorrect,0.000836,0.000105,0.228872,0.228618,0.228514
+Consistently incorrect,5,incorrect,0.000105,1.3e-05,0.228618,0.228579,0.228566
+Consistently incorrect,6,incorrect,1.3e-05,2e-06,0.228579,0.228573,0.228571
+Consistently incorrect,7,incorrect,2e-06,0.0,0.228573,0.228572,0.228571
+Consistently incorrect,8,incorrect,0.0,0.0,0.228572,0.228571,0.228571
+Consistently incorrect,9,incorrect,0.0,0.0,0.228571,0.228571,0.228571
+Consistently incorrect,10,incorrect,0.0,0.0,0.228571,0.228571,0.228571
+Alternating,1,correct,0.3,0.726829,0.3,0.726829,0.0
+Alternating,2,incorrect,0.726829,0.249581,0.726829,0.399665,0.150084
+Alternating,3,correct,0.249581,0.679571,0.399665,0.799791,0.12022
+Alternating,4,incorrect,0.679571,0.20955,0.799791,0.466434,0.256884
+Alternating,5,correct,0.20955,0.635196,0.466434,0.837854,0.202658
+Alternating,6,incorrect,0.635196,0.178746,0.837854,0.513947,0.335201
+Alternating,7,correct,0.178746,0.595842,0.513947,0.861069,0.265227
+Alternating,8,incorrect,0.595842,0.155609,0.861069,0.549226,0.393617
+Alternating,9,correct,0.155609,0.56267,0.549226,0.876597,0.313927
+Alternating,10,incorrect,0.56267,0.138544,0.876597,0.576258,0.437714
+Mixed,1,correct,0.3,0.726829,0.3,0.726829,0.0
+Mixed,2,correct,0.726829,0.938334,0.726829,0.938334,0.0
+Mixed,3,incorrect,0.938334,0.655418,0.938334,0.724334,0.068916
+Mixed,4,correct,0.655418,0.916312,0.724334,0.937618,0.021306
+Mixed,5,incorrect,0.916312,0.577817,0.937618,0.722103,0.144287
+Mixed,6,incorrect,0.577817,0.146087,0.722103,0.396139,0.250051
+Mixed,7,correct,0.146087,0.547987,0.396139,0.797573,0.249586
+Mixed,8,correct,0.547987,0.876074,0.797573,0.957288,0.081214
+Mixed,9,incorrect,0.876074,0.46912,0.957288,0.789562,0.320442
+Mixed,10,correct,0.46912,0.839244,0.789562,0.955267,0.116023
