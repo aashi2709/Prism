@@ -18,6 +18,7 @@ Example after generation is authorized and completed:
 
 ```sh
 python3 research/e2_persona_policy/evaluation/prepare_rating_packets.py \
+  --pass correctness \
   --answers path/to/completed_answers.csv \
   --rater-code R1 \
   --output-dir path/to/private/rater_packets \
