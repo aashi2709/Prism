@@ -3,8 +3,10 @@
 **Status:** source run identified; the discrepancy with the public CSV is
 reconciled. The frozen 22-query sample is recorded in tag
 `e2-protocol-freeze-2026-12-10`; the tag's full commit hash is recorded in
-`PREREGISTRATION.md`. The review described in the conversation was simulated,
-not actual supervisor approval.
+`PREREGISTRATION.md`. The actual supervisor approved the full E2 protocol,
+including the Q18 D-02 override, before generation. The project owner
+confirmed this approval on 2026-12-10; the approval artifact is retained
+separately and is not included in this repository.
 
 ## Observed counts
 
