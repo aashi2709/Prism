@@ -1,13 +1,13 @@
 # PRISM E2 reconciliation bundle
 
-This bundle contains the frozen E2 protocol and v3.4 checklist decisions for a 22-query conditional descriptive pilot. It is frozen under tag `e2-protocol-freeze-2026-12-10`; the full commit hash is recorded in `PREREGISTRATION.md`. The review described in the conversation was simulated, not actual supervisor approval; obtain the real supervisor's approval before paper submission. The 22-query manifest is reconciled to the corrected-target-mapping run; its difference from the public CSV is documented in `SELECTION_RECONCILIATION.md`.
+This bundle contains the frozen E2 protocol and v3.4 checklist decisions for a 22-query conditional descriptive pilot. It is frozen under tag `e2-protocol-freeze-2026-12-10`; the full commit hash is recorded in `PREREGISTRATION.md`. The actual supervisor approved the full E2 protocol, including the Q18 D-02 override, before primary answer generation. The project owner confirmed this approval on 2026-12-10; the approval artifact is retained separately and is not included in this repository. Primary answer generation has since been completed. The 22-query manifest is reconciled to the corrected-target-mapping run; its difference from the public CSV is documented in `SELECTION_RECONCILIATION.md`.
 
 ## Files
 - `PREREGISTRATION.md`: revised protocol. It removes the obsolete confirmatory hypotheses, p-values, confidence intervals, Holm correction, and non-inferiority claims.
 - `prism_e2_checklists_revised.md` and `.csv`: canonical v3.4 checklist files copied from the audited v3.4 bundle. Markdown is the source of truth.
 - `archive/informative_sample_manifest.csv`: archived selection record, retaining 22 eligible and 18 ineligible queries. It is not a prompt input.
 - `SELECTION_RECONCILIATION.md`: exact source run, file hash, and question-level reconciliation with public combined-retrieval results.
-- `DEVIATIONS.md`: pre-generation record of the E2-only Q18 substitution (chunk 00029 replaces retrieval-supplied chunk 00027); authorization author/date remain unverified.
+- `DEVIATIONS.md`: record of the E2-only Q18 substitution (chunk 00029 replaces retrieval-supplied chunk 00027); the actual supervisor approved D-02 before generation, while the original decision's author and decision date are not recorded.
 - `archive/source_evidence_packet.md`: legacy source packet; not a prompt input. `checklist_source_extract.md` is retained as source-audit material.
 - `evaluation/`: answer-ID randomization, rating packet preparation, rater-agreement and descriptive-analysis scripts, rating templates, and optional judge prompts.
 - `evaluation/classification_exclusions.csv`: pre-registered query/fact exclusions under `PENDING_CLASSIFICATION`; `RATER_RECORD_TEMPLATE.md` specifies the private rater record. No raters are selected yet.
@@ -18,12 +18,12 @@ This bundle contains the frozen E2 protocol and v3.4 checklist decisions for a 2
 - The 22-query sample matches the corrected-target-mapping retrieval run by exact query text; its path and hash are recorded in the preregistration and `SELECTION_RECONCILIATION.md`, and a byte-identical run snapshot is included under `source_runs/`.
 - v3.4 checklist CSV: 127 records = 126 checklist fact rows + 1 unscored EXT1 external-reference row.
 - Active direct facts: 65 core and 27 optional (active plus active_override; excluded rows omitted).
-- Q18 E2-only substitution retained; shared retrieval mapping is not changed. The decision's author/date and authorization remain unverified.
+- Q18 E2-only substitution retained; shared retrieval mapping is not changed. The original decision's author/date are not recorded; supervisor approval before generation is confirmed by the project owner.
 - Q27: 7 core + 1 optional direct fact. Q33: 6 core + 1 optional direct fact.
 - Q34 P3 is confirmed excluded from scoring and evidence selection for this E2 run; no supporting chunk is mapped.
 - Q27 P3 and Q35/Q36 prerequisite-classification candidates are excluded from this pilot as unscored under `PENDING_CLASSIFICATION`; they are outside the final 112 facts and 624 rating entries. Reactivation requires a recorded deviation.
 - Raters are not yet selected. Their private record must capture roles, qualifications, independence, and exposure to C outputs/selection logic before any rating packets are issued; names may remain private and can be added to the paper later.
-- At protocol freeze, no E2 answers had been generated. The protocol is not represented as supervisor-ratified.
+- At protocol freeze, no E2 answers had yet been generated. The actual supervisor had approved the protocol before generation; primary generation has since been completed.
 - No raters are selected yet. Record each rater's role, qualifications, independence, and exposure to C outputs/selection logic in the private record before issuing any rating packets; names may remain private and be added to the paper later.
 - Q18 D-02 implementation is recorded, but its author, date, and authorization evidence are unverified.
 - Chapter 9 checklist facts are treated as verified against the corpus extract only for this paper; disclose the absence of a PDF hash and source spot-checks as a limitation.
@@ -31,7 +31,7 @@ This bundle contains the frozen E2 protocol and v3.4 checklist decisions for a 2
 - The synthetic end-to-end test covers the tooling pipeline, not the rating design. It tests packet preparation, first-pass locking, hash guards, agreement calculations, and toy descriptive analysis.
 
 ## Important
-Do not begin answer generation until the four release conditions in `PREREGISTRATION.md` are met and the protocol is tagged. The simulated review is not real supervisor sign-off; obtain real supervisor approval before paper submission. Do not use the superseded prerequisite audit CSV as the current classification source.
+Primary answer generation was conducted under the tagged protocol after the four release conditions in `PREREGISTRATION.md` were addressed and actual supervisor approval was obtained. Any later protocol change must be documented and reviewed under the deviation policy. Do not use the superseded prerequisite audit CSV as the current classification source.
 
 
 ## Rating workload and scoring reconciliation
@@ -103,7 +103,7 @@ change checklist eligibility or resolve pending classifications.
 ## Generation failure and retry policy
 
 The generation failure, retry, logging, and paired-exclusion rules are
-documented in `GENERATION_FAILURE_POLICY.md`. The supplied review is
-simulated, not actual supervisor approval. Raters need not be selected before
-freeze or generation; complete and date the private rater record before any
-rating packets are issued.
+documented in `GENERATION_FAILURE_POLICY.md`. The actual supervisor approved
+the E2 protocol before generation. Raters need not be selected before freeze
+or generation; complete and date the private rater record before any rating
+packets are issued.
