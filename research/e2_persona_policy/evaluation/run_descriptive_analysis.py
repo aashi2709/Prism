@@ -76,10 +76,12 @@ def main():
     parser.add_argument("--answer-scores", required=True, type=Path,
                         help="Final answer CSV: answer_id,final_correctness,final_groundedness")
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--checklist", type=Path, default=CHECKLIST,
+                        help="Checklist CSV (defaults to the frozen E2 checklist)")
     args = parser.parse_args()
 
     key_rows = read_csv(args.condition_key)
-    facts = [r for r in read_csv(CHECKLIST) if (
+    facts = [r for r in read_csv(args.checklist) if (
         (r["checklist_type"] == "direct" and r["tier"] in {"core", "optional"}
          and r["scoring_status"] in {"active", "active_override"})
         or (r["checklist_type"] == "prerequisite" and r["prereq_class"] in {"AS", "RS"}

@@ -1,1 +1,1 @@
-answer_id,query,answer_text,evidence_passages,word_count,correctness_1_to_5,groundedness_1_to_5,correctness_notes,groundedness_notes
+answer_id,query,answer_text,word_count,correctness_1_to_5,correctness_notes

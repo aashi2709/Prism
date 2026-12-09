@@ -24,17 +24,18 @@ OUT_MD = E2 / "e2_nested_evidence_audit.md"
 
 # Explicit E2-specific decision:
 # Q18's 00029 is prerequisite P1, not direct evidence.
-# The original retrieval output selected 00027 as its C-only passage,
-# but 00027 is historical context rather than the P1 definition.
+# It manually replaces retrieval-supplied C-only chunk 00027, whose inspected
+# text is historical context rather than the P1 definition. Authorization
+# author/date remain unverified; do not assign them retrospectively.
 MANUAL_OVERRIDES = {
     "Q18": {
         "remove_from_A": {"NCERT-CHUNK-00029"},
         "remove_from_original_C_additions": {"NCERT-CHUNK-00027"},
         "add_to_C": ["NCERT-CHUNK-00029"],
         "reason": (
-            "E2 checklist override: 00029 supports prerequisite P1. "
-            "It is excluded from A and manually added to C. "
-            "It was not selected by the original B retrieval."
+            "E2 manual substitution: replace retrieval-supplied C-only 00027 "
+            "with 00029 for prerequisite P1. Authorization author/date are "
+            "unverified; 00029 was not selected by original B retrieval."
         ),
     }
 }
@@ -169,7 +170,7 @@ audit = [
     "- C contains every A passage in the same order.",
     "- C appends prerequisite evidence after the A passages.",
     "- Original retrieval outputs are preserved and are not modified.",
-    "- Q18 has one explicitly documented manual E2 prerequisite override.",
+    "- Q18 has one documented manual E2 substitution in C; authorization remains unverified.",
     "- Passage counts are not forced to be equal across conditions.",
     "- This is an evidence-addition design, not a fixed-context-budget design.",
     "- No answer generation or answer evaluation is performed.",
@@ -178,11 +179,9 @@ audit = [
     "",
     "- Q05: chunk 00113 is retained as C-only evidence. It contains Snell's law,",
     "  which overlaps with direct fact D1. OV1 remains excluded from scoring.",
-    "- Q18: chunk 00029 is removed from A and added to C as prerequisite P1.",
-    "  Chunk 00027 is not retained as a prerequisite addition because its",
-    "  inspected text is historical context rather than the P1 definition.",
-    "- Q18's 00029 addition is a manual E2 override, not a passage selected",
-    "  by the original B retrieval.",
+    "- Q18: chunk 00029 replaces retrieval-supplied C-only chunk 00027 as",
+    "  prerequisite P1 in the E2 mapping. This is a manual substitution,",
+    "  not an addition. Its authorization author/date remain unverified.",
     "- Q39: P1 is represented in C. P2 remains exploratory and its complete",
     "  source span is not supplied in C because chunk 00172 is absent.",
     "- Q39 chunk 00168 contains unrelated eye-bank text in the extracted",
@@ -292,7 +291,7 @@ for qid in eligible:
                 for r in checklist_by_query["Q18"]
             ):
                 raise SystemExit(
-                    "Q18: manual 00029 addition is not supported by P1 checklist"
+                    "Q18: manual 00029 substitution is not supported by P1 checklist"
                 )
             if cid in b_ids:
                 raise SystemExit(

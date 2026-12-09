@@ -86,8 +86,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fact-ratings-r1", required=True, type=Path)
     parser.add_argument("--fact-ratings-r2", required=True, type=Path)
-    parser.add_argument("--answer-ratings-r1", required=True, type=Path)
-    parser.add_argument("--answer-ratings-r2", required=True, type=Path)
+    parser.add_argument("--correctness-ratings-r1", required=True, type=Path)
+    parser.add_argument("--correctness-ratings-r2", required=True, type=Path)
+    parser.add_argument("--groundedness-ratings-r1", required=True, type=Path)
+    parser.add_argument("--groundedness-ratings-r2", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
 
@@ -98,9 +100,13 @@ def main():
         group_field="category",
     )
     rows += paired_rows(
-        args.answer_ratings_r1, args.answer_ratings_r2, ["answer_id"],
-        [("correctness_1_to_5", "correctness_1_to_5", {1, 2, 3, 4, 5}),
-         ("groundedness_1_to_5", "groundedness_1_to_5", {1, 2, 3, 4, 5})],
+        args.correctness_ratings_r1, args.correctness_ratings_r2, ["answer_id"],
+        [("correctness_1_to_5", "correctness_1_to_5", {1, 2, 3, 4, 5})],
+        [1, 2, 3, 4, 5],
+    )
+    rows += paired_rows(
+        args.groundedness_ratings_r1, args.groundedness_ratings_r2, ["answer_id"],
+        [("groundedness_1_to_5", "groundedness_1_to_5", {1, 2, 3, 4, 5})],
         [1, 2, 3, 4, 5],
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)

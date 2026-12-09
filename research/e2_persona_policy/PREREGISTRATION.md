@@ -200,7 +200,7 @@ contradiction rules and focus-row exceptions exactly as documented
 in the checklist/decision log.
 
 Special pre-specified handling:
-- **Q18:** use the E2-only override in v3.4: chunk 00035 supplies direct facts D1–D3; chunk 00029 supplies prerequisite fact P1. Do not alter the shared retrieval mapping. Report the planned sensitivity with Q18 omitted.
+- **Q18:** use the E2-only substitution in v3.4: chunk 00035 supplies direct facts D1–D3; chunk 00029 replaces retrieval-supplied chunk 00027 as C-only prerequisite evidence for P1. Do not alter the shared retrieval mapping. The substitution's author/date and authorization remain unverified; do not assign them retrospectively. Report the planned sensitivity with Q18 omitted.
 - **Q05:** accept either the speed-ratio or Snell-ratio form for D1, once only. Preserve the strict speed-ratio-only sensitivity analysis.
 - **Q27 and Q33:** the object-at-focus image-position fact is core; the separate “image would not be formed” fact is optional. Do not score extra image-size or real/virtual labels for these focus cases as checklist facts, and do not treat those extra labels alone as contradictions.
 - **Q34:** P3 remains excluded pending exact chunk mapping. Do not score it.
@@ -230,10 +230,14 @@ pending, and excluded items are not scored.
 ## 6. Blinding and ratings
 
 Generated answers receive random identifiers and are presented in a
-randomized order before evaluation. Raters are not told the A/C condition,
-evidence strategy, or query-selection status. The condition-to-answer key
-is kept separately until ratings are locked. Raters must be named in the
-frozen protocol, and their independence and any conflicts must be recorded.
+randomized order. Evaluation is sequential. In pass 1, raters score
+correctness and checklist facts without evidence passages or condition labels;
+these sheets are then locked by hash. Only after that lock may pass 2 present
+evidence passages for groundedness ratings. The condition-to-answer key and
+packet audit stay with the analyst. Evidence length/content may reveal the
+condition during groundedness scoring; this residual inference risk is a
+limitation. Raters must be named in the frozen protocol, and their
+independence and any conflicts must be recorded.
 
 Two independent human raters will evaluate all 44 generated answers
 and all applicable eligible checklist facts. The frozen eligible-count
@@ -337,11 +341,11 @@ This protocol remains DRAFT and answer generation must not begin until all of th
 7. Q39 EXT1 receives an appropriate external scientific citation before any causal claim is included in the paper. EXT1 remains unscored.
 8. Final generation prompt, evidence manifest, answer-ID randomization
    procedure, rating templates, scoring/analysis scripts, optional judge
-   prompts, and rating rubrics are reviewed and frozen. The packet-preparation
-   script must hide explicit condition labels, randomize answer order, and
-   keep the condition key separate. Since groundedness ratings require the
-   supplied evidence passages, record that passage content may permit raters
-   to infer condition even when labels and paired answers are hidden.
+   prompts, and rating rubrics are reviewed and frozen. Correctness and fact
+   sheets must omit evidence and condition labels; both raters' completed
+   first-pass sheets must be hash-locked before separate groundedness sheets
+   are issued. Keep the condition key and packet audits outside rater folders.
+   Record that groundedness passages may permit condition inference.
 9. Preserve the source retrieval run path and hash and the question-level
    inclusion/exclusion reconciliation in `SELECTION_RECONCILIATION.md`.
    Record the frozen Git commit hash and software/model metadata.

@@ -9,10 +9,10 @@ authorize freezing the protocol or collecting ratings.
 `prepare_rating_packets.py` accepts a completed answer CSV with columns
 `query_id`, `condition` (`A` or `C`), and `answer_text` (optional `query`).
 It requires complete A/C pairs, allows already-excluded complete pairs to be
-absent, shuffles answer order, creates opaque answer IDs, and writes separate
-answer-level and checklist-fact rating sheets. It writes the condition key
-to a separately specified private path; never share that file with raters.
-Use anonymous packet codes such as R1/R2, not rater names.
+absent, shuffles answer order, creates opaque answer IDs, and writes
+evidence-free correctness and checklist-fact sheets. It writes the condition
+key and packet audit to analyst-only paths; never share those files with
+raters. Use anonymous packet codes such as R1/R2, not rater names.
 
 Example after generation is authorized and completed:
 
@@ -26,12 +26,33 @@ python3 research/e2_persona_policy/evaluation/prepare_rating_packets.py \
   --order-seed 20261210
 ```
 
-Prepare a packet separately for each rater, using the same `--seed` to keep
-answer IDs linkable and a different `--order-seed` to give each rater a
-separate order. The condition key must remain with the analyst. The exact evidence passages are
-included for groundedness ratings, so condition labels are hidden but a
-rater may infer the condition from passage content. The reviewer must decide
-whether that operational blinding is acceptable before freeze.
+Prepare the correctness pass separately for each rater, using the same
+`--seed` to keep answer IDs linkable and a different `--order-seed` for each
+rater. After both raters complete correctness and fact scoring, run
+`lock_first_pass.py` on their sheets. The script checks completeness and
+stores file hashes in a restricted lock record. Only then prepare the
+groundedness pass with `--pass groundedness --first-pass-lock PATH --corpus PATH`;
+it creates a separate sheet with the evidence passages. The corpus must match
+the exact SHA-256 recorded in `e2_nested_evidence_audit.md`:
+`2397bcade7431c955e70054c826c1ce7db0659073d00c310dc1f91d5770f67cf`.
+
+The corpus file `data/curriculum/ncert_poc_chunks.json` is intentionally
+ignored by Git and may not be present in a fresh clone. Obtain it from the
+existing authorized project checkout or approved project data store, copy it
+to that exact path, and verify its SHA-256 before groundedness packet
+preparation. Do not use a stub. Do not commit the corpus or a passage extract
+unless its license has been checked and permits redistribution. The packet
+script refuses to create groundedness sheets when the file is missing or its
+hash differs. The correctness/fact pass does not need the corpus.
+
+The groundedness pass uses the same analyst-only condition key created for
+that rater's correctness packet. Keep each rater's private key, audit, and
+lock record outside the shared packet directory; only the groundedness CSV
+is delivered to that rater.
+
+Groundedness evidence may still reveal condition through passage content or
+length. Record this residual inference risk as a limitation. The packet audit,
+condition key, seeds, and lock record must stay outside every rater folder.
 
 The CSV files in `templates/` are schemas. The preparation script fills the
 rating sheets from completed answers and the frozen checklist.
@@ -55,8 +76,12 @@ adjudicated input files access-restricted.
 Do not run the analysis until ratings and adjudication are complete and the
 analysis script has been reviewed and frozen by the supervisor.
 
-`compute_rater_agreement.py` takes the two raters' separate fact-rating and
-answer-rating CSVs. It requires matching item sets, then reports exact
-agreement and quadratic weighted Cohen's kappa for the ordinal 0–2 fact,
-1–5 correctness, and 1–5 groundedness scores. It does not adjudicate or
-combine ratings.
+`compute_rater_agreement.py` takes separate fact, correctness, and
+groundedness files for both raters. It requires matching item sets, then
+reports exact agreement and quadratic weighted Cohen's kappa for the ordinal
+0–2 fact, 1–5 correctness, and 1–5 groundedness scores. It does not
+adjudicate or combine ratings.
+
+The synthetic end-to-end test in `tests/` exercises packet creation, first
+pass locking, agreement calculations, and descriptive summaries on toy data.
+Run it with `python3 -m unittest discover -s research/e2_persona_policy/evaluation/tests -v`.

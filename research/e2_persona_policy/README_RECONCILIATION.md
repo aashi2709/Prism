@@ -7,7 +7,7 @@ This bundle contains the current E2 draft artifacts and v3.4 checklist decisions
 - `prism_e2_checklists_revised.md` and `.csv`: canonical v3.4 checklist files copied from the audited v3.4 bundle. Markdown is the source of truth.
 - `archive/informative_sample_manifest.csv`: archived selection record, retaining 22 eligible and 18 ineligible queries. It is not a prompt input.
 - `SELECTION_RECONCILIATION.md`: exact source run, file hash, and question-level reconciliation with public combined-retrieval results.
-- `DEVIATIONS.md`: pre-generation record of the E2-only Q18 evidence override.
+- `DEVIATIONS.md`: pre-generation record of the E2-only Q18 substitution (chunk 00029 replaces retrieval-supplied chunk 00027); authorization author/date remain unverified.
 - `archive/source_evidence_packet.md`: legacy source packet; not a prompt input. `checklist_source_extract.md` is retained as source-audit material.
 - `evaluation/`: answer-ID randomization, rating packet preparation, rater-agreement and descriptive-analysis scripts, rating templates, and optional judge prompts.
 - `prerequisite_relevance_audit_draft_SUPERSEDED.csv`: retained for audit history only. It is an earlier draft and must not be used to assign current AS/RS/BG/OV classes; use v3.4 checklist/decision log instead.
@@ -17,7 +17,7 @@ This bundle contains the current E2 draft artifacts and v3.4 checklist decisions
 - The 22-query sample matches the corrected-target-mapping retrieval run by exact query text; its path and hash are recorded in the preregistration and `SELECTION_RECONCILIATION.md`, and a byte-identical run snapshot is included under `source_runs/`.
 - v3.4 checklist CSV: 127 records = 126 checklist fact rows + 1 unscored EXT1 external-reference row.
 - Active direct facts: 65 core and 27 optional (active plus active_override; excluded rows omitted).
-- Q18 E2-only override retained; shared retrieval mapping is not changed.
+- Q18 E2-only substitution retained; shared retrieval mapping is not changed. The decision's author/date and authorization remain unverified.
 - Q27: 7 core + 1 optional direct fact. Q33: 6 core + 1 optional direct fact.
 - Q34 P3 is confirmed excluded from scoring and evidence selection for this E2 run; no supporting chunk is mapped.
 - Q27 P3 and Q35/Q36 prerequisite classifications remain pending two independent raters. Rater names have not been supplied.
@@ -26,7 +26,8 @@ This bundle contains the current E2 draft artifacts and v3.4 checklist decisions
 - Scoring remains deferred until raters are selected and named; required source and chunk-provenance checks remain open. Rater identities are not assigned in this draft.
 - Q18 D-02 implementation is recorded, but its author, date, and authorization evidence are unverified.
 - The local Chapter 9 PDF/hash is absent. The supervisor's source spot-check and the specified seven-query chunk-provenance re-audit remain outstanding.
-- The new rating and analysis tools are draft utilities; reviewers must accept the operational blinding limitation and tools before freeze.
+- Rating tools now separate an evidence-free correctness/fact pass from groundedness after a hash lock. Groundedness still carries residual condition-inference risk. The corpus is ignored by Git; its exact hash is enforced before groundedness packet creation, and the acquisition instructions are in `evaluation/README.md`.
+- A synthetic end-to-end test covers packet preparation, first-pass locking, agreement calculations, and toy descriptive analysis. Rater names, the Chapter 9 PDF/hash, pending classifications, and source-provenance checks remain open.
 
 ## Important
 Do not begin answer generation until all freeze requirements in `PREREGISTRATION.md` are met. Do not use the superseded prerequisite audit CSV as the current classification source.

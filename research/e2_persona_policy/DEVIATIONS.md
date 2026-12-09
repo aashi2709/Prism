@@ -13,10 +13,11 @@ outputs; they do not imply supervisor approval or authorize generation.
   mapping.
 - **Reason recorded in the checklist:** Q18 would otherwise have no direct
   evidence facts under the shared mapping. For E2, chunk 00035 supplies the
-  direct facts and chunk 00029 is included as C-only prerequisite evidence.
-- **Manifest effect:** chunk 00029 is appended to C after the unchanged A
-  sequence; it is not added to A. The original C-only addition, chunk
-  00027, is removed and replaced with chunk 00029.
+  direct facts; chunk 00029 replaces retrieval-supplied C-only chunk 00027
+  as prerequisite evidence for P1.
+- **Manifest effect:** chunk 00027 is removed from C and chunk 00029 is
+  selected in its place after the unchanged A sequence. This is a manual
+  substitution to C's evidence, not just an addition.
 - **Analysis handling:** report the pre-specified sensitivity summary with
   Q18 omitted.
 - **Timing:** pre-generation; exact author/date of the original decision

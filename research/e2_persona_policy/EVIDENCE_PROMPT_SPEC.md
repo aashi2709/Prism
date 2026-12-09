@@ -167,7 +167,7 @@ Retry limits, retry seed policy, failure categories, and pair exclusion rules mu
 ## 9. Known evidence qualifications
 
 - Q05: C-only chunk 00113 contains Snell's law, which overlaps with direct fact D1. Preserve the overlap warning and include the planned sensitivity analysis.
-- Q18: chunk 00029 is the manually approved C-only prerequisite addition. Do not restore it to A.
+- Q18: E2 manually substitutes chunk 00029 for the retrieval-supplied C-only chunk 00027 as prerequisite evidence. The authorization author/date are unverified; do not describe this as approved or assign an author/date retrospectively. Do not alter A.
 - Q39: P1 is represented in C. P2 remains exploratory and incomplete because chunk 00172 is absent.
 - Q39 chunk 00168 contains disclosed unrelated eye-bank text. Do not silently edit the chunk.
 
