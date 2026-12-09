@@ -192,6 +192,21 @@ import Layout from "../../layouts/Layout.astro";
               </form>
             </div>
 
+            <div id="completion-actions" class="completion-actions hidden" role="status" aria-live="polite">
+              <div>
+                <strong>Your practice is complete.</strong>
+                <p>Your submitted answers updated your mastery. Choose what you want to do next.</p>
+              </div>
+              <div class="completion-links">
+                <a id="completion-quiz-link" class="completion-primary hidden" href="/assessment/mathematics/quadratic-equations">
+                  Take the quick quiz <span>→</span>
+                </a>
+                <a class="completion-secondary" href="/dashboard#recommendations">
+                  View my revision plan <span>→</span>
+                </a>
+              </div>
+            </div>
+
             <div class="mastery-card">
               <div class="mastery-icon">✦</div>
               <div class="mastery-copy">
@@ -746,7 +761,7 @@ import Layout from "../../layouts/Layout.astro";
         renderQuestion();
       } else {
         answerInput.disabled = true;
-        $("#question-text")!.textContent = "Session complete! Great work. Your submitted answers have updated your mastery.";
+        $("#question-text")!.textContent = "You’ve finished this practice session.";
         $("#question-id")!.textContent = "SESSION COMPLETE";
         $("#question-counter")!.textContent = "All questions completed";
         $("#progress-percent")!.textContent = "100% completed";
@@ -755,6 +770,12 @@ import Layout from "../../layouts/Layout.astro";
         retryButton.classList.add("hidden");
         nextButton.classList.add("hidden");
         $("#feedback")!.classList.add("hidden");
+        $("#completion-actions")!.classList.remove("hidden");
+        const quizLink = $("#completion-quiz-link");
+        const completedConcept = sessionQuestions[0]?.conceptCode || "";
+        if (completedConcept.startsWith("MATH-C4-")) {
+          quizLink?.classList.remove("hidden");
+        }
       }
     });
 
@@ -1088,6 +1109,14 @@ import Layout from "../../layouts/Layout.astro";
     .primary-button { min-width: 155px; background: #202131; color: white; }
     .primary-button:disabled { opacity: .5; cursor: not-allowed; }
     .secondary-button { background: #f0f0f6; color: #62647c; }
+
+    .completion-actions { margin-top: 17px; padding: 16px; border: 1px solid #e3e2f5; border-radius: 12px; background: #f7f6ff; }
+    .completion-actions strong { color: #343347; font-size: 12px; }
+    .completion-actions p { margin: 5px 0 0; color: #7e8090; font-size: 10px; line-height: 1.6; }
+    .completion-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
+    .completion-links a { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; padding: 0 12px; border-radius: 9px; font-size: 10px; font-weight: 700; text-decoration: none; }
+    .completion-primary { background: #202131; color: white; }
+    .completion-secondary { background: white; color: #5551b5; border: 1px solid #e4e2f5; }
 
     .feedback { margin-top: 17px; padding: 15px; border: 1px solid; border-radius: 12px; font-size: 11px; line-height: 1.65; }
     .correct-feedback { border-color: #d7eadd; background: #f2f9f3; color: #356b47; }

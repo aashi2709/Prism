@@ -69,6 +69,15 @@ import Layout from "../../../layouts/Layout.astro";
 
           <div id="feedback" class="feedback hidden"></div>
 
+          <div id="post-quiz-actions" class="post-quiz-actions hidden" aria-live="polite">
+            <strong>Your mastery has been updated.</strong>
+            <p>See what PRISM recommends next, or ask the tutor to revisit this concept.</p>
+            <div class="post-quiz-links">
+              <a href="/dashboard#recommendations">View my revision plan <span>→</span></a>
+              <a href="/learn/mathematics/quadratic-equations?chapter=4">Ask PRISM Tutor <span>→</span></a>
+            </div>
+          </div>
+
 
           <button id="submit-button" type="submit">
             <span>Submit answer</span>
@@ -125,6 +134,9 @@ import Layout from "../../../layouts/Layout.astro";
 
     const feedback =
       document.querySelector("#feedback") as HTMLElement | null;
+
+    const postQuizActions =
+      document.querySelector("#post-quiz-actions") as HTMLElement | null;
 
 
     form?.addEventListener("submit", async (event) => {
@@ -211,13 +223,9 @@ import Layout from "../../../layouts/Layout.astro";
         }
 
 
-        button.innerHTML =
-          '<span>Continue to tutor</span><b>→</b>';
-
-        button.onclick = () => {
-          window.location.href =
-            "/learn/mathematics/quadratic-equations";
-        };
+        button.disabled = true;
+        button.innerHTML = '<span>Answer recorded</span><b>✓</b>';
+        postQuizActions?.classList.remove("hidden");
 
       } catch (error) {
 
@@ -489,6 +497,20 @@ import Layout from "../../../layouts/Layout.astro";
       opacity: .55;
       cursor: default;
     }
+
+    .post-quiz-actions {
+      margin-top: 18px;
+      padding: 17px;
+      border: 1px solid #e2e1f2;
+      border-radius: 13px;
+      background: #f8f7ff;
+    }
+
+    .post-quiz-actions strong { color: #333445; font-size: 13px; }
+    .post-quiz-actions p { margin: 7px 0 13px; color: #737889; font-size: 12px; line-height: 1.6; }
+    .post-quiz-links { display: flex; flex-wrap: wrap; gap: 9px; }
+    .post-quiz-links a { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 12px; border-radius: 9px; background: #202131; color: white; font-size: 11px; font-weight: 650; text-decoration: none; }
+    .post-quiz-links a + a { background: white; border: 1px solid #e4e2f5; color: #5551b5; }
 
 
     .feedback {
