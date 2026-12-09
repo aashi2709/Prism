@@ -1,6 +1,6 @@
 # PRISM E2: Conditional Descriptive Pilot Protocol
 
-**Status: FROZEN.** Tag: `e2-protocol-freeze-2026-12-10`. The tag's full commit hash is recorded below after tag creation. No E2 answers had been generated at freeze. The review was simulated, not real supervisor sign-off; obtain the real supervisor's approval before submitting the paper.
+**Status: FROZEN.** Tag: `e2-protocol-freeze-2026-12-10`. The tag's full commit hash is recorded below after tag creation. No E2 answers had been generated at freeze. The review text in chat was simulated and is not itself supervisor sign-off. The project owner confirmed on 2026-12-10 that the real supervisor approved the protocol before generation; the approval artifact is not included in this repository.
 
 ## 1. Research question and scope
 
@@ -364,9 +364,12 @@ that record is complete. Names may remain private and may be added to the
 paper later. Raters may be selected after answer generation.
 
 The supplied review is simulated and is not recorded as supervisor approval.
-The real supervisor must approve the frozen protocol before paper submission.
-After the four release conditions above, tag the frozen commit and record its
-hash in this protocol, then generate answers under the frozen settings.
+The project owner confirmed on 2026-12-10 that the real supervisor approved
+the protocol before generation. This is a project-owner report; it does not
+reproduce the supervisor's identity or approval artifact. Preserve the actual
+approval separately with the project records. After the four release
+conditions above, tag the frozen commit and record its hash here, then
+generate answers under the frozen settings.
 
 After freeze, document any protocol change in `DEVIATIONS.md`, including date, reason, affected analyses, and whether the change occurred before or after outcome inspection.
 
