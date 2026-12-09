@@ -1,8 +1,10 @@
 # E2 selection reconciliation — resolved to source run
 
 **Status:** source run identified; the discrepancy with the public CSV is
-reconciled. The 22-query sample is still not frozen because the supervisor
-must complete the remaining required checks.
+reconciled. The frozen 22-query sample is recorded in tag
+`e2-protocol-freeze-2026-12-10`; the tag's full commit hash is recorded in
+`PREREGISTRATION.md`. The review described in the conversation was simulated,
+not actual supervisor approval.
 
 ## Observed counts
 

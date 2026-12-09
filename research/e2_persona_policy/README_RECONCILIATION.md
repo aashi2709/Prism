@@ -1,6 +1,6 @@
 # PRISM E2 reconciliation bundle
 
-This bundle contains the current E2 draft artifacts and v3.4 checklist decisions for a proposed 22-query conditional descriptive pilot. The supervisor has approved the descriptive scope in principle but has **not approved protocol freeze or generation**. The 22-query manifest is reconciled to the corrected-target-mapping run; its difference from the public CSV is documented in `SELECTION_RECONCILIATION.md`.
+This bundle contains the frozen E2 protocol and v3.4 checklist decisions for a 22-query conditional descriptive pilot. It is frozen under tag `e2-protocol-freeze-2026-12-10`; the full commit hash is recorded in `PREREGISTRATION.md`. The review described in the conversation was simulated, not actual supervisor approval; obtain the real supervisor's approval before paper submission. The 22-query manifest is reconciled to the corrected-target-mapping run; its difference from the public CSV is documented in `SELECTION_RECONCILIATION.md`.
 
 ## Files
 - `PREREGISTRATION.md`: revised protocol. It removes the obsolete confirmatory hypotheses, p-values, confidence intervals, Holm correction, and non-inferiority claims.
@@ -22,16 +22,16 @@ This bundle contains the current E2 draft artifacts and v3.4 checklist decisions
 - Q27: 7 core + 1 optional direct fact. Q33: 6 core + 1 optional direct fact.
 - Q34 P3 is confirmed excluded from scoring and evidence selection for this E2 run; no supporting chunk is mapped.
 - Q27 P3 and Q35/Q36 prerequisite-classification candidates are excluded from this pilot as unscored under `PENDING_CLASSIFICATION`; they are outside the final 112 facts and 624 rating entries. Reactivation requires a recorded deviation.
-- Raters are not yet selected. Their private record must capture roles, qualifications, independence, and exposure to C outputs/selection logic before freeze; names may remain private.
-- No E2 answers have been generated. This bundle is not frozen or supervisor-ratified.
-- The rater record remains incomplete because no raters have been selected. Roles, qualifications, independence, and exposure to C outputs/selection logic must be recorded before freeze; names may remain private.
+- Raters are not yet selected. Their private record must capture roles, qualifications, independence, and exposure to C outputs/selection logic before any rating packets are issued; names may remain private and can be added to the paper later.
+- At protocol freeze, no E2 answers had been generated. The protocol is not represented as supervisor-ratified.
+- No raters are selected yet. Record each rater's role, qualifications, independence, and exposure to C outputs/selection logic in the private record before issuing any rating packets; names may remain private and be added to the paper later.
 - Q18 D-02 implementation is recorded, but its author, date, and authorization evidence are unverified.
 - Chapter 9 checklist facts are treated as verified against the corpus extract only for this paper; disclose the absence of a PDF hash and source spot-checks as a limitation.
 - Rating tools separate evidence-free correctness/fact scoring from groundedness after a hash lock. Groundedness still carries residual condition-inference risk. The groundedness tool verifies the answer-file hash against the correctness audit and records the first-pass lock hash.
 - The synthetic end-to-end test covers the tooling pipeline, not the rating design. It tests packet preparation, first-pass locking, hash guards, agreement calculations, and toy descriptive analysis.
 
 ## Important
-Do not begin answer generation until all freeze requirements in `PREREGISTRATION.md` are met. Do not use the superseded prerequisite audit CSV as the current classification source.
+Do not begin answer generation until the four release conditions in `PREREGISTRATION.md` are met and the protocol is tagged. The simulated review is not real supervisor sign-off; obtain real supervisor approval before paper submission. Do not use the superseded prerequisite audit CSV as the current classification source.
 
 
 ## Rating workload and scoring reconciliation
@@ -103,7 +103,7 @@ change checklist eligibility or resolve pending classifications.
 ## Generation failure and retry policy
 
 The generation failure, retry, logging, and paired-exclusion rules are
-documented in `GENERATION_FAILURE_POLICY.md`. The supervisor approved this
-policy in principle, including a mechanical repetition definition. It remains
-part of the draft until the full protocol is reconciled, raters are named,
-and the supervisor confirms freeze and generation authorization.
+documented in `GENERATION_FAILURE_POLICY.md`. The supplied review is
+simulated, not actual supervisor approval. Raters need not be selected before
+freeze or generation; complete and date the private rater record before any
+rating packets are issued.

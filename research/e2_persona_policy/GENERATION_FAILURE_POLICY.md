@@ -1,6 +1,6 @@
 # E2 Generation Failure, Retry, and Pair-Exclusion Policy
 
-**Status: DRAFT FOR SUPERVISOR REVIEW. Generation is NOT authorized.**
+**Status: FROZEN WHEN INCLUDED IN THE E2 FREEZE TAG. Do not treat the simulated review as real supervisor sign-off; obtain real supervisor approval before paper submission.**
 
 ## 1. Primary generation rule
 
@@ -112,6 +112,7 @@ For every attempt, retain at least:
 
 ## 8. Authorization
 
-This policy is a proposed protocol rule for supervisor review. It does not
-authorize generation. Primary generation remains locked until the supervisor
-has reviewed and explicitly approved the complete protocol and its settings.
+Primary generation may begin only after the completed protocol is tagged and
+the release conditions in `PREREGISTRATION.md` are met. The simulated review
+is not real supervisor sign-off and must not be represented as such. Obtain
+real supervisor approval before paper submission.

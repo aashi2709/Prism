@@ -95,4 +95,13 @@ Run it with `python3 -m unittest discover -s research/e2_persona_policy/evaluati
 
 Use `RATER_RECORD_TEMPLATE.md` to prepare the restricted rater record. The
 template records role, qualifications, independence, and exposure to C
-outputs and selection logic. Keep names and the completed record private.
+outputs and selection logic. Raters need not be selected for protocol freeze
+or answer generation. Complete and date the private record before issuing
+any rating packets. Keep names and the completed record private.
+
+`../generate_e2_answers.py` executes the frozen 44-prompt set with the
+recorded Ollama model and settings. It validates prompt hashes and the
+rendered-token budget before calling the local endpoint, verifies runtime
+version/model digest, records every attempt and `prompt_eval_count`, enforces
+the retry policy, and excludes incomplete A/C pairs from the primary CSV.
+Generated outputs and run logs are local-only and ignored by Git.

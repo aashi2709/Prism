@@ -1,6 +1,9 @@
 # E2 Prompt Dry Run
 
-Status: DRY RUN ONLY. NOT AUTHORIZED FOR GENERATION.
+Origin: Prepared during the dry-run stage before protocol freeze. These exact
+44 prompt files were subsequently reviewed and frozen for primary generation.
+Use them only through the checks in `../generate_e2_answers.py` after the
+release conditions and protocol tag are in place.
 
 Prompts created: 44
 Queries: 22
@@ -10,10 +13,11 @@ C passage instances: 133
 Manifest SHA-256: e7cdcab211a4ab1e08883a66cc56985f31438bfa95a1879312285576f67f72e4
 Corpus SHA-256: 2397bcade7431c955e70054c826c1ce7db0659073d00c310dc1f91d5770f67cf
 
-Prompt instruction: provisional draft, pending supervisor approval.
+Prompt instruction: frozen wording in `../EVIDENCE_PROMPT_SPEC.md`.
 
-Token counts: NOT MEASURED. Character counts are not token counts.
-No Ollama endpoint was called. No model generation was performed.
+The rendered-token audit is maintained at `../rendered_token_audit.csv`.
+This file records the original dry-run stage, before any Ollama request or
+model generation was performed.
 
 The prompts preserve source chunk text and manifest order.
 Condition labels and chunk IDs are stored in metadata, not inserted

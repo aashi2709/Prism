@@ -4,7 +4,9 @@ Keep the completed record in the access-restricted project location; do not
 commit names or other identifying details. The paper may identify raters by
 anonymous labels.
 
-**Status:** No raters selected yet. Freeze condition 4 remains open.
+**Status:** No raters selected yet. This does not block protocol freeze or
+answer generation. Complete and date this record before issuing any rating
+packets.
 
 Complete one section for each selected rater:
 

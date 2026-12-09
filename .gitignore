@@ -68,6 +68,7 @@ __pycache__/
 # Raw and private experiment records stay local
 results/*
 research/e2_persona_policy/evaluation/private/
+research/e2_persona_policy/results/primary_generation_*/
 
 # Allow only deliberately curated, publication-safe results
 !results/public/

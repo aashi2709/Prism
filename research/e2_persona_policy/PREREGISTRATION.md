@@ -1,6 +1,6 @@
 # PRISM E2: Conditional Descriptive Pilot Protocol
 
-**Status: DRAFT / NOT FROZEN / NOT SUPERVISOR-RATIFIED. No E2 answers have been generated.**
+**Status: FROZEN.** Tag: `e2-protocol-freeze-2026-12-10`. The tag's full commit hash is recorded below after tag creation. No E2 answers had been generated at freeze. The review was simulated, not real supervisor sign-off; obtain the real supervisor's approval before submitting the paper.
 
 ## 1. Research question and scope
 
@@ -31,8 +31,7 @@ Evidence is selected from the same dense top-20 candidate pool. No graph-expande
 Each query-condition has one retained successful generation in the
 primary dataset. Planned generator: Qwen3:8b through Ollama.
 
-Proposed generation settings, subject to explicit supervisor approval
-and pre-generation freeze:
+The following settings are fixed for the frozen generation run:
 
 - Model: qwen3:8b
 - Model digest: 500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41
@@ -239,8 +238,10 @@ packet audit stay with the analyst. Evidence length/content may reveal the
 condition during groundedness scoring; this residual inference risk is a
 limitation. The private rater record must include each rater's role,
 qualifications, independence, and exposure to C outputs and the selection
-logic. Names may remain private and be anonymized in the paper. No raters
-have been selected yet; this record remains incomplete.
+logic. Names may remain private and be added to the paper later. Raters do
+not need to be selected before protocol freeze or answer generation. No
+rating packet may be issued until the private record is completed and dated.
+No raters have been selected yet.
 
 Two independent human raters will evaluate all 44 generated answers
 and all applicable eligible checklist facts. The frozen eligible-count
@@ -335,9 +336,11 @@ entries. Reactivating any candidate requires a recorded protocol deviation.
 
 ## 10. Freeze requirements
 
-This protocol remains DRAFT. Do not tag it as frozen or begin answer
-generation until the following five conditions are complete and the
-supervisor confirms them:
+Freeze record: tag `e2-protocol-freeze-2026-12-10`; full commit hash is
+recorded here in the follow-up metadata commit.
+
+Do not tag this protocol as frozen or begin primary answer generation until
+the following four release conditions are complete:
 
 1. The Q18 before/after effect on both arms is documented; its unknown author
    and date are disclosed; the Q18-omitted sensitivity is reported in the
@@ -348,19 +351,22 @@ supervisor confirms them:
    pre-registered as unscored under `PENDING_CLASSIFICATION`. The 112-fact
    checklist total and 624 rating entries are final; reactivation
    requires a recorded deviation.
-4. A private rater record contains each selected rater's role and
-   qualifications, confirms independence, and records whether either has
-   seen C outputs or the selection logic. Names may remain private and may
-   be anonymized in the paper.
-5. Either record the Chapter 9 PDF hash and spot-check Q05, Q27/Q33, and
+4. Either record the Chapter 9 PDF hash and spot-check Q05, Q27/Q33, and
    Q39, or state in the paper's limitations that Chapter 9 checklist facts
    were verified against the corpus extract only. This protocol adopts the
    latter until a PDF check is recorded.
 
 The synthetic test verifies the tooling pipeline; it does not validate the
-rating design. Once the five conditions are satisfied, send the diff from
-the prior reviewed commit to the supervisor and wait for confirmation before
-tagging the frozen protocol and generating answers.
+rating design. Before any rating packets are issued, complete and date the
+private rater record with each rater's role, qualifications, independence,
+and exposure to C outputs and the selection logic. Do not issue packets before
+that record is complete. Names may remain private and may be added to the
+paper later. Raters may be selected after answer generation.
+
+The supplied review is simulated and is not recorded as supervisor approval.
+The real supervisor must approve the frozen protocol before paper submission.
+After the four release conditions above, tag the frozen commit and record its
+hash in this protocol, then generate answers under the frozen settings.
 
 After freeze, document any protocol change in `DEVIATIONS.md`, including date, reason, affected analyses, and whether the change occurred before or after outcome inspection.
 
@@ -373,5 +379,6 @@ identical prompt, evidence, model, and generation settings on every attempt.
 Only the objective failures defined in that policy permit a retry. If either
 condition in a query pair fails all three attempts, exclude the complete A/C
 pair from the primary paired analysis. Do not average repeated generations.
-This policy remains subject to explicit supervisor approval; generation is
-not authorized.
+This policy is frozen when included in the E2 freeze tag. The simulated
+review is not real supervisor sign-off; obtain real supervisor approval
+before paper submission.
