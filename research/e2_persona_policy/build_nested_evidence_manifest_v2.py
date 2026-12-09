@@ -24,9 +24,9 @@ OUT_MD = E2 / "e2_nested_evidence_audit.md"
 
 # Explicit E2-specific decision:
 # Q18's 00029 is prerequisite P1, not direct evidence.
-# It manually replaces retrieval-supplied C-only chunk 00027, whose inspected
-# text is historical context rather than the P1 definition. Authorization
-# author/date remain unverified; do not assign them retrospectively.
+# D-02 changes both arms: remove 00029 from A; remove retrieval-supplied
+# C-only 00027 and include 00029 in C. The 00027 text is historical context,
+# not the P1 definition. Decision author/date are unknown.
 MANUAL_OVERRIDES = {
     "Q18": {
         "remove_from_A": {"NCERT-CHUNK-00029"},
@@ -218,6 +218,8 @@ for qid in eligible:
     a_ids = a["selected_chunk_ids"].split("|")
     b_ids = b["selected_chunk_ids"].split("|")
     c_ids = c["selected_chunk_ids"].split("|")
+    retrieval_a_ids = a_ids[:]
+    retrieval_c_ids = c_ids[:]
 
     for label, ids in (("A", a_ids), ("B", b_ids), ("C", c_ids)):
         if len(ids) != len(set(ids)):
@@ -359,8 +361,17 @@ for qid in eligible:
 
     if qid == "Q18":
         audit.append(
-            "- E2 manual override: 00029 added to C; 00027 removed; "
-            "00029 was not in original B retrieval."
+            "- D-02 changes both arms. Before: A = "
+            + ", ".join(retrieval_a_ids)
+            + "; C = " + ", ".join(retrieval_c_ids) + "."
+        )
+        audit.append(
+            "- After: A = " + ", ".join(a_ids)
+            + "; C = " + ", ".join(corrected_c) + "."
+        )
+        audit.append(
+            "- The decision removes 00029 from A and removes 00027 from C, "
+            "with 00029 included in C. Its author and date are unknown."
         )
     if qid == "Q05":
         audit.append(
@@ -430,7 +441,7 @@ audit.extend([
     f"- A passage instances: {total_a}",
     f"- Corrected C passage instances: {total_c}",
     f"- C-only additions: {total_additions}",
-    f"- Manual E2 additions: {manual_additions}",
+    f"- Manual E2 evidence changes: {manual_additions}",
     f"- Nested A/C pairs: {len(eligible)}/{len(eligible)}",
     "- A subset of C for every query: PASS",
     "- A passages map to direct target concepts: PASS",
@@ -475,7 +486,7 @@ print("Eligible queries:", len(eligible))
 print("A passage instances:", total_a)
 print("Corrected C passage instances:", total_c)
 print("C-only additions:", total_additions)
-print("Manual E2 additions:", manual_additions)
+print("Manual E2 evidence changes:", manual_additions)
 print("Nested A/C pairs:", f"{len(eligible)}/{len(eligible)}")
 print("Q18 A:", "|".join(query_details["Q18"]["a"]))
 print("Q18 C:", "|".join(query_details["Q18"]["c"]))

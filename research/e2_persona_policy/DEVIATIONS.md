@@ -6,31 +6,32 @@ outputs; they do not imply supervisor approval or authorize generation.
 
 ## D-02 — Q18 E2-only evidence override
 
-- **Status:** implemented in the v3.4 E2 mapping and found consistent in the
-  supervisor's latest file-level review; the original authorization record
-  is still unverified.
+- **Status:** implemented in the v3.4 E2 mapping. The original decision's
+  author and date are unknown; no attributable approval record was located.
 - **Scope:** E2 evidence mapping only. Do not change the shared retrieval
   mapping.
 - **Reason recorded in the checklist:** Q18 would otherwise have no direct
   evidence facts under the shared mapping. For E2, chunk 00035 supplies the
   direct facts; chunk 00029 replaces retrieval-supplied C-only chunk 00027
   as prerequisite evidence for P1.
-- **Manifest effect:** chunk 00027 is removed from C and chunk 00029 is
-  selected in its place after the unchanged A sequence. This is a manual
-  substitution to C's evidence, not just an addition.
+- **Before D-02:** A = 00035, 00034, 00029, 00036, 00037; C = 00035,
+  00034, 00029, 00036, 00037, 00027.
+- **After D-02:** A = 00035, 00034, 00036, 00037; C = 00035, 00034,
+  00036, 00037, 00029.
+- **Manifest effect:** this manual decision changes both arms: 00029 is
+  removed from A, and C removes 00027 and includes 00029. It is a
+  substitution in C plus an exclusion from A, not simply an addition.
 - **Analysis handling:** report the pre-specified sensitivity summary with
   Q18 omitted.
-- **Timing:** pre-generation; exact author/date of the original decision
-  are not verified.
+- **Timing:** the decision was implemented before generation; its date is
+  unknown.
 - **Authorization evidence:** no dated, attributable approval record has
   been located. Do not retrospectively assign an author or date.
 - **Implementation status:** reflected in the E2 checklist, evidence
   manifest v2, and audit; implementation does not establish authorization.
-- **Action required:** locate the original decision or obtain explicit
-  confirmation from the responsible decision-maker before protocol freeze.
-- **Review:** the supervisor has asked that this be recorded as an E2
-  deviation/override. Its implementation is documented, but authorship and
-  authorization remain unverified.
+- **Reporting:** retain the Q18-omitted sensitivity analysis and disclose
+  the unattributed decision and its effect on both arms in the paper's
+  limitations.
 
 ## Selection provenance against the public CSV
 

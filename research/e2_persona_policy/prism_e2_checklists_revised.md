@@ -1,6 +1,6 @@
 # PRISM E2: Checklist Set v3.4
 
-> **DRAFT / PARTIALLY SOURCE-VERIFIED AGAINST ORIGINAL NCERT PDFs; CONDITIONAL 22-QUERY E2 PILOT; NOT FROZEN.** Mathematics checklist facts were checked against the uploaded NCERT Mathematics Reprint 2026–27 PDFs. Science Chapter 9 facts were checked against the official NCERT Chapter 9 PDF. Science Chapter 10 facts for Q07 and Q35–Q39 were checked against the uploaded NCERT Science Chapter 10 Reprint 2026–27 PDF (printed pages 161–167). Q39 EXT1 is explicitly external to NCERT and is not scored. The Chapter 10 PDF is verified; corpus chunk-ID provenance remains a separate mapping audit. Source verification does not resolve outstanding chunk-mapping, rater, classification, or supervisor-approval decisions. Not frozen and not for answer generation.
+> **DRAFT / CONDITIONAL 22-QUERY E2 PILOT; NOT FROZEN.** Mathematics source-page checks and Science Chapter 10 source-page checks are documented in the audit notes. For this paper, Science Chapter 9 checklist facts are treated as verified against the corpus extract only: the Chapter 9 PDF hash and the specified spot-checks were not available for this review. Q39 EXT1 is external to NCERT and is not scored. Pending classification candidates are excluded with reason `PENDING_CLASSIFICATION`. Not frozen and not for answer generation.
 
 This Markdown file is the source of truth. `prism_e2_checklists_v3.4.csv` contains the same checklist facts plus source-page and verification metadata. Decisions are logged in `prism_e2_decision_log_v3.4.md`.
 
@@ -12,12 +12,12 @@ This Markdown file is the source of truth. `prism_e2_checklists_v3.4.csv` contai
 | Primary prerequisite metric (AS facts) | 13 | Q01, Q02, Q07, Q18, Q21, Q22, Q27, Q28, Q31, Q33, Q34, Q38, Q39 |
 | Exploratory remediation metric (RS facts) | 3 | Q07, Q37, Q39 |
 | Any scored prerequisite (AS or RS) | 14 | Q01, Q02, Q07, Q18, Q21, Q22, Q27, Q28, Q31, Q33, Q34, Q37, Q38, Q39 |
-| RS vs BG undecided (two-rater classification) | 2 | Q35, Q36 |
+| Prerequisite-classification candidates excluded | 3 | Q27 P3, Q35, Q36 (`PENDING_CLASSIFICATION`) |
 | No scored prerequisite, classified | 6 | Q03, Q05, Q06, Q15, Q23, Q24 |
-| Prerequisite fact rows by class | | AS 16 (including Q34 P3 excluded pending chunk mapping), RS 4, BG 1, OV 4, merged duplicates (DUP) 4, pending rater classification 1 |
-| Row statuses | | active 104, active_override 4, active_exploratory 4, pending_verification 0, pending_rater_review 1, excluded 13 |
+| Prerequisite fact rows by class | | AS 16 (including Q34 P3 excluded pending chunk mapping), RS 4, BG 1, OV 4, merged duplicates (DUP) 4, excluded pending classification 1 |
+| Row statuses | | active 104, active_override 4, active_exploratory 4, pending_verification 0, pending_rater_review 0, excluded 14 |
 
-| Query | Core direct | Optional direct | AS | RS | Pending (not scored) |
+| Query | Core direct | Optional direct | AS | RS | Excluded pending classification fact rows |
 |---|---|---|---|---|---|
 | Q01 | 3 | 2 | 1 | 0 | 0 |
 | Q02 | 3 | 1 | 1 | 0 | 0 |
@@ -56,7 +56,7 @@ This Markdown file is the source of truth. `prism_e2_checklists_v3.4.csv` contai
 - **R10 Conditional pilot analysis (Option A).** Retain the 22-query informative subset; do not expand to all 40 queries for this E2 run. The inclusion rule is treatment-output-dependent: a query was retained only if combined condition C returned at least one prerequisite passage. Therefore, all E2 results are conditional on this selection rule and cannot estimate overall performance across the 40-query benchmark or establish general effectiveness. Report paired descriptive differences, per-query and per-cluster results, cluster counts, and leave-one-cluster-out descriptions. Do not use confirmatory p-values or confidence intervals, and do not make effectiveness claims. For the primary analysis, retain one successful generation per query-condition. Do not average multiple generations. Any same-seed reruns or different-seed probes are diagnostic only, must be logged separately, and must not be included in the primary scoring dataset. The 18 excluded queries may be described as not meeting the informative-sample eligibility criterion (C returned no prerequisite passage); they are not silently added to the E2 answer sample.
 - **R11 Pre-specified sensitivity analyses.** (a) core only vs all active direct facts; (b) with vs without Q18 override (without = exclude Q18); (c) Q05 strict D1 (speed form only); (d) with vs without Q39; (e) AS only vs AS plus RS (exploratory); (f) Q27 P3 included vs excluded only if two-rater classification is completed before generation; Q34 P3 is excluded for this run pending exact mapping; (g) Q22 reported but flagged (one core fact).
 
-Status values: `active`, `active_override`, `active_exploratory` (RS, secondary only), `pending_verification` (source support unresolved; not scored), `pending_rater_review` (source supported but classification unresolved; not scored), `excluded`. Q34 P3 is `excluded` with reason `PENDING_CHUNK_MAPPING`, not `pending_verification`. Reason codes: BG, OV, DUP, E2-OVR, PENDING_CHUNK_MAPPING.
+Status values: `active`, `active_override`, `active_exploratory` (RS, secondary only), `pending_verification` (source support unresolved; not scored), `pending_rater_review` (source supported but classification unresolved; not scored), `excluded`. Q27 P3 is excluded with reason `PENDING_CLASSIFICATION`; Q34 P3 is excluded with reason `PENDING_CHUNK_MAPPING`. Q35/Q36 prerequisite-classification candidates are excluded at query level with reason `PENDING_CLASSIFICATION`; no candidate facts are included in the scoring checklist. Reactivation requires a recorded protocol deviation. Reason codes: BG, OV, DUP, E2-OVR, PENDING_CHUNK_MAPPING, PENDING_CLASSIFICATION.
 
 ## Historical source-extract verification status (v3.1; superseded by the PDF audit below)
 
@@ -79,20 +79,20 @@ The printed page numbers below refer to the page numbers shown in the NCERT book
 | Q03, Q23, Q24 | Mathematics, Chapter 7 | 107–109 | Verified against uploaded NCERT PDF, Reprint 2026–27 |
 | Q15 | Mathematics, Chapter 4 | 38 | Verified against uploaded NCERT PDF, Reprint 2026–27 |
 | Q18 | Mathematics, Chapter 4 | 39, 42 | Verified against uploaded NCERT PDF, Reprint 2026–27 |
-| Q05 | Science, Chapter 9 | 147–149 | Verified against official NCERT PDF, Reprint 2026–27 |
-| Q06 | Science, Chapter 9 | 157 | Verified against official NCERT PDF, Reprint 2026–27 |
-| Q27, Q28 | Science, Chapter 9 | 135–139 | Verified against official NCERT PDF, Reprint 2026–27 |
-| Q31 | Science, Chapter 9 | 145–147 | Verified against official NCERT PDF, Reprint 2026–27 |
-| Q33 | Science, Chapter 9 | 150–152 | Verified against official NCERT PDF, Reprint 2026–27 |
-| Q34 | Science, Chapter 9 | 142, 155–157 | Main checklist facts verified. P3 is excluded from scoring pending exact corpus chunk mapping for the inherited sign rule. |
+| Q05 | Science, Chapter 9 | 147–149 | Printed page refs retained; this paper treats verification as corpus-extract-only (no PDF hash or spot-check in this review) |
+| Q06 | Science, Chapter 9 | 157 | Printed page refs retained; this paper treats verification as corpus-extract-only (no PDF hash or spot-check in this review) |
+| Q27, Q28 | Science, Chapter 9 | 135–139 | Printed page refs retained; this paper treats verification as corpus-extract-only (no PDF hash or spot-check in this review) |
+| Q31 | Science, Chapter 9 | 145–147 | Printed page refs retained; this paper treats verification as corpus-extract-only (no PDF hash or spot-check in this review) |
+| Q33 | Science, Chapter 9 | 150–152 | Printed page refs retained; this paper treats verification as corpus-extract-only (no PDF hash or spot-check in this review) |
+| Q34 | Science, Chapter 9 | 142, 155–157 | Main checklist facts are treated as corpus-extract-only for this paper. P3 is excluded with reason PENDING_CHUNK_MAPPING. |
 | Q07, Q35, Q36, Q37, Q38, Q39 | Science, Chapter 10 | 161–167 | Verified against uploaded `jesc110.pdf`, Reprint 2026–27; exact chunk-ID provenance remains a separate check. |
 
 **Historical note:** this paragraph described the status before `jesc110.pdf` was uploaded and inspected. It is superseded by the v3.3/v3.4 Chapter 10 verification addendum below.
 
 ### Specific findings
 
-- **Q05 R8:** NCERT Chapter 9 states Snell's law as `sin i / sin r = constant` and identifies that constant as the relative refractive index (printed p.147). It separately defines the speed ratio `v₁/v₂` (p.148). The R8 alternative form is supported, subject to the stated medium convention. The absolute refractive index formula defines `c` as the speed of light in air (p.148); the text also says air speed is marginally less than vacuum (p.148).
-- **Q27 D6/D7 and Q33 D5/D6:** The relevant NCERT tables support the infinity and focus rows. At the focus, the table states that the image position is at infinity and that an image would not be formed; no size or nature is specified. The v3.1 rewording correctly avoids scoring unsupported size/nature claims.
+- **Q05 R8:** The corpus extract contains Snell's law as `sin i / sin r = constant` and identifies that constant as the relative refractive index (printed p.147). It separately defines the speed ratio `v₁/v₂` (p.148). The R8 alternative form is supported, subject to the stated medium convention. The absolute refractive index formula defines `c` as the speed of light in air (p.148); the text also says air speed is marginally less than vacuum (p.148).
+- **Q27 D6/D7 and Q33 D5/D6:** The corpus extract supports the infinity and focus rows. At the focus, the table states that the image position is at infinity and that an image would not be formed; no size or nature is specified. The v3.1 rewording correctly avoids scoring unsupported size/nature claims.
 - **Q27 P3:** `R = 2f` is stated for spherical mirrors of small aperture (printed p.137). It remains unscored pending independent rater classification.
 - **Q34 P3:** NCERT says lens sign conventions use the same distance-sign rules as spherical mirrors, with measurements taken from the optical centre (p.155); the mirror convention places the object to the left and assigns leftward distances negative (p.142). This supports the inference, but the corresponding prerequisite chunk is not explicitly mapped in the current evidence packet. It is confirmed excluded from scoring and E2 evidence selection for this run with reason `PENDING_CHUNK_MAPPING`; do not reactivate it without exact mapping and a reviewed checklist revision.
 - **Q03 D4 and Q23 D4:** the section formula on p.107 already encodes the endpoint weighting; the duplicate rows remain excluded.
@@ -338,7 +338,7 @@ _Query note: D6–D8 checked against the six-row concave-mirror table in chunk 0
 - **P2** [scored] Parallel rays reflected by a concave mirror meet at the principal focus; the distance from pole to focus is the focal length. *(Source chunks: 00076-00077)*
 
 **Pending (not scored)**
-- **P3** [scored; pending two-rater classification, not scored] The centre of curvature C of a concave mirror lies at twice the focal length from the pole (R = 2f). *(Source chunks: 00074, 00077-00078)* _(prerequisite; source text checked, AS classification remains provisional)_
+- **P3** [excluded; unscored] The centre of curvature C of a concave mirror lies at twice the focal length from the pole (R = 2f). *(Source chunks: 00074, 00077-00078)* `PENDING_CLASSIFICATION` _(prerequisite; source fact retained for audit, class unresolved)_
 
 ---
 ### Q28: Which rays are used to construct spherical mirror ray diagrams?
@@ -420,7 +420,7 @@ _Query note: P3 remains pending; the extract gives a general instruction to appl
 
 _NCERT printed page references (verified against uploaded Science Chapter 10 PDF, Reprint 2026–27): 161_
 
-_Query note: Prerequisite passages concern image formation by lenses generally. RS vs BG UNDECIDED; requires the source text. Not scored._
+_Query note: Candidate prerequisite classifications are excluded from this pilot as unscored with reason `PENDING_CLASSIFICATION`; no prerequisite fact from this query enters the 112 eligible facts._
 
 **Direct checklist (scored)**
 - **D1** [core] The cornea is the transparent bulge at the front of the eyeball, and most refraction of incoming light occurs at its outer surface. *(Source chunks: 00155-00156)*
@@ -436,7 +436,7 @@ _Query note: Prerequisite passages concern image formation by lenses generally. 
 
 _NCERT printed page references (verified against uploaded Science Chapter 10 PDF, Reprint 2026–27): 161, 161–162_
 
-_Query note: Chunk 00129 is generic lens-image background. RS vs BG UNDECIDED; requires the source text. Not scored._
+_Query note: Candidate prerequisite classifications are excluded from this pilot as unscored with reason `PENDING_CLASSIFICATION`; no prerequisite fact from this query enters the 112 eligible facts._
 
 **Direct checklist (scored)**
 - **D1** [core] The eye lens forms an inverted real image of the object on the retina. *(Source chunks: 00156)*
@@ -515,7 +515,7 @@ The uploaded `jesc110.pdf` was inspected directly. It is NCERT Class 10 Science,
 - Q37: printed page 163. Myopia, image formation in front of retina, causes (excessive eye-lens curvature or elongated eyeball), and concave-lens correction are stated there.
 - Q38–Q39: printed pages 166–167. Prism refraction/deviation is on page 166; dispersion, spectrum, VIBGYOR, and different bending of colours (red least, violet most) are on page 167.
 
-This verifies that the checklist statements are supported by the NCERT text at the cited pages. It does not independently validate that the listed source chunk IDs are the exact extraction provenance for each statement. Q35/Q36 prerequisite classification and Q27/Q34 rater decisions remain open as recorded elsewhere. Q39 EXT1 remains an external scientific reference, not an NCERT fact and not a scored checklist item.
+These page references are retained as audit notes, but for the paper Chapter 9 facts are treated as verified against the corpus extract only. Exact source chunk provenance is a separate question. Q27 P3 and Q35/Q36 prerequisite candidates are excluded under `PENDING_CLASSIFICATION`; Q34 P3 remains excluded under `PENDING_CHUNK_MAPPING`. Q39 EXT1 remains an external scientific reference, not an NCERT fact and not a scored checklist item.
 
 
 ## v3.4 decision addendum (2026-12-08)
@@ -530,16 +530,16 @@ Q27 (object at F) and Q33 (object at F₁) now separate the NCERT table's image-
 
 ### Current unresolved items
 
-- Q27 P3: source supported, but two independent prerequisite-class raters have not completed the classification. It remains `pending_rater_review` and unscored.
+- Q27 P3: excluded from this pilot and unscored with reason `PENDING_CLASSIFICATION`; its source fact is retained in the audit trail, but its prerequisite class is unresolved.
 - Q34 P3: NCERT page-level inference is supported, but the exact corpus chunk mapping is incomplete. It is confirmed `excluded` from scoring and E2 evidence selection for this run with reason `PENDING_CHUNK_MAPPING`, retained only in the audit trail. Do not reactivate it without an exact supporting chunk and a reviewed checklist revision.
-- Q35/Q36: AS/RS/BG/OV classification remains pending two independent raters.
+- Q35/Q36: candidate prerequisite classifications are excluded from this pilot and unscored with reason `PENDING_CLASSIFICATION`; no candidate fact contributes to the 112 eligible facts.
 - All checklist source wording has page-level support recorded, but exact chunk-ID provenance is not independently re-audited for every row. Supervisor spot-check and ratification remain open.
 
 ### Verification metadata
 
 - Chapter 10 source: `jesc110.pdf`, NCERT Class X Science, Chapter 10, *The Human Eye and the Colourful World*, Reprint 2026–27. SHA-256: `c8ed49fa55eedeb9ee5d5fbfa6d02061adb94075e94a32ca9bd16f4caf67c423`. Inspected against printed pp.161–167 on 2026-12-08. Verifier: assistant source audit; independent supervisor spot-check pending.
 - Mathematics source files: uploaded NCERT Class X Mathematics PDFs `jemh101.pdf`–`jemh114.pdf` and related `jemh1a1.pdf`, `jemh1a2.pdf`, `jemh1an.pdf`, `jemh1ps.pdf`; Reprint 2026–27. SHA-256 hashes are recorded in the companion decision log.
-- Science Chapter 9: official NCERT PDF source as recorded in v3.3; no local PDF copy is present in the current workspace, so a local SHA-256 hash cannot be recorded. Before freeze, the supervisor should verify the 47 associated rows from their own copy of the Reprint 2026–27 PDF, especially Q05 Snell/speed-of-light statements and Q27/Q33 focus rows.
+- Science Chapter 9: for this paper, checklist facts are treated as verified against the corpus extract only. The original PDF SHA-256 and the Q05, Q27/Q33, and Q39 spot-checks were not available for this review; report this source limitation in the paper.
 
 ### Mechanical audit
 

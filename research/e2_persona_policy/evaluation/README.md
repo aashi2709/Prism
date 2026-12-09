@@ -51,6 +51,11 @@ that rater's correctness packet. Keep each rater's private key, audit, and
 lock record outside the shared packet directory; only the groundedness CSV
 is delivered to that rater.
 
+Before preparing groundedness sheets, the tool also requires the supplied
+`--answers` file to have the same SHA-256 as `answers_input_sha256` in that
+rater's correctness packet audit. The groundedness packet audit records both
+the correctness-audit hash and the first-pass lock file hash.
+
 Groundedness evidence may still reveal condition through passage content or
 length. Record this residual inference risk as a limitation. The packet audit,
 condition key, seeds, and lock record must stay outside every rater folder.
@@ -83,6 +88,11 @@ reports exact agreement and quadratic weighted Cohen's kappa for the ordinal
 0–2 fact, 1–5 correctness, and 1–5 groundedness scores. It does not
 adjudicate or combine ratings.
 
-The synthetic end-to-end test in `tests/` exercises packet creation, first
-pass locking, agreement calculations, and descriptive summaries on toy data.
+The synthetic end-to-end test in `tests/` checks the tooling pipeline: packet
+creation, first-pass locking, hash guards, agreement calculations, and
+descriptive summaries on toy data. It does not validate the rating design.
 Run it with `python3 -m unittest discover -s research/e2_persona_policy/evaluation/tests -v`.
+
+Use `RATER_RECORD_TEMPLATE.md` to prepare the restricted rater record. The
+template records role, qualifications, independence, and exposure to C
+outputs and selection logic. Keep names and the completed record private.

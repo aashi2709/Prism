@@ -111,10 +111,10 @@ Use the v3.4 classification:
 - **RS (remediation-supporting):** exploratory metric, reported separately from AS.
 - **BG (background):** not included in scored prerequisite coverage.
 - **OV (overlap):** not included in prerequisite coverage because the content duplicates or directly overlaps an answer fact.
-- **pending_rater_review:** not scored until two independent raters classify it and disagreements are resolved.
+- **pending_rater_review:** not scored unless resolved before freeze; unresolved rows are explicitly excluded with a reason code.
 - **excluded:** not scored; retain the reason and audit trail.
 
-Do not infer usefulness from a concept tag alone. The classification is based on curriculum/source content and the query. Two raters must independently classify pending prerequisite items before generation; record both decisions, disagreements, and the resolution. The supervisor should ratify the final classifications.
+Do not infer usefulness from a concept tag alone. The classification is based on curriculum/source content and the query. Q27 P3 and any candidate prerequisite items for Q35/Q36 are excluded from scoring for this pilot with reason `PENDING_CLASSIFICATION`. They are outside the final 112 eligible facts and 624 rating entries. Reactivating any of them requires a recorded protocol deviation, a revised denominator/workload, and supervisor approval before generation.
 
 ### Fact scoring
 
@@ -124,7 +124,7 @@ For each eligible checklist fact, use:
 - **1:** Mentioned but inadequately explained.
 - **2:** Correctly explained.
 
-The current checklist contains 112 eligible facts:
+The final checklist contains 112 eligible facts:
 
 | Category | Eligible facts | Share of all eligible facts |
 |---|---:|---:|
@@ -146,16 +146,17 @@ separately for conditions A and C:
 
    Number of AS facts scoring 2 / total eligible AS facts × 100.
 
-The current checklist contains 16 eligible AS facts across 13 queries. Thus
+The frozen checklist contains 16 eligible AS facts across 13 queries. Thus
 the pooled AS-coverage denominator is 16 facts per condition (not 22
 queries); report the denominator with each condition's result. Q05 has no
 eligible AS fact because its only prerequisite row is excluded as overlap
-(OV). Q35 and Q36 have no active AS facts pending completion of their
-prerequisite classification work. These queries remain in the paired pilot
-and contribute to other applicable outcomes, but contribute zero items to
-the current AS numerator and denominator. If the two-rater classification
-changes the eligible AS set before freeze, update and freeze the denominator
-before generation.
+(OV). Q27 P3 is excluded as `PENDING_CLASSIFICATION`. Q35 and Q36 have no
+prerequisite facts eligible for this pilot because their candidate
+classifications are excluded as `PENDING_CLASSIFICATION`. Q35 and Q36 remain
+in the paired pilot and contribute to other applicable outcomes, but all
+three queries contribute zero items to the AS numerator and denominator.
+The 16-fact AS denominator and 112-fact total are final for this protocol;
+reactivation requires a recorded deviation before generation.
 
 Do not combine direct core and AS into one primary score. Do not use
 112 as the denominator for either primary outcome.
@@ -200,7 +201,7 @@ contradiction rules and focus-row exceptions exactly as documented
 in the checklist/decision log.
 
 Special pre-specified handling:
-- **Q18:** use the E2-only substitution in v3.4: chunk 00035 supplies direct facts D1–D3; chunk 00029 replaces retrieval-supplied chunk 00027 as C-only prerequisite evidence for P1. Do not alter the shared retrieval mapping. The substitution's author/date and authorization remain unverified; do not assign them retrospectively. Report the planned sensitivity with Q18 omitted.
+- **Q18:** D-02 changes both arms. Before: A = 00035, 00034, 00029, 00036, 00037; C = 00035, 00034, 00029, 00036, 00037, 00027. After: A = 00035, 00034, 00036, 00037; C = 00035, 00034, 00036, 00037, 00029. The decision's author and date are unknown. Retain and report the Q18-omitted sensitivity; disclose the unattributed change and its effect on both arms in the paper's limitations.
 - **Q05:** accept either the speed-ratio or Snell-ratio form for D1, once only. Preserve the strict speed-ratio-only sensitivity analysis.
 - **Q27 and Q33:** the object-at-focus image-position fact is core; the separate “image would not be formed” fact is optional. Do not score extra image-size or real/virtual labels for these focus cases as checklist facts, and do not treat those extra labels alone as contradictions.
 - **Q34:** P3 remains excluded pending exact chunk mapping. Do not score it.
@@ -236,8 +237,10 @@ these sheets are then locked by hash. Only after that lock may pass 2 present
 evidence passages for groundedness ratings. The condition-to-answer key and
 packet audit stay with the analyst. Evidence length/content may reveal the
 condition during groundedness scoring; this residual inference risk is a
-limitation. Raters must be named in the frozen protocol, and their
-independence and any conflicts must be recorded.
+limitation. The private rater record must include each rater's role,
+qualifications, independence, and exposure to C outputs and the selection
+logic. Names may remain private and be anonymized in the paper. No raters
+have been selected yet; this record remains incomplete.
 
 Two independent human raters will evaluate all 44 generated answers
 and all applicable eligible checklist facts. The frozen eligible-count
@@ -252,10 +255,11 @@ In addition, both raters independently assess correctness and
 groundedness for each of the 44 answers. This produces 88 correctness
 ratings and 88 groundedness ratings, or 176 answer-level rating entries.
 
-The planned base workload is therefore 624 independent rating entries:
+The final protocol workload is 624 independent rating entries:
 448 fact-level ratings plus 176 answer-level ratings. This excludes
 adjudication, additional probes, and any separately recorded categorical
-flags. These are planned workload counts, not completed ratings.
+flags. This is the frozen workload count, not a claim that ratings have been
+collected.
 
 RS ratings are reported separately as exploratory and are not included
 in the primary AS prerequisite-coverage outcome.
@@ -307,10 +311,17 @@ Retain all 40 queries in the sample manifest. The 18 ineligible queries are not 
 
 Log every failed attempt, missing rating, and exclusion with its reason. Do not remove a query because its result is inconvenient or unexpected. Do not replace a failed query with a different query without recording a protocol deviation.
 
+Q27 P3 and the Q35/Q36 prerequisite-classification candidates are
+pre-registered as unscored with reason `PENDING_CLASSIFICATION`. These
+exclusions do not change the final 112 eligible facts or 624 rating
+entries. Reactivating any candidate requires a recorded protocol deviation.
+
 ## 9. Threats to validity
 
 - Conditional selection of 22 queries based on combined condition C returning prerequisite evidence.
 - Q39's primary AS evidence includes chunk 00168, which contains unrelated eye-bank text alongside prism content; this evidence contamination must be disclosed and is one reason for the Q39-omitted sensitivity description.
+- The Q18 D-02 evidence decision is unattributed and undated and changes both A and C (00029 removed from A; 00027 removed from C and 00029 included in C). The paper must disclose this limitation and report the prespecified Q18-omitted sensitivity.
+- Chapter 9 checklist facts are treated as verified against the corpus extract only for this paper. The Chapter 9 PDF hash and source spot-checks were not available for this review.
 - One curriculum corpus and fixed dense top-20 candidate pool.
 - Immediate prerequisite graph edges only.
 - Synthetic learner profiles and fixed mastery values.
@@ -324,34 +335,32 @@ Log every failed attempt, missing rating, and exclusion with its reason. Do not 
 
 ## 10. Freeze requirements
 
-This protocol remains DRAFT and answer generation must not begin until all of the following are complete:
+This protocol remains DRAFT. Do not tag it as frozen or begin answer
+generation until the following five conditions are complete and the
+supervisor confirms them:
 
-1. Supervisor verifies the v3.4 checklist and ratifies the conditional descriptive pilot scope.
-2. Two independent raters complete the outstanding prerequisite classifications, including Q27 P3 and Q35/Q36; disagreements are resolved and recorded.
-3. Q34 P3 is confirmed excluded from scoring and evidence selection for this
-   run under reason `PENDING_CHUNK_MAPPING`. Do not reactivate it without an
-   exact supporting corpus chunk and a revised, reviewed checklist.
-4. Supervisor spot-checks the relevant Science Chapter 9 source rows against the original NCERT Class X Science Chapter 9 Reprint 2026–27 PDF, especially Q05, Q27/Q33 focus cases, and Q39. The current workspace does not contain a local PDF copy/hash for Chapter 9.
-5. Re-audit exact source chunk-ID provenance for Q05, Q18, Q27, Q34, Q35,
-   Q36, and Q39 against the corpus and source files; record the row-level
-   results and the Chapter 9 PDF hash.
-6. Confirm the original author and date for D-02 (Q18) using an attributable
-   approval record. If none exists, obtain explicit authorization without
-   retrospectively assigning an author or date.
-7. Q39 EXT1 receives an appropriate external scientific citation before any causal claim is included in the paper. EXT1 remains unscored.
-8. Final generation prompt, evidence manifest, answer-ID randomization
-   procedure, rating templates, scoring/analysis scripts, optional judge
-   prompts, and rating rubrics are reviewed and frozen. Correctness and fact
-   sheets must omit evidence and condition labels; both raters' completed
-   first-pass sheets must be hash-locked before separate groundedness sheets
-   are issued. Keep the condition key and packet audits outside rater folders.
-   Record that groundedness passages may permit condition inference.
-9. Preserve the source retrieval run path and hash and the question-level
-   inclusion/exclusion reconciliation in `SELECTION_RECONCILIATION.md`.
-   Record the frozen Git commit hash and software/model metadata.
-10. Name both raters, confirm their independence, freeze the blinded rating
-   procedure, and record the condition-key custody procedure.
-11. Commit and tag the frozen protocol before answer generation.
+1. The Q18 before/after effect on both arms is documented; its unknown author
+   and date are disclosed; the Q18-omitted sensitivity is reported in the
+   paper's limitations.
+2. The groundedness packet tool verifies that the answers file hash matches
+   the correctness audit and records the first-pass lock file hash.
+3. Q27 P3 and the Q35/Q36 prerequisite-classification candidates are
+   pre-registered as unscored under `PENDING_CLASSIFICATION`. The 112-fact
+   checklist total and 624 rating entries are final; reactivation
+   requires a recorded deviation.
+4. A private rater record contains each selected rater's role and
+   qualifications, confirms independence, and records whether either has
+   seen C outputs or the selection logic. Names may remain private and may
+   be anonymized in the paper.
+5. Either record the Chapter 9 PDF hash and spot-check Q05, Q27/Q33, and
+   Q39, or state in the paper's limitations that Chapter 9 checklist facts
+   were verified against the corpus extract only. This protocol adopts the
+   latter until a PDF check is recorded.
+
+The synthetic test verifies the tooling pipeline; it does not validate the
+rating design. Once the five conditions are satisfied, send the diff from
+the prior reviewed commit to the supervisor and wait for confirmation before
+tagging the frozen protocol and generating answers.
 
 After freeze, document any protocol change in `DEVIATIONS.md`, including date, reason, affected analyses, and whether the change occurred before or after outcome inspection.
 

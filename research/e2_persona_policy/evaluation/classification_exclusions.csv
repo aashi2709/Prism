@@ -1,0 +1,4 @@
+query_id,item_id,status,reason_code,description
+Q27,P3,unscored,PENDING_CLASSIFICATION,Prerequisite-class assignment unresolved; source fact retained in audit trail.
+Q35,QUERY_PREREQUISITE_CANDIDATES,unscored,PENDING_CLASSIFICATION,Candidate prerequisite classifications excluded; no fact from this query enters the scoring checklist.
+Q36,QUERY_PREREQUISITE_CANDIDATES,unscored,PENDING_CLASSIFICATION,Candidate prerequisite classifications excluded; no fact from this query enters the scoring checklist.

@@ -10,6 +10,7 @@ This bundle contains the current E2 draft artifacts and v3.4 checklist decisions
 - `DEVIATIONS.md`: pre-generation record of the E2-only Q18 substitution (chunk 00029 replaces retrieval-supplied chunk 00027); authorization author/date remain unverified.
 - `archive/source_evidence_packet.md`: legacy source packet; not a prompt input. `checklist_source_extract.md` is retained as source-audit material.
 - `evaluation/`: answer-ID randomization, rating packet preparation, rater-agreement and descriptive-analysis scripts, rating templates, and optional judge prompts.
+- `evaluation/classification_exclusions.csv`: pre-registered query/fact exclusions under `PENDING_CLASSIFICATION`; `RATER_RECORD_TEMPLATE.md` specifies the private rater record. No raters are selected yet.
 - `prerequisite_relevance_audit_draft_SUPERSEDED.csv`: retained for audit history only. It is an earlier draft and must not be used to assign current AS/RS/BG/OV classes; use v3.4 checklist/decision log instead.
 
 ## Validation performed
@@ -20,14 +21,14 @@ This bundle contains the current E2 draft artifacts and v3.4 checklist decisions
 - Q18 E2-only substitution retained; shared retrieval mapping is not changed. The decision's author/date and authorization remain unverified.
 - Q27: 7 core + 1 optional direct fact. Q33: 6 core + 1 optional direct fact.
 - Q34 P3 is confirmed excluded from scoring and evidence selection for this E2 run; no supporting chunk is mapped.
-- Q27 P3 and Q35/Q36 prerequisite classifications remain pending two independent raters. Rater names have not been supplied.
-- Chapter 9 PDF local hash is not available in this workspace; supervisor source verification remains required.
+- Q27 P3 and Q35/Q36 prerequisite-classification candidates are excluded from this pilot as unscored under `PENDING_CLASSIFICATION`; they are outside the final 112 facts and 624 rating entries. Reactivation requires a recorded deviation.
+- Raters are not yet selected. Their private record must capture roles, qualifications, independence, and exposure to C outputs/selection logic before freeze; names may remain private.
 - No E2 answers have been generated. This bundle is not frozen or supervisor-ratified.
-- Scoring remains deferred until raters are selected and named; required source and chunk-provenance checks remain open. Rater identities are not assigned in this draft.
+- The rater record remains incomplete because no raters have been selected. Roles, qualifications, independence, and exposure to C outputs/selection logic must be recorded before freeze; names may remain private.
 - Q18 D-02 implementation is recorded, but its author, date, and authorization evidence are unverified.
-- The local Chapter 9 PDF/hash is absent. The supervisor's source spot-check and the specified seven-query chunk-provenance re-audit remain outstanding.
-- Rating tools now separate an evidence-free correctness/fact pass from groundedness after a hash lock. Groundedness still carries residual condition-inference risk. The corpus is ignored by Git; its exact hash is enforced before groundedness packet creation, and the acquisition instructions are in `evaluation/README.md`.
-- A synthetic end-to-end test covers packet preparation, first-pass locking, agreement calculations, and toy descriptive analysis. Rater names, the Chapter 9 PDF/hash, pending classifications, and source-provenance checks remain open.
+- Chapter 9 checklist facts are treated as verified against the corpus extract only for this paper; disclose the absence of a PDF hash and source spot-checks as a limitation.
+- Rating tools separate evidence-free correctness/fact scoring from groundedness after a hash lock. Groundedness still carries residual condition-inference risk. The groundedness tool verifies the answer-file hash against the correctness audit and records the first-pass lock hash.
+- The synthetic end-to-end test covers the tooling pipeline, not the rating design. It tests packet preparation, first-pass locking, hash guards, agreement calculations, and toy descriptive analysis.
 
 ## Important
 Do not begin answer generation until all freeze requirements in `PREREGISTRATION.md` are met. Do not use the superseded prerequisite audit CSV as the current classification source.
@@ -35,7 +36,7 @@ Do not begin answer generation until all freeze requirements in `PREREGISTRATION
 
 ## Rating workload and scoring reconciliation
 
-The preregistration and revised checklist currently define 112 eligible
+The preregistration and revised checklist define a final 112 eligible
 facts across 22 queries:
 
 | Category | Eligible facts | Share |
@@ -46,12 +47,12 @@ facts across 22 queries:
 | RS prerequisites | 4 | 3.6% |
 | **Total** | **112** | **100%** |
 
-The planned evaluation has two conditions (A and C), producing 44
+The final evaluation design has two conditions (A and C), producing 44
 answers in total. The verified 112 eligible facts comprise 92 direct
 facts (65 core and 27 optional) and 20 prerequisite facts (16 AS and
 4 RS).
 
-The planned base rating workload is:
+The final base rating workload is:
 
 - 112 eligible facts per condition.
 - 224 unique fact-answer instances across both conditions.
@@ -61,13 +62,15 @@ The planned base rating workload is:
 - Total: 624 independent rating entries.
 
 The 624 total excludes adjudication, additional probes, and separately
-recorded categorical flags. These are planned workload counts, not
-completed ratings or results.
+recorded categorical flags. This is the final workload count, not a claim
+that ratings have been collected.
 
-The CSV cross-tab confirms that Q27 P3 remains pending classification
-and Q34 P3 is excluded because exact chunk mapping is incomplete. Neither is included
-in the 112 eligible facts. The 13 other excluded checklist rows and
-the unscored EXT1 external reference are also excluded from this count.
+The CSV cross-tab confirms that Q27 P3 is excluded under
+`PENDING_CLASSIFICATION` and Q34 P3 is excluded because exact chunk mapping
+is incomplete. Q35/Q36 candidate classifications are also unscored under
+`PENDING_CLASSIFICATION`. These exclusions are outside the 112 eligible
+facts. The 14 excluded checklist rows and unscored EXT1 reference are not
+included in this count.
 
 ### Outcome reporting
 
@@ -76,10 +79,10 @@ The two primary outcomes are reported separately for each condition:
 1. Direct core coverage (%).
 2. AS prerequisite coverage (%).
 
-The current AS denominator is 16 eligible facts across 13 applicable queries
+The final AS denominator is 16 eligible facts across 13 applicable queries
 per condition. Q05 contributes zero AS facts because its sole prerequisite
-row is excluded as overlap. Q35/Q36 contribute zero currently eligible AS
-facts pending their independent prerequisite classification. Report `n=16`
+row is excluded as overlap. Q27 P3 and the Q35/Q36 prerequisite-classification
+candidates are excluded under `PENDING_CLASSIFICATION`. Report `n=16`
 with each condition's pooled AS coverage; do not treat 22 queries as the AS
 fact denominator.
 

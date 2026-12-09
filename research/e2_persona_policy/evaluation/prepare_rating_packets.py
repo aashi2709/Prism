@@ -139,9 +139,22 @@ def main():
         key_rows = None
         lock = None
         corpus_hash = None
+        correctness_audit_path = None
     else:
         if not key_path.is_file():
             parser.error("groundedness pass requires the private key created during the correctness pass")
+        correctness_audit_path = key_path.with_name(
+            f"{key_path.stem}_correctness_packet_audit.json"
+        )
+        if not correctness_audit_path.is_file():
+            parser.error("groundedness pass requires the correctness packet audit")
+        correctness_audit = json.loads(correctness_audit_path.read_text(encoding="utf-8"))
+        expected_answers_hash = correctness_audit.get("answers_input_sha256")
+        if not expected_answers_hash or sha256(args.answers) != expected_answers_hash:
+            parser.error(
+                "groundedness --answers SHA-256 must match answers_input_sha256 "
+                "from the correctness packet audit"
+            )
         key_rows = read_csv(key_path)
         lock = validate_first_pass_lock(args.first_pass_lock, key_rows)
         corpus_hash = require_corpus(args.corpus)
@@ -274,6 +287,9 @@ def main():
         "condition_key_path": str(key_path),
         "condition_key_sha256": sha256(key_path),
         "first_pass_lock": str(args.first_pass_lock) if args.first_pass_lock else None,
+        "first_pass_lock_sha256": sha256(args.first_pass_lock) if args.first_pass_lock else None,
+        "correctness_audit": str(correctness_audit_path) if correctness_audit_path else None,
+        "correctness_audit_sha256": sha256(correctness_audit_path) if correctness_audit_path else None,
         "corpus_sha256": corpus_hash,
         "note": "Private analyst metadata; do not place in or share with rater packets.",
     }

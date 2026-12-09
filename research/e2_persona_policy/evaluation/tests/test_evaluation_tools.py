@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 import subprocess
 import sys
@@ -77,6 +78,19 @@ class EvaluationToolsTest(unittest.TestCase):
             run("lock_first_pass.py", "--r1-answer", answer_sheet, "--r1-fact", fact_sheet,
                 "--r2-answer", r2_answer, "--r2-fact", r2_fact, "--output", lock)
             self.assertTrue(json.loads(lock.read_text())["locked"])
+            changed_answers = base / "changed_answers.csv"
+            write_csv(changed_answers, ["query_id", "condition", "answer_text"], [
+                {"query_id": "Q01", "condition": "A", "answer_text": "Changed answer A."},
+                {"query_id": "Q01", "condition": "C", "answer_text": "Synthetic answer C."},
+            ])
+            answer_hash_rejected = run(
+                "prepare_rating_packets.py", "--pass", "groundedness",
+                "--answers", changed_answers, "--rater-code", "R1",
+                "--output-dir", base / "answer_hash_packets",
+                "--private-key", key, "--first-pass-lock", lock,
+                "--corpus", base / "wrong_corpus.json", expect=2,
+            )
+            self.assertIn("answers_input_sha256", answer_hash_rejected.stderr)
             wrong_corpus = base / "wrong_corpus.json"
             wrong_corpus.write_text("{}\n", encoding="utf-8")
             rejected = run(
@@ -87,6 +101,22 @@ class EvaluationToolsTest(unittest.TestCase):
                 "--corpus", wrong_corpus, expect=1,
             )
             self.assertIn("corpus SHA-256 mismatch", rejected.stderr)
+
+            # When the authorized local corpus is present, exercise the full
+            # second pass and confirm its audit records the lock-file hash.
+            local_corpus = ROOT / "data" / "curriculum" / "ncert_poc_chunks.json"
+            expected_hash = "2397bcade7431c955e70054c826c1ce7db0659073d00c310dc1f91d5770f67cf"
+            if local_corpus.is_file() and hashlib.sha256(local_corpus.read_bytes()).hexdigest() == expected_hash:
+                run("prepare_rating_packets.py", "--pass", "groundedness",
+                    "--answers", answers, "--rater-code", "R1",
+                    "--output-dir", base / "valid_groundedness_packets",
+                    "--private-key", key, "--first-pass-lock", lock,
+                    "--corpus", local_corpus)
+                ground_audit = json.loads(
+                    (private / "key_groundedness_packet_audit.json").read_text()
+                )
+                lock_hash = hashlib.sha256(lock.read_bytes()).hexdigest()
+                self.assertEqual(ground_audit["first_pass_lock_sha256"], lock_hash)
 
             # Known toy agreement: ratings [0,1,2] vs [0,0,2] yield weighted kappa 0.8.
             common = ["answer_id", "fact_id", "category", "score_0_to_2"]

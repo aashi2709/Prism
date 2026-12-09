@@ -44,7 +44,7 @@ question discrepancies against the public CSV is explained below:
 | Q26 — concave vs convex mirrors | Excluded because the exact source run has zero C prerequisite passages for this query. |
 | Q32 — convex vs concave lenses | Excluded because the exact source run has zero C prerequisite passages for this query. |
 | Q15 — area problem to quadratic | Included because the exact source run has four C prerequisite passages; the public CSV's zero is from a different run. |
-| Q18 — root of a quadratic | Included because the exact source run has a positive C prerequisite count; the E2 mapping also applies D-02, replacing the original C addition with chunk 00029. The public CSV's zero is from a different run. |
+| Q18 — root of a quadratic | Included because the exact source run has a positive C prerequisite count; the E2 mapping also applies D-02 to both arms: remove 00029 from A, and replace C-only 00027 with 00029. The author and date are unknown. The public CSV's zero is from a different run. |
 | Q22 — distance from origin | Included because the exact source run has one C prerequisite passage; the public CSV's zero is from a different run. |
 
 Do not alter eligibility labels or replace the 22-query sample to force
