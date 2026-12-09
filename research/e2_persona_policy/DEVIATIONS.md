@@ -1,13 +1,17 @@
-# E2 pre-generation deviations and overrides
+# E2 deviations and overrides
 
-This is a pre-generation protocol history. No E2 answers have been generated.
-Entries here record changes or overrides relative to shared retrieval
-outputs; they do not imply supervisor approval or authorize generation.
+This file records the pre-generation evidence-mapping decisions and overrides
+relative to shared retrieval outputs. Primary answer generation has since
+been completed under the frozen protocol. The approval status of each
+decision is stated explicitly below.
 
 ## D-02 — Q18 E2-only evidence override
 
-- **Status:** implemented in the v3.4 E2 mapping. The original decision's
-  author and date are unknown; no attributable approval record was located.
+- **Status:** implemented in the v3.4 E2 mapping and approved by the actual
+  supervisor before primary answer generation. The project owner confirmed
+  the supervisor's approval on 2026-12-10. The original decision's author
+  and decision date are not recorded; the approval artifact is retained
+  separately and is not included in this repository.
 - **Scope:** E2 evidence mapping only. Do not change the shared retrieval
   mapping.
 - **Reason recorded in the checklist:** Q18 would otherwise have no direct
@@ -25,8 +29,10 @@ outputs; they do not imply supervisor approval or authorize generation.
   Q18 omitted.
 - **Timing:** the decision was implemented before generation; its date is
   unknown.
-- **Authorization evidence:** no dated, attributable approval record has
-  been located. Do not retrospectively assign an author or date.
+- **Authorization:** actual supervisor approval before generation is
+  confirmed by the project owner. The approval artifact is retained
+  separately and is not included in this repository. Do not retrospectively
+  assign an author or decision date to the original D-02 change.
 - **Implementation status:** reflected in the E2 checklist, evidence
   manifest v2, and audit; implementation does not establish authorization.
 - **Reporting:** retain the Q18-omitted sensitivity analysis and disclose
