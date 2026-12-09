@@ -11,11 +11,11 @@ E2 examines, within a preselected informative subset of the PRISM curriculum ret
 
 The study is a controlled proof-of-concept pilot. It does not test learning gains, establish that synthetic personas represent real learners, or establish general personalization gains.
 
-The benchmark contains 40 queries. The E2 sample retains 22 queries for which corrected combined retrieval condition C returns at least one prerequisite-classified passage. The other 18 queries remain in `informative_sample_manifest.csv` as ineligible under this rule.
+The benchmark contains 40 queries. The E2 sample retains the 22 queries for which corrected combined retrieval condition C returns at least one prerequisite-classified passage in `research/retrieval_evaluation/results/evidence_strategies_corrected_target_mapping/per_query_results.csv` (SHA-256 `e8878c3617537585441a8a93ac4584700da8685d0f126eac111f89142d65b090`). The other 18 queries are recorded as ineligible in `archive/informative_sample_manifest.csv`. The 22-versus-24 discrepancy against the public retrieval CSV is reconciled in `SELECTION_RECONCILIATION.md`; the public CSV is a different run.
 
 **Selection limitation:** inclusion is conditional on the output of condition C. The sample is therefore selected on the evaluated condition's retrieval output, which favours C by construction. All E2 findings are descriptive of this 22-query conditional subset and must not be generalized to all 40 queries or to curriculum questions generally.
 
-**Selection reconciliation is unresolved:** a text-matched audit of the current public retrieval CSV finds 24 questions with at least one prerequisite passage in `C_combined`, while 19 of those question texts appear in the current 22-query E2 manifest. The manifest also contains three question texts with no positive `C_combined` prerequisite count in that public CSV, and omits five questions that do have a positive count there. The E2 manifest records different prerequisite counts for some of these questions. Until the source run, query mapping, and inclusion/exclusion rationale are reconciled and documented, the 22-query sample is not frozen and must not be described as fully explained by the public retrieval results. See `SELECTION_RECONCILIATION.md`.
+**Selection provenance:** inclusion is conditional on the corrected-target-mapping condition C output, which favours C by construction. The exact source-run hash and the reconciliation against the separate public CSV are documented in `SELECTION_RECONCILIATION.md`. This selection discrepancy is reconciled; the protocol remains unfrozen pending the remaining source, rating, and supervisor review items.
 
 The planned generation set is 22 queries × 2 evidence conditions = **44 answers**.
 
@@ -145,6 +145,17 @@ separately for conditions A and C:
 2. **Primary AS prerequisite coverage (%):**
 
    Number of AS facts scoring 2 / total eligible AS facts × 100.
+
+The current checklist contains 16 eligible AS facts across 13 queries. Thus
+the pooled AS-coverage denominator is 16 facts per condition (not 22
+queries); report the denominator with each condition's result. Q05 has no
+eligible AS fact because its only prerequisite row is excluded as overlap
+(OV). Q35 and Q36 have no active AS facts pending completion of their
+prerequisite classification work. These queries remain in the paired pilot
+and contribute to other applicable outcomes, but contribute zero items to
+the current AS numerator and denominator. If the two-rater classification
+changes the eligible AS set before freeze, update and freeze the denominator
+before generation.
 
 Do not combine direct core and AS into one primary score. Do not use
 112 as the denominator for either primary outcome.
@@ -295,6 +306,7 @@ Log every failed attempt, missing rating, and exclusion with its reason. Do not 
 ## 9. Threats to validity
 
 - Conditional selection of 22 queries based on combined condition C returning prerequisite evidence.
+- Q39's primary AS evidence includes chunk 00168, which contains unrelated eye-bank text alongside prism content; this evidence contamination must be disclosed and is one reason for the Q39-omitted sensitivity description.
 - One curriculum corpus and fixed dense top-20 candidate pool.
 - Immediate prerequisite graph edges only.
 - Synthetic learner profiles and fixed mastery values.
@@ -312,17 +324,30 @@ This protocol remains DRAFT and answer generation must not begin until all of th
 
 1. Supervisor verifies the v3.4 checklist and ratifies the conditional descriptive pilot scope.
 2. Two independent raters complete the outstanding prerequisite classifications, including Q27 P3 and Q35/Q36; disagreements are resolved and recorded.
-3. Q34 P3 remains explicitly excluded unless an exact supporting corpus chunk is mapped.
-4. Supervisor spot-checks the relevant Science Chapter 9 source rows against the original NCERT Class X Science Chapter 9 Reprint 2026–27 PDF, especially Q05 and Q27/Q33 focus cases. The current workspace does not contain a local PDF copy/hash for Chapter 9.
-5. Q39 EXT1 receives an appropriate external scientific citation before any causal claim is included in the paper. EXT1 remains unscored.
-6. Final generation prompt, evidence manifest, answer ID randomization procedure, rating rubric, judge prompts, and analysis scripts are frozen.
-7. Reconcile and document the 22-versus-24 selection discrepancy against
-   the exact retrieval run and query mapping; record the rationale for each
-   included or excluded question. Record the Git commit hash and
-   software/model metadata.
-8. Name both raters, confirm their independence, freeze the blinded rating
+3. Q34 P3 is confirmed excluded from scoring and evidence selection for this
+   run under reason `PENDING_CHUNK_MAPPING`. Do not reactivate it without an
+   exact supporting corpus chunk and a revised, reviewed checklist.
+4. Supervisor spot-checks the relevant Science Chapter 9 source rows against the original NCERT Class X Science Chapter 9 Reprint 2026–27 PDF, especially Q05, Q27/Q33 focus cases, and Q39. The current workspace does not contain a local PDF copy/hash for Chapter 9.
+5. Re-audit exact source chunk-ID provenance for Q05, Q18, Q27, Q34, Q35,
+   Q36, and Q39 against the corpus and source files; record the row-level
+   results and the Chapter 9 PDF hash.
+6. Confirm the original author and date for D-02 (Q18) using an attributable
+   approval record. If none exists, obtain explicit authorization without
+   retrospectively assigning an author or date.
+7. Q39 EXT1 receives an appropriate external scientific citation before any causal claim is included in the paper. EXT1 remains unscored.
+8. Final generation prompt, evidence manifest, answer-ID randomization
+   procedure, rating templates, scoring/analysis scripts, optional judge
+   prompts, and rating rubrics are reviewed and frozen. The packet-preparation
+   script must hide explicit condition labels, randomize answer order, and
+   keep the condition key separate. Since groundedness ratings require the
+   supplied evidence passages, record that passage content may permit raters
+   to infer condition even when labels and paired answers are hidden.
+9. Preserve the source retrieval run path and hash and the question-level
+   inclusion/exclusion reconciliation in `SELECTION_RECONCILIATION.md`.
+   Record the frozen Git commit hash and software/model metadata.
+10. Name both raters, confirm their independence, freeze the blinded rating
    procedure, and record the condition-key custody procedure.
-9. Commit and tag the frozen protocol before answer generation.
+11. Commit and tag the frozen protocol before answer generation.
 
 After freeze, document any protocol change in `DEVIATIONS.md`, including date, reason, affected analyses, and whether the change occurred before or after outcome inspection.
 

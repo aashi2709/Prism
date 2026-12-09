@@ -11,7 +11,7 @@ RESULTS = (
     "evidence_strategies_corrected_target_mapping/per_query_results.csv"
 )
 
-manifest_path = E2 / "informative_sample_manifest.csv"
+manifest_path = E2 / "archive" / "informative_sample_manifest.csv"
 targets_path = (
     ROOT / "research/retrieval_evaluation/config/"
     "resolved_query_target_concepts.json"
@@ -226,7 +226,7 @@ for item in included:
             "",
         ])
 
-out = E2 / "source_evidence_packet.md"
+out = E2 / "archive" / "source_evidence_packet.md"
 out.write_text("\n".join(packet), encoding="utf-8")
 
 print("SOURCE PACKET CREATED")

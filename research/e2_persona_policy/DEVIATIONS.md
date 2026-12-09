@@ -6,24 +6,34 @@ outputs; they do not imply supervisor approval or authorize generation.
 
 ## D-02 — Q18 E2-only evidence override
 
-- **Status:** documented in the v3.4 checklist; supervisor ratification
-  remains required.
+- **Status:** implemented in the v3.4 E2 mapping and found consistent in the
+  supervisor's latest file-level review; the original authorization record
+  is still unverified.
 - **Scope:** E2 evidence mapping only. Do not change the shared retrieval
   mapping.
 - **Reason recorded in the checklist:** Q18 would otherwise have no direct
   evidence facts under the shared mapping. For E2, chunk 00035 supplies the
   direct facts and chunk 00029 is included as C-only prerequisite evidence.
 - **Manifest effect:** chunk 00029 is appended to C after the unchanged A
-  sequence; it is not added to A.
+  sequence; it is not added to A. The original C-only addition, chunk
+  00027, is removed and replaced with chunk 00029.
 - **Analysis handling:** report the pre-specified sensitivity summary with
   Q18 omitted.
 - **Timing:** pre-generation; exact author/date of the original decision
-  must be confirmed from the decision history before protocol freeze.
+  are not verified.
+- **Authorization evidence:** no dated, attributable approval record has
+  been located. Do not retrospectively assign an author or date.
+- **Implementation status:** reflected in the E2 checklist, evidence
+  manifest v2, and audit; implementation does not establish authorization.
+- **Action required:** locate the original decision or obtain explicit
+  confirmation from the responsible decision-maker before protocol freeze.
 - **Review:** the supervisor has asked that this be recorded as an E2
-  deviation/override. It is not yet approved for protocol freeze.
+  deviation/override. Its implementation is documented, but authorship and
+  authorization remain unverified.
 
-## Selection discrepancy
+## Selection provenance against the public CSV
 
-The 22-query E2 manifest does not reconcile with the 24 C-positive question
-texts in the current public retrieval CSV. See `SELECTION_RECONCILIATION.md`.
-No selection change is made here; the discrepancy is an open freeze blocker.
+The 22-query E2 manifest matches the 22 C-positive query texts in the
+corrected-target-mapping source run. The public CSV is a different run and
+has 24 C-positive queries. The query-by-query reconciliation and exact source
+file hash are in `SELECTION_RECONCILIATION.md`. The E2 selection is unchanged.

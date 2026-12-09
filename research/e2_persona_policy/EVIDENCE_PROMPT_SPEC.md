@@ -31,7 +31,7 @@ For every query:
 - Preserve the Q18 manual override exactly as documented.
 - Do not add Q39 chunk 00172. Q39 P2 remains exploratory and incompletely represented.
 
-The old build_source_packet.py and source_evidence_packet.md are not authorized as prompt inputs. The old builder uses the earlier informative_sample_manifest.csv and sorts selected IDs.
+The archived `archive/build_source_packet.py`, `archive/source_evidence_packet.md`, and `archive/informative_sample_manifest.csv` are not authorized as prompt inputs. The archived builder sorts selected IDs. Only the validated `e2_nested_evidence_manifest.csv` and the exact corpus chunks it names may be used to construct prompts.
 
 ## 3. Passage formatting
 

@@ -54,7 +54,7 @@ This Markdown file is the source of truth. `prism_e2_checklists_v3.4.csv` contai
 - **R8 Equivalent forms.** Facts are matched by meaning, not wording. A listed fact accepts synonyms, algebraically or definitionally equivalent forms, and reversed order where stated in its `Accept also` line. Equivalent forms earn that fact's credit once; giving several forms earns no extra credit. An incorrect version (e.g. an inverted ratio, the mirror formula for a lens) scores 0 on that fact and is logged as an error. Equivalence applies to the same fact only; a different fact not on the list is handled by R6.
 - **R9 Q39 causal flag.** Q39's checklist is observation-only. For every Q39 answer a rater records a secondary flag: `causal_correct` (consistent with EXT1), `causal_incorrect`, `circular` (e.g. "because different colours bend differently"), or `none`. It is never added to the core score.
 - **R10 Conditional pilot analysis (Option A).** Retain the 22-query informative subset; do not expand to all 40 queries for this E2 run. The inclusion rule is treatment-output-dependent: a query was retained only if combined condition C returned at least one prerequisite passage. Therefore, all E2 results are conditional on this selection rule and cannot estimate overall performance across the 40-query benchmark or establish general effectiveness. Report paired descriptive differences, per-query and per-cluster results, cluster counts, and leave-one-cluster-out descriptions. Do not use confirmatory p-values or confidence intervals, and do not make effectiveness claims. For the primary analysis, retain one successful generation per query-condition. Do not average multiple generations. Any same-seed reruns or different-seed probes are diagnostic only, must be logged separately, and must not be included in the primary scoring dataset. The 18 excluded queries may be described as not meeting the informative-sample eligibility criterion (C returned no prerequisite passage); they are not silently added to the E2 answer sample.
-- **R11 Pre-specified sensitivity analyses.** (a) core only vs all active direct facts; (b) with vs without Q18 override (without = exclude Q18); (c) Q05 strict D1 (speed form only); (d) with vs without Q39; (e) AS only vs AS plus RS (exploratory); (f) Q27 P3 included vs excluded only if two-rater classification is completed before generation; Q34 P3 remains excluded pending chunk mapping; (g) Q22 reported but flagged (one core fact).
+- **R11 Pre-specified sensitivity analyses.** (a) core only vs all active direct facts; (b) with vs without Q18 override (without = exclude Q18); (c) Q05 strict D1 (speed form only); (d) with vs without Q39; (e) AS only vs AS plus RS (exploratory); (f) Q27 P3 included vs excluded only if two-rater classification is completed before generation; Q34 P3 is excluded for this run pending exact mapping; (g) Q22 reported but flagged (one core fact).
 
 Status values: `active`, `active_override`, `active_exploratory` (RS, secondary only), `pending_verification` (source support unresolved; not scored), `pending_rater_review` (source supported but classification unresolved; not scored), `excluded`. Q34 P3 is `excluded` with reason `PENDING_CHUNK_MAPPING`, not `pending_verification`. Reason codes: BG, OV, DUP, E2-OVR, PENDING_CHUNK_MAPPING.
 
@@ -64,7 +64,7 @@ This section records the extract-only checks performed for v3.1. The current per
 
 - Verified and activated: Q05 D5 (00114), Q07 D5 (00159-00160), Q15 D4 (00026), Q18 D4 (00035), Q27 D6 (00086), Q27 D7 (00086, reworded), Q27 P3 (00074, 00077-00078), Q28 D5 (00085, reworded), Q33 D5 (00131), Q33 D6 (00131, reworded), Q39 D4 (00176).
 - Excluded as duplicates: Q03 D4 and Q23 D4; D2 already expresses the endpoint weighting.
-- Still pending and not scored: Q34 P3. Chunk 00137 says to use appropriate signs but does not explicitly state the specific negative sign claim for `u`.
+- Excluded from this E2 run and not scored: Q34 P3. Chunk 00137 says to use appropriate signs but does not explicitly state the specific negative sign claim for `u`; future inclusion requires exact mapping and a reviewed checklist revision.
 - All other checklist rows remain draft and still require full wording/source review against the original PDFs.
 
 
@@ -94,7 +94,7 @@ The printed page numbers below refer to the page numbers shown in the NCERT book
 - **Q05 R8:** NCERT Chapter 9 states Snell's law as `sin i / sin r = constant` and identifies that constant as the relative refractive index (printed p.147). It separately defines the speed ratio `v₁/v₂` (p.148). The R8 alternative form is supported, subject to the stated medium convention. The absolute refractive index formula defines `c` as the speed of light in air (p.148); the text also says air speed is marginally less than vacuum (p.148).
 - **Q27 D6/D7 and Q33 D5/D6:** The relevant NCERT tables support the infinity and focus rows. At the focus, the table states that the image position is at infinity and that an image would not be formed; no size or nature is specified. The v3.1 rewording correctly avoids scoring unsupported size/nature claims.
 - **Q27 P3:** `R = 2f` is stated for spherical mirrors of small aperture (printed p.137). It remains unscored pending independent rater classification.
-- **Q34 P3:** NCERT says lens sign conventions use the same distance-sign rules as spherical mirrors, with measurements taken from the optical centre (p.155); the mirror convention places the object to the left and assigns leftward distances negative (p.142). This supports the inference, but the corresponding prerequisite chunk is not explicitly mapped in the current evidence packet. It is excluded with reason `PENDING_CHUNK_MAPPING` until that corpus mapping is resolved.
+- **Q34 P3:** NCERT says lens sign conventions use the same distance-sign rules as spherical mirrors, with measurements taken from the optical centre (p.155); the mirror convention places the object to the left and assigns leftward distances negative (p.142). This supports the inference, but the corresponding prerequisite chunk is not explicitly mapped in the current evidence packet. It is confirmed excluded from scoring and E2 evidence selection for this run with reason `PENDING_CHUNK_MAPPING`; do not reactivate it without exact mapping and a reviewed checklist revision.
 - **Q03 D4 and Q23 D4:** the section formula on p.107 already encodes the endpoint weighting; the duplicate rows remain excluded.
 
 ### Verification boundary
@@ -412,7 +412,7 @@ _Query note: P3 remains pending; the extract gives a general instruction to appl
 - **P2** [scored] The focal length of a convex lens is positive and that of a concave lens is negative. *(Source chunks: 00137)*
 
 **Excluded from scoring; retained in audit trail**
-- **P3** [scored; excluded pending chunk mapping] Under the sign convention, u is negative for a real object on the incident-light side of the lens. _(prerequisite; audit trail only, not scored)_
+- **P3** [excluded for this E2 run; exact mapping pending for possible future inclusion] Under the sign convention, u is negative for a real object on the incident-light side of the lens. _(prerequisite; audit trail only, not scored)_
   - Audit note: chunk 00137 was cited in the earlier draft, but it does not explicitly state the specific claim that u is negative for a real object on the incident-light side. No exact supporting corpus chunk is mapped. NCERT printed pp.142 and 155 support the page-level inference, but do not substitute for the required chunk mapping.
 
 ---
@@ -531,7 +531,7 @@ Q27 (object at F) and Q33 (object at F₁) now separate the NCERT table's image-
 ### Current unresolved items
 
 - Q27 P3: source supported, but two independent prerequisite-class raters have not completed the classification. It remains `pending_rater_review` and unscored.
-- Q34 P3: NCERT page-level inference is supported, but the exact corpus chunk mapping is incomplete. It is `excluded` with reason `PENDING_CHUNK_MAPPING`, retained only in the audit trail.
+- Q34 P3: NCERT page-level inference is supported, but the exact corpus chunk mapping is incomplete. It is confirmed `excluded` from scoring and E2 evidence selection for this run with reason `PENDING_CHUNK_MAPPING`, retained only in the audit trail. Do not reactivate it without an exact supporting chunk and a reviewed checklist revision.
 - Q35/Q36: AS/RS/BG/OV classification remains pending two independent raters.
 - All checklist source wording has page-level support recorded, but exact chunk-ID provenance is not independently re-audited for every row. Supervisor spot-check and ratification remain open.
 

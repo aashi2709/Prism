@@ -9,7 +9,7 @@ E2 = ROOT / "research/e2_persona_policy"
 
 INPUTS = {
     "retrieval_results": ROOT / "research/retrieval_evaluation/results/evidence_strategies_corrected_target_mapping/per_query_results.csv",
-    "sample_manifest": E2 / "informative_sample_manifest.csv",
+    "sample_manifest": E2 / "archive" / "informative_sample_manifest.csv",
     "target_mapping": ROOT / "research/retrieval_evaluation/config/resolved_query_target_concepts.json",
     "concept_mapping": ROOT / "data/curriculum/ncert_poc_chunk_concept_map.json",
     "corpus": ROOT / "data/curriculum/ncert_poc_chunks.json",

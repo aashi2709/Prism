@@ -1,28 +1,32 @@
 # PRISM E2 reconciliation bundle
 
-This bundle contains the current E2 draft artifacts and v3.4 checklist decisions for a proposed 22-query conditional descriptive pilot. The supervisor has approved the descriptive scope in principle but has **not approved protocol freeze or generation**. The public retrieval results and the current E2 selection manifest do not yet reconcile; see `SELECTION_RECONCILIATION.md`.
+This bundle contains the current E2 draft artifacts and v3.4 checklist decisions for a proposed 22-query conditional descriptive pilot. The supervisor has approved the descriptive scope in principle but has **not approved protocol freeze or generation**. The 22-query manifest is reconciled to the corrected-target-mapping run; its difference from the public CSV is documented in `SELECTION_RECONCILIATION.md`.
 
 ## Files
 - `PREREGISTRATION.md`: revised protocol. It removes the obsolete confirmatory hypotheses, p-values, confidence intervals, Holm correction, and non-inferiority claims.
 - `prism_e2_checklists_revised.md` and `.csv`: canonical v3.4 checklist files copied from the audited v3.4 bundle. Markdown is the source of truth.
-- `informative_sample_manifest.csv`: original 40-query manifest, retaining 22 eligible and 18 ineligible queries.
-- `SELECTION_RECONCILIATION.md`: text-matched comparison with public combined-retrieval results; an open freeze blocker.
+- `archive/informative_sample_manifest.csv`: archived selection record, retaining 22 eligible and 18 ineligible queries. It is not a prompt input.
+- `SELECTION_RECONCILIATION.md`: exact source run, file hash, and question-level reconciliation with public combined-retrieval results.
 - `DEVIATIONS.md`: pre-generation record of the E2-only Q18 evidence override.
-- `source_evidence_packet.md` and `checklist_source_extract.md`: preserved source materials, unchanged.
+- `archive/source_evidence_packet.md`: legacy source packet; not a prompt input. `checklist_source_extract.md` is retained as source-audit material.
+- `evaluation/`: answer-ID randomization, rating packet preparation, rater-agreement and descriptive-analysis scripts, rating templates, and optional judge prompts.
 - `prerequisite_relevance_audit_draft_SUPERSEDED.csv`: retained for audit history only. It is an earlier draft and must not be used to assign current AS/RS/BG/OV classes; use v3.4 checklist/decision log instead.
 
 ## Validation performed
 - Manifest: 40 rows, 22 `informative=True`, 18 `informative=False`.
-- The manifest's informative labels are not yet reconciled with the public retrieval CSV; do not treat the row-count check as validation of the selection rule.
+- The 22-query sample matches the corrected-target-mapping retrieval run by exact query text; its path and hash are recorded in the preregistration and `SELECTION_RECONCILIATION.md`, and a byte-identical run snapshot is included under `source_runs/`.
 - v3.4 checklist CSV: 127 records = 126 checklist fact rows + 1 unscored EXT1 external-reference row.
 - Active direct facts: 65 core and 27 optional (active plus active_override; excluded rows omitted).
 - Q18 E2-only override retained; shared retrieval mapping is not changed.
 - Q27: 7 core + 1 optional direct fact. Q33: 6 core + 1 optional direct fact.
-- Q34 P3 remains excluded pending exact chunk mapping.
-- Q27 P3 and Q35/Q36 prerequisite classifications remain pending two independent raters.
+- Q34 P3 is confirmed excluded from scoring and evidence selection for this E2 run; no supporting chunk is mapped.
+- Q27 P3 and Q35/Q36 prerequisite classifications remain pending two independent raters. Rater names have not been supplied.
 - Chapter 9 PDF local hash is not available in this workspace; supervisor source verification remains required.
 - No E2 answers have been generated. This bundle is not frozen or supervisor-ratified.
-- Scoring remains deferred until raters are named; required source and chunk-provenance checks remain open.
+- Scoring remains deferred until raters are selected and named; required source and chunk-provenance checks remain open. Rater identities are not assigned in this draft.
+- Q18 D-02 implementation is recorded, but its author, date, and authorization evidence are unverified.
+- The local Chapter 9 PDF/hash is absent. The supervisor's source spot-check and the specified seven-query chunk-provenance re-audit remain outstanding.
+- The new rating and analysis tools are draft utilities; reviewers must accept the operational blinding limitation and tools before freeze.
 
 ## Important
 Do not begin answer generation until all freeze requirements in `PREREGISTRATION.md` are met. Do not use the superseded prerequisite audit CSV as the current classification source.
@@ -60,7 +64,7 @@ recorded categorical flags. These are planned workload counts, not
 completed ratings or results.
 
 The CSV cross-tab confirms that Q27 P3 remains pending classification
-and Q34 P3 remains excluded pending chunk mapping. Neither is included
+and Q34 P3 is excluded because exact chunk mapping is incomplete. Neither is included
 in the 112 eligible facts. The 13 other excluded checklist rows and
 the unscored EXT1 external reference are also excluded from this count.
 
@@ -70,6 +74,13 @@ The two primary outcomes are reported separately for each condition:
 
 1. Direct core coverage (%).
 2. AS prerequisite coverage (%).
+
+The current AS denominator is 16 eligible facts across 13 applicable queries
+per condition. Q05 contributes zero AS facts because its sole prerequisite
+row is excluded as overlap. Q35/Q36 contribute zero currently eligible AS
+facts pending their independent prerequisite classification. Report `n=16`
+with each condition's pooled AS coverage; do not treat 22 queries as the AS
+fact denominator.
 
 Direct optional coverage is reported separately. RS coverage is
 exploratory and reported separately from AS. The graded mean is also

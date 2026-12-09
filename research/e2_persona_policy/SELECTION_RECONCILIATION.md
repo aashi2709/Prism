@@ -1,43 +1,59 @@
-# E2 selection reconciliation — open freeze blocker
+# E2 selection reconciliation — resolved to source run
 
-**Status:** unresolved. This file compares the current E2 manifest with the
-public retrieval result CSV by exact query text. It does not establish that
-the public CSV is the source run used to build the E2 manifest.
+**Status:** source run identified; the discrepancy with the public CSV is
+reconciled. The 22-query sample is still not frozen because the supervisor
+must complete the remaining required checks.
 
 ## Observed counts
 
-- The E2 manifest contains 40 query rows: 22 marked informative and 18 not
-  informative.
+- The E2 selection manifest contains 40 query rows: 22 marked informative
+  and 18 not informative.
+- The exact source retrieval run is
+  `research/retrieval_evaluation/results/evidence_strategies_corrected_target_mapping/per_query_results.csv`.
+  SHA-256:
+  `e8878c3617537585441a8a93ac4584700da8685d0f126eac111f89142d65b090`.
+  This matches the retrieval-results hash recorded in
+  `e2_nested_evidence_audit.md`.
+- A byte-identical copy is included at
+  `source_runs/corrected_target_mapping_per_query_results.csv` so reviewers
+  can independently verify the selection from a fresh clone.
+- In that source run, exactly 22 question texts have a positive
+  `C_combined` `prerequisite_passage_count`, and all 22 match the E2
+  informative set by exact query text.
 - `research/retrieval_evaluation/results/public/evidence_strategy_per_query.csv`
   contains 24 query texts with `prerequisite_passage_count > 0` under
   `C_combined`.
-- Exact text comparison finds 19 query texts common to the E2 informative
-  subset and those 24 public C-positive queries.
-- Five public C-positive questions are absent from the E2 informative
-  subset: public query IDs 4, 13, 14, 26, and 32.
-- Three E2 informative questions have no positive C prerequisite count in
-  the public CSV: E2 Q15, Q18, and Q22. Q18 has a documented E2-only manual
-  evidence override, but that alone does not explain the Q15 and Q22
-  discrepancy or validate the overall sample selection.
+- Exact text comparison with the public CSV finds 19 shared positive
+  questions, five public positives absent from the E2 subset, and three E2
+  inclusions absent from the public positive set. The public CSV is a
+  different retrieval run and is not the source used to construct the E2
+  evidence manifest.
 
 ## Interpretation and required resolution
 
-The arithmetic difference of two (24 public positives versus 22 E2 rows)
-does not explain the selection: the exact-text comparison shows five public
-positive questions omitted and three E2 questions outside that public
-positive set. The current artifacts do not provide a documented rationale
-that reconciles these differences. The 22-query sample must not be frozen
-until the team identifies the exact retrieval run and query mapping used to
-construct the manifest, then records a defensible inclusion/exclusion reason
-for each discrepant question. Do not change eligibility labels or silently
-replace the sample to force agreement with this public CSV.
+The 22-versus-24 difference is explained by the public CSV being a different
+run. The corrected-target-mapping source run yields exactly the 22 manifest
+members. The E2 sample remains unchanged. For auditability, each of the eight
+question discrepancies against the public CSV is explained below:
+
+| Question | Reason relative to public CSV |
+|---|---|
+| Q04 — nature of quadratic roots | Excluded because the exact source run has zero C prerequisite passages for this query. |
+| Q13 — elimination method | Excluded because the exact source run has zero C prerequisite passages for this query. |
+| Q14 — false statement from elimination | Excluded because the exact source run has zero C prerequisite passages for this query. |
+| Q26 — concave vs convex mirrors | Excluded because the exact source run has zero C prerequisite passages for this query. |
+| Q32 — convex vs concave lenses | Excluded because the exact source run has zero C prerequisite passages for this query. |
+| Q15 — area problem to quadratic | Included because the exact source run has four C prerequisite passages; the public CSV's zero is from a different run. |
+| Q18 — root of a quadratic | Included because the exact source run has a positive C prerequisite count; the E2 mapping also applies D-02, replacing the original C addition with chunk 00029. The public CSV's zero is from a different run. |
+| Q22 — distance from origin | Included because the exact source run has one C prerequisite passage; the public CSV's zero is from a different run. |
+
+Do not alter eligibility labels or replace the 22-query sample to force
+agreement with the public CSV.
 
 ## Audit procedure
 
-The comparison used the `query` text as the join key, not numeric IDs, since
-the E2 manifest uses `Q01`-style labels while the public CSV uses numeric
-strings. The public positive set was defined as rows where `strategy` is
-`C_combined` and `prerequisite_passage_count` is greater than zero. Re-run
-this comparison against the source retrieval artifact identified by the
-researcher/supervisor before freeze, and retain the artifact hash and
-mapping used.
+The comparison used exact `query` text, not numeric IDs, because the public
+CSV uses numeric strings and the E2 documents use `Q01`-style labels. A
+positive set is defined as rows where `strategy` is `C_combined` and
+`prerequisite_passage_count` is greater than zero. The source run's path and
+hash above are the authoritative selection provenance for this audit.
