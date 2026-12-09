@@ -336,8 +336,8 @@ entries. Reactivating any candidate requires a recorded protocol deviation.
 
 ## 10. Freeze requirements
 
-Freeze record: tag `e2-protocol-freeze-2026-12-10`; full commit hash is
-recorded here in the follow-up metadata commit.
+Freeze record: tag `e2-protocol-freeze-2026-12-10`; frozen commit
+`7ab9412d003f07d1e526d05195641d113b8a1001`.
 
 Do not tag this protocol as frozen or begin primary answer generation until
 the following four release conditions are complete:
