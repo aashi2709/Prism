@@ -1,0 +1,25 @@
+You are answering a school-level academic question using the supplied evidence passages.
+
+Answer the question using only information supported by the supplied passages. Do not use outside knowledge to fill gaps. If the passages do not contain enough information to answer a part of the question, state that the supplied material does not provide enough information.
+
+Give a clear, concise answer. Do not mention evidence IDs, passage numbers, retrieval conditions, or the experimental setup.
+
+Question:
+Which rays are used to construct spherical mirror ray diagrams?
+
+Evidence passages:
+
+[EVIDENCE 1]
+9.2.2 Representation of Images Formed by Spherical Mirrors Using Ray Diagrams We can also study the formation of images by spherical mirrors by drawing ray diagrams. Consider an extended object, of finite size, placed in front of a spherical mirror. Each small portion of the extended object acts like a point source. An infinite number of rays originate from each of these points. To construct the ray diagrams, in order to locate the image of an object, an arbitrarily large number of rays emanating from a point could be considered. However, it is more convenient to consider only two rays, for the sake of clarity of the ray diagram. These rays are so chosen that it is easy to know their directions after reflection from the mirror. The intersection of at least two reflected rays give the posit
+
+[EVIDENCE 2]
+igure 9.4 Figure 9.4 Remember that in all the above cases the laws of reflection are followed. At the point of incidence, the incident ray is reflected in such a way that the angle of reflection equals the angle of incidence. (a) Image formation by Concave Mirror Figure 9.7 illustrates the ray diagrams for the formation of image by a concave mirror for various positions of the object. (b) (a) Figure 9.5 Figure 9.5 Figure 9.5 Figure 9.5 Figure 9.5 (a) (b) Figure 9.6 Figure 9.6 Figure 9.6 Figure 9.6 Figure 9.6 Reprint 2026-27 Science 140 Figure 9.7 Figure 9.7 Figure 9.7 Figure 9.7 Figure 9.7 Ray diagrams for the image formation by a concave mirror Activity 9.4 Activity 9.4 Activity 9.4 Activity 9.4 Activity 9.4 n Draw neat ray diagrams for each position of the object shown in Table 9.1. n Yo
+
+[EVIDENCE 3]
+h of patients. Large concave mirrors are used to concentrate sunlight to produce heat in solar furnaces. (b) Image formation by a Convex Mirror We studied the image formation by a concave mirror. Now we shall study the formation of image by a convex mirror. Reprint 2026-27 Light – Reflection and Refraction 141 We consider two positions of the object for studying the image formed by a convex mirror. First is when the object is at infinity and the second position is when the object is at a finite distance from the mirror. The ray diagrams for the formation of image by a convex mirror for these two positions of the object are shown in Fig.9.8 (a) and (b), respectively. The results are summarised in Table 9.2. Activity 9.5 Activity 9.5 Activity 9.5 Activity 9.5 Activity 9.5 n Take a convex mir
+
+[EVIDENCE 4]
+Activity 9.4 Activity 9.4 Activity 9.4 n Draw neat ray diagrams for each position of the object shown in Table 9.1. n You may take any two of the rays mentioned in the previous section for locating the image. n Compare your diagram with those given in Fig. 9.7. n Describe the nature, position and relative size of the image formed in each case. n Tabulate the results in a convenient format. Uses of concave mirrors Concave mirrors are commonly used in torches, search-lights and vehicles headlights to get powerful parallel beams of light. They are often used as shaving mirrors to see a larger image of the face. The dentists use concave mirrors to see large images of the teeth of patients. Large concave mirrors are used to concentrate sunlight to produce heat in solar furnaces. (b) Image forma
+
+[EVIDENCE 5]
+9.2.1 Image Formation by Spherical Mirrors You have studied about the image formation by plane mirrors. You also know the nature, position and relative size of the images formed by them. How about the images formed by spherical mirrors? How can we locate the image formed by a concave mirror for different positions of the object? Are the images real or virtual? Are they enlarged, diminished or have the same size? We shall explore this with an Activity. Activity 9.3 Activity 9.3 Activity 9.3 Activity 9.3 Activity 9.3 You have already learnt a way of determining the focal length of a concave mirror. In Activity 9.2, you have seen that the sharp bright spot of light you got on the paper is, in fact, the image of the Sun. It was a tiny, real, inverted image. You got the approximate focal length

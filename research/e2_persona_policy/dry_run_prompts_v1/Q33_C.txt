@@ -1,0 +1,28 @@
+You are answering a school-level academic question using the supplied evidence passages.
+
+Answer the question using only information supported by the supplied passages. Do not use outside knowledge to fill gaps. If the passages do not contain enough information to answer a part of the question, state that the supplied material does not provide enough information.
+
+Give a clear, concise answer. Do not mention evidence IDs, passage numbers, retrieval conditions, or the experimental setup.
+
+Question:
+How does a convex lens form images at different object positions?
+
+Evidence passages:
+
+[EVIDENCE 1]
+) Table 9.5 Nature, position and relative size of the image formed by a concave lens for various positions of the object Position of the Position of Relative size of Nature of object the image the image the image At infinity At focus F1 Highly diminished, Virtual and erect point-sized Between infinity and Between focus F1 Diminished Virtual and erect optical centre O and optical centre O of the lens Figure 9.13 Reprint 2026-27 Science 154 (ii) A ray of light passing through a principal focus, after refraction from a convex lens, will emerge parallel to the principal axis. This is shown in Fig. 9.14 (a). A ray of light appearing to meet at the principal focus of a concave lens, after refraction, will emerge parallel to the principal axis. This is shown in Fig.9.14 (b). (iii) A ray of light
+
+[EVIDENCE 2]
+on 155 Figure 9.16 Figure 9.16 Figure 9.16 Figure 9.16 Figure 9.16 The position, size and the nature of the image formed by a convex lens for various positions of the object Figure 9.17 Figure 9.17 Figure 9.17 Figure 9.17 Figure 9.17 Nature, position and relative size of the image formed by a concave lens
+
+[EVIDENCE 3]
+9.3.5 Image Formation in Lenses Using Ray Diagrams We can represent image formation by lenses using ray diagrams. Ray diagrams will also help us to study the nature, position and relative size of the image formed by lenses. For drawing ray diagrams in lenses, alike of spherical mirrors, we consider any two of the following rays – (i) A ray of light from the object, parallel to the principal axis, after refraction from a convex lens, passes through the principal focus on the other side of the lens, as shown in Fig. 9.13 (a). In case of a concave lens, the ray appears to diverge from the principal focus located on the same side of the lens, as shown in Fig. 9.13 (b). (a) (b) Table 9.5 Nature, position and relative size of the image formed by a concave lens for various positions of the object
+
+[EVIDENCE 4]
+F of the lens respectively. Mark them with appropriate letters such as 2F1, F1, F2 and 2F2, respectively. n Place a burning candle, far beyond 2F1 to the left. Obtain a clear sharp image on a screen on the opposite side of the lens. n Note down the nature, position and relative size of the image. n Repeat this Activity by placing object just behind 2F1, between F1 and 2F1 at F1, between F1 and O. Note down and tabulate your observations. The nature, position and relative size of the image formed by convex lens for various positions of the object is summarised in Table 9.4. Let us now do an Activity to study the nature, position and relative size of the image formed by a concave lens. Table 9.4 Nature, position and relative size of the image formed by a convex lens for various positions of
+
+[EVIDENCE 5]
+oncave lens. Table 9.4 Nature, position and relative size of the image formed by a convex lens for various positions of the object Position of the Position of Relative size of Nature of object the image the image the image At infinity At focus F2 Highly diminished, Real and inverted point-sized Beyond 2F1 Between F2 and 2F2 Diminished Real and inverted At 2F1 At 2F2 Same size Real and inverted Between F1 and 2F1 Beyond 2F2 Enlarged Real and inverted At focus F1 At infinity Image would not be formed Between focus F1 On the same side Enlarged Virtual and erect and of the lens as the optical centre O object Reprint 2026-27 Light – Reflection and Refraction 153 The summary of the above Activity is given in Table 9.5 below. Activity 9.13 Activity 9.13 Activity 9.13 Activity 9.13 Activity 9.13 n
+
+[EVIDENCE 6]
+cal surfaces, bulging outwards. Such a lens is called a double convex lens. It is simply called a convex lens. It is thicker at the middle as compared to the edges. Convex lens converges light rays as shown in Fig. 9.12 (a). Hence convex lenses are also called converging lenses. Similarly, a double concave lens is bounded by two spherical surfaces, curved inwards. It is thicker at the edges than at the middle. Such lenses diverge light rays as shown in Fig. 9.12 (b). Such lenses are also called diverging lenses. A double concave lens is simply called a concave lens. A lens, either a convex lens or a concave lens, has two spherical surfaces. Each of these surfaces forms a part of a sphere. The centres of these spheres are called centres of curvature of the lens. The centre of curvature of a

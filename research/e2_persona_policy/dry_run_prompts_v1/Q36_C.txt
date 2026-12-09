@@ -1,0 +1,25 @@
+You are answering a school-level academic question using the supplied evidence passages.
+
+Answer the question using only information supported by the supplied passages. Do not use outside knowledge to fill gaps. If the passages do not contain enough information to answer a part of the question, state that the supplied material does not provide enough information.
+
+Give a clear, concise answer. Do not mention evidence IDs, passage numbers, retrieval conditions, or the experimental setup.
+
+Question:
+How does the retina help us see objects?
+
+Evidence passages:
+
+[EVIDENCE 1]
+he eye lens forms an inverted real image of the object on the retina. The retina is a delicate membrane having enormous number of light-sensitive cells. The light-sensitive cells get activated upon illumination and generate electrical signals. These signals are sent to the brain via the optic nerves. The brain interprets these signals, and finally, processes the information so that we perceive objects as they are.
+
+[EVIDENCE 2]
+10.1 THE HUMAN EYE The human eye is one of the most valuable and sensitive sense organs. It enables us to see the wonderful world and the colours around us. On closing the eyes, we can identify objects to some extent by their smell, taste, sound they make or by touch. It is, however, impossible to identify colours while closing the eyes. Thus, of all the sense organs, the human eye is the most significant one as it enables us to see the beautiful, colourful world around us. The human eye is like a camera. Its lens system forms an image on a light-sensitive screen called the retina. Light enters the eye through a thin membrane called the cornea. It forms the transparent bulge on the front surface of the eyeball as shown in Fig. 10.1. The eyeball is approximately spherical in shape with a di
+
+[EVIDENCE 3]
+lge on the front surface of the eyeball as shown in Fig. 10.1. The eyeball is approximately spherical in shape with a diameter of about 2.3 cm. Most of the refraction for the light rays entering the eye occurs at the outer surface of the cornea. The crystalline lens merely provides the finer adjustment of focal length required to focus objects at different distances on the retina. We find a structure called iris behind the cornea. Iris is a dark muscular diaphragm that controls the size of the pupil. The pupil regulates and controls the amount of light Figure 10.1 Figure 10.1 Figure 10.1 Figure 10.1 Figure 10.1 The human eye Reprint 2026-27 Science 162 entering the eye. The eye lens forms an inverted real image of the object on the retina. The retina is a delicate membrane having enormous
+
+[EVIDENCE 4]
+the above Activity is given in Table 9.5 below. Activity 9.13 Activity 9.13 Activity 9.13 Activity 9.13 Activity 9.13 n Take a concave lens. Place it on a lens stand. n Place a burning candle on one side of the lens. n Look through the lens from the other side and observe the image. Try to get the image on a screen, if possible. If not, observe the image directly through the lens. n Note down the nature, relative size and approximate position of the image. n Move the candle away from the lens. Note the change in the size of the image. What happens to the size of the image when the candle is placed too far away from the lens. What conclusion can you draw from this Activity? A concave lens will always give a virtual, erect and diminished image, irrespective of the position of the object.
+
+[EVIDENCE 5]
+9.3.5 Image Formation in Lenses Using Ray Diagrams We can represent image formation by lenses using ray diagrams. Ray diagrams will also help us to study the nature, position and relative size of the image formed by lenses. For drawing ray diagrams in lenses, alike of spherical mirrors, we consider any two of the following rays – (i) A ray of light from the object, parallel to the principal axis, after refraction from a convex lens, passes through the principal focus on the other side of the lens, as shown in Fig. 9.13 (a). In case of a concave lens, the ray appears to diverge from the principal focus located on the same side of the lens, as shown in Fig. 9.13 (b). (a) (b) Table 9.5 Nature, position and relative size of the image formed by a concave lens for various positions of the object

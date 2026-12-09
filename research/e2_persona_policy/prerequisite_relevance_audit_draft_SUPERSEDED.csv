@@ -1,0 +1,23 @@
+query_id,relevance_classification,audit_reason,prerequisite_checklist_suitable,prerequisite_concept_ids,C_prerequisite_passage_count,annotation_source
+Q01,Partial,"Quadratic equation form is covered, but the selected passages do not adequately explain roots or factorisation.",Limited,MATH-C4-ROOTS,2,manual_annotation
+Q02,Relevant,Coordinate axes and point coordinates provide useful foundations for the distance formula.,Yes,MATH-C7-COORDINATES,1,single_concept_section
+Q03,Weak,"Distance formula and collinearity are related, but do not explain the purpose of the section formula.",No,MATH-C7-DISTANCE-FORMULA,1,single_concept_section
+Q05,Directly useful,The selected passage states Snell's law and defines refractive index.,Yes,SCI-C9-GLASS-SLAB,1,single_concept_section
+Q06,Partial,The lens formula is useful background but does not explain lens power or its relation to focal length.,Limited,SCI-C9-LENS-FORMULA,1,single_concept_section
+Q07,Relevant foundation,Eye anatomy and lens focal-length adjustment provide background for accommodation.,"Yes, with limitations",SCI-C10-HUMAN-EYE,3,single_concept_section
+Q15,Weak,Solving methods and roots do not directly support translating an area situation into a quadratic equation.,No,MATH-C4-FACTORIZATION|MATH-C4-QUADRATIC-FORMULA,4,manual_annotation
+Q18,Partial,"The introduction explains quadratic equations, but the selected passage does not define a root.",Limited,MATH-C4-QUADRATIC-FORM,1,manual_annotation
+Q21,Relevant foundation,Coordinate geometry and coordinates provide useful background for deriving the distance formula.,Yes,MATH-C7-COORDINATES,1,single_concept_section
+Q22,Relevant foundation,Coordinate axes and coordinates support calculating distance from the origin.,Yes,MATH-C7-COORDINATES,1,single_concept_section
+Q23,Weak,Distance formula evidence is only supporting background for applying the section formula.,Limited,MATH-C7-DISTANCE-FORMULA,1,single_concept_section
+Q24,Weak,Distance calculations do not directly establish how to rearrange the section formula to find a ratio.,Limited,MATH-C7-DISTANCE-FORMULA,1,single_concept_section
+Q27,Relevant foundation,Spherical mirror terminology and focal properties support understanding mirror image formation.,Yes,SCI-C9-SPHERICAL-MIRRORS,1,single_concept_section
+Q28,Weak,Mirror terminology and R=2f do not explain the principal rays used in ray diagrams.,No,SCI-C9-SPHERICAL-MIRRORS,2,single_concept_section
+Q31,Relevant foundation,Refraction principles provide useful background for understanding light through a glass slab.,Yes,SCI-C9-REFRACTION,2,single_concept_section
+Q33,Relevant foundation,"Lens types, optical centre and principal focus support understanding convex-lens image formation.",Yes,SCI-C9-SPHERICAL-LENSES,1,single_concept_section
+Q34,Related,Sign convention supports applying the lens formula but is not itself the formula's derivation.,Limited,SCI-C9-LENS-SIGN-CONVENTION,1,single_concept_section
+Q35,Weak,Lens image formation does not adequately explain the anatomy of the human eye.,No,SCI-C9-LENS-IMAGE-FORMATION,2,single_concept_section
+Q36,Weak,Lens image formation does not adequately explain the retina's role in vision.,No,SCI-C9-LENS-IMAGE-FORMATION,2,single_concept_section
+Q37,Related,Accommodation is relevant background but does not explain myopia and its correction.,Limited,SCI-C10-ACCOMMODATION,1,single_concept_section
+Q38,Relevant foundation,Prism refraction and deviation provide useful foundations for understanding dispersion.,Yes,SCI-C10-PRISM,2,single_concept_section
+Q39,Incomplete,"Prism refraction is covered, but wavelength-dependent bending and dispersion are not adequately established.",No,SCI-C10-PRISM,2,single_concept_section

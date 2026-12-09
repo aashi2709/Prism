@@ -1,0 +1,28 @@
+You are answering a school-level academic question using the supplied evidence passages.
+
+Answer the question using only information supported by the supplied passages. Do not use outside knowledge to fill gaps. If the passages do not contain enough information to answer a part of the question, state that the supplied material does not provide enough information.
+
+Give a clear, concise answer. Do not mention evidence IDs, passage numbers, retrieval conditions, or the experimental setup.
+
+Question:
+What causes myopia and how is it corrected?
+
+Evidence passages:
+
+[EVIDENCE 1]
+10.2 DEFECTS OF VISION AND THEIR CORRECTION Sometimes, the eye may gradually lose its power of accommodation. In such conditions, the person cannot see the objects distinctly and comfortably. The vision becomes blurred due to the refractive defects of the eye. There are mainly three common refractive defects of vision. These are (i) myopia or near-sightedness, (ii) Hypermetropia or far- sightedness, and (iii) Presbyopia. These defects can be corrected by the use of suitable spherical lenses. We discuss below these defects and their correction. Reprint 2026-27 The Human Eye and the Colourful World 163 (a) Myopia Myopia is also known as near- sightedness. A person with myopia can see nearby objects clearly but cannot see distant objects distinctly. A person with this defect has the far point
+
+[EVIDENCE 2]
+10.3 (c). Eye-glasses with converging lenses provide the additional focussing power required for forming the image on the retina. (c) Presbyopia The power of accommodation of the eye usually decreases with ageing. For most people, the near point gradually recedes away. They find it difficult to see nearby objects comfortably and distinctly without corrective eye-glasses. This defect is called Presbyopia. It arises due to the gradual Figure 10.2 Figure 10.2 Figure 10.2 Figure 10.2 Figure 10.2 (a), (b) The myopic eye, and (c) correction for myopia with a concave lens Figure 10.3 Figure 10.3 Figure 10.3 Figure 10.3 Figure 10.3 (a), (b) The hypermetropic eye, and (c) correction for hypermetropia N = Near point of a hypermetropic eye. N’ = Near point of a normal eye. Reprint 2026-27 Science 164
+
+[EVIDENCE 3]
+ia can see nearby objects clearly but cannot see distant objects distinctly. A person with this defect has the far point nearer than infinity. Such a person may see clearly upto a distance of a few metres. In a myopic eye, the image of a distant object is formed in front of the retina [Fig. 10.2 (b)] and not at the retina itself. This defect may arise due to (i) excessive curvature of the eye lens, or (ii) elongation of the eyeball. This defect can be corrected by using a concave lens of suitable power. This is illustrated in Fig. 10.2 (c). A concave lens of suitable power will bring the image back on to the retina and thus the defect is corrected. (b) Hypermetropia Hypermetropia is also known as far-sightedness. A person with hypermetropia can see distant objects clearly but cannot see ne
+
+[EVIDENCE 4]
+n consists of a concave lens. It facilitates distant vision. The lower part is a convex lens. It facilitates near vision. These days, it is possible to correct the refractive defects with contact lenses or through surgical interventions. Q U E S T I O N S ? 1. What is meant by power of accommodation of the eye? 2. A person with a myopic eye cannot see objects beyond 1.2 m distinctly. What should be the type of the corrective lens used to restore proper vision? 3. What is the far point and near point of the human eye with normal vision? 4. A student has difficulty reading the blackboard while sitting in the last row. What could be the defect the child is suffering from? How can it be corrected? Reprint 2026-27 The Human Eye and the Colourful World 165
+
+[EVIDENCE 5]
+metropia is also known as far-sightedness. A person with hypermetropia can see distant objects clearly but cannot see nearby objects distinctly. The near point, for the person, is farther away from the normal near point (25 cm). Such a person has to keep a reading material much beyond 25 cm from the eye for comfortable reading. This is because the light rays from a closeby object are focussed at a point behind the retina as shown in Fig. 10.3 (b). This defect arises either because (i) the focal length of the eye lens is too long, or (ii) the eyeball has become too small. This defect can be corrected by using a convex lens of appropriate power. This is illustrated in Fig. 10.3 (c). Eye-glasses with converging lenses provide the additional focussing power required for forming the image on th
+
+[EVIDENCE 6]
+oint of the eye. It is infinity for a normal eye. You may note here a normal eye can see objects clearly that are between 25 cm and infinity. Sometimes, the crystalline lens of people at old age becomes milky and cloudy. This condition is called cataract. This causes partial or complete loss of vision. It is possible to restore vision through a cataract surgery.

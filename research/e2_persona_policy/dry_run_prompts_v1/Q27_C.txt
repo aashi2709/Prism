@@ -1,0 +1,28 @@
+You are answering a school-level academic question using the supplied evidence passages.
+
+Answer the question using only information supported by the supplied passages. Do not use outside knowledge to fill gaps. If the passages do not contain enough information to answer a part of the question, state that the supplied material does not provide enough information.
+
+Give a clear, concise answer. Do not mention evidence IDs, passage numbers, retrieval conditions, or the experimental setup.
+
+Question:
+How does the position of an object affect image formation by a concave mirror?
+
+Evidence passages:
+
+[EVIDENCE 1]
+F, and (e) between P and F. n In one of the cases, you may not get the image on the screen. Identify the position of the object in such a case. Then, look for its virtual image in the mirror itself. n Note down and tabulate your observations. Reprint 2026-27 Science 138 You will see in the above Activity that the nature, position and size of the image formed by a concave mirror depends on the position of the object in relation to points P, F and C. The image formed is real for some positions of the object. It is found to be a virtual image for a certain other position. The image is either magnified, reduced or has the same size, depending on the position of the object. A summary of these observations is given for your reference in Table 9.1.
+
+[EVIDENCE 2]
+h of patients. Large concave mirrors are used to concentrate sunlight to produce heat in solar furnaces. (b) Image formation by a Convex Mirror We studied the image formation by a concave mirror. Now we shall study the formation of image by a convex mirror. Reprint 2026-27 Light – Reflection and Refraction 141 We consider two positions of the object for studying the image formed by a convex mirror. First is when the object is at infinity and the second position is when the object is at a finite distance from the mirror. The ray diagrams for the formation of image by a convex mirror for these two positions of the object are shown in Fig.9.8 (a) and (b), respectively. The results are summarised in Table 9.2. Activity 9.5 Activity 9.5 Activity 9.5 Activity 9.5 Activity 9.5 n Take a convex mir
+
+[EVIDENCE 3]
+o know their directions after reflection from the mirror. The intersection of at least two reflected rays give the position of image of the point object. Any two of the following rays can be considered for locating the image. (i) A ray parallel to the principal axis, after reflection, will pass through the principal focus in case of a concave mirror or appear to diverge from the principal focus in case of a convex mirror. This is illustrated in Fig.9.3 (a) and (b). (a) (b) Figure 9.3 Table 9.1 Image formation by a concave mirror for different positions of the object Position of the Position of the Size of the Nature of the object image image image At infinity At the focus F Highly diminished, Real and inverted point-sized Beyond C Between F and C Diminished Real and inverted At C At C Same
+
+[EVIDENCE 4]
+9.2.1 Image Formation by Spherical Mirrors You have studied about the image formation by plane mirrors. You also know the nature, position and relative size of the images formed by them. How about the images formed by spherical mirrors? How can we locate the image formed by a concave mirror for different positions of the object? Are the images real or virtual? Are they enlarged, diminished or have the same size? We shall explore this with an Activity. Activity 9.3 Activity 9.3 Activity 9.3 Activity 9.3 Activity 9.3 You have already learnt a way of determining the focal length of a concave mirror. In Activity 9.2, you have seen that the sharp bright spot of light you got on the paper is, in fact, the image of the Sun. It was a tiny, real, inverted image. You got the approximate focal length
+
+[EVIDENCE 5]
+igure 9.4 Figure 9.4 Remember that in all the above cases the laws of reflection are followed. At the point of incidence, the incident ray is reflected in such a way that the angle of reflection equals the angle of incidence. (a) Image formation by Concave Mirror Figure 9.7 illustrates the ray diagrams for the formation of image by a concave mirror for various positions of the object. (b) (a) Figure 9.5 Figure 9.5 Figure 9.5 Figure 9.5 Figure 9.5 (a) (b) Figure 9.6 Figure 9.6 Figure 9.6 Figure 9.6 Figure 9.6 Reprint 2026-27 Science 140 Figure 9.7 Figure 9.7 Figure 9.7 Figure 9.7 Figure 9.7 Ray diagrams for the image formation by a concave mirror Activity 9.4 Activity 9.4 Activity 9.4 Activity 9.4 Activity 9.4 n Draw neat ray diagrams for each position of the object shown in Table 9.1. n Yo
+
+[EVIDENCE 6]
+closely. A number of rays parallel to the principal axis are falling on a concave mirror. Observe the reflected rays. They are all meeting/intersecting at a point on the principal axis of the mirror. This point is called the principal focus of the concave mirror. Similarly, observe Fig. 9.2 (b). How are the rays parallel to the principal axis, reflected by a convex mirror? The reflected rays appear to come from a point on the principal axis. This point is called the principal focus of the convex mirror. The principal focus is represented by the letter F. The distance between the pole and the principal focus of a spherical mirror is called the focal length. It is represented by the letter f. Figure 9.2 Figure 9.2 Figure 9.2 Figure 9.2 Figure 9.2 (a) Concave mirror (b) Convex mirror (b) (a)
