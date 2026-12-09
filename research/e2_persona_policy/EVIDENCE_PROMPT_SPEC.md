@@ -1,7 +1,7 @@
 # PRISM E2 Evidence-Prompt Specification
 
 Status: FROZEN WHEN INCLUDED IN THE E2 FREEZE TAG
-Generation: permitted only after the tagged protocol is in place and its release conditions are met. The simulated review is not real supervisor sign-off; obtain real supervisor approval before paper submission.
+Generation: the tagged protocol and its release conditions were in place, and the actual supervisor approved the full E2 protocol, including Q18 D-02, before primary answer generation. The project owner confirmed approval on 2026-12-10; the approval artifact is retained separately and is not included in this repository.
 
 ## 1. Experimental conditions
 
@@ -165,16 +165,17 @@ Retry limits, retry seed policy, failure categories, and pair exclusion rules mu
 ## 9. Known evidence qualifications
 
 - Q05: C-only chunk 00113 contains Snell's law, which overlaps with direct fact D1. Preserve the overlap warning and include the planned sensitivity analysis.
-- Q18: D-02 changes both arms. Before: A = 00035, 00034, 00029, 00036, 00037; C = 00035, 00034, 00029, 00036, 00037, 00027. After: A = 00035, 00034, 00036, 00037; C = 00035, 00034, 00036, 00037, 00029. The decision's author and date are unknown. Retain the Q18-omitted sensitivity and disclose this unattributed change in the paper's limitations.
+- Q18: D-02 changes both arms. Before: A = 00035, 00034, 00029, 00036, 00037; C = 00035, 00034, 00029, 00036, 00037, 00027. After: A = 00035, 00034, 00036, 00037; C = 00035, 00034, 00036, 00037, 00029. The original decision's author and date are not recorded. The actual supervisor approved D-02 before generation, as confirmed by the project owner on 2026-12-10; the approval artifact is retained separately and is not included in this repository. Retain the Q18-omitted sensitivity and disclose the undocumented authorship/date in the paper's limitations.
 - Q39: P1 is represented in C. P2 remains exploratory and incomplete because chunk 00172 is absent.
 - Q39 chunk 00168 contains disclosed unrelated eye-bank text. Do not silently edit the chunk.
 
 ## 10. Authorization gate
 
-Generation may begin after this specification and its release conditions are
-included in the tagged protocol. The review in the conversation was simulated,
-not real supervisor sign-off; obtain the real supervisor's approval before
-paper submission.
+Primary generation was conducted after this specification and its release
+conditions were included in the tagged protocol and the actual supervisor
+approved the full E2 protocol, including Q18 D-02. The project owner confirmed
+approval on 2026-12-10; the approval artifact is retained separately and is
+not included in this repository.
 
 ## Generation failure and retry policy
 
