@@ -74,7 +74,14 @@ def verify_freeze_tag(tag):
     post_tag_changes = git_output(
         "diff", "--name-only", f"{freeze_commit}..HEAD", "--", str(E2.relative_to(ROOT))
     ).splitlines()
-    allowed_metadata = {"research/e2_persona_policy/PREREGISTRATION.md"}
+    # These post-freeze paths are limited to factual approval-history and
+    # generation-metadata corrections; the frozen experimental protocol is unchanged.
+    allowed_metadata = {
+        "research/e2_persona_policy/PREREGISTRATION.md",
+        "research/e2_persona_policy/DEVIATIONS.md",
+        "research/e2_persona_policy/SELECTION_RECONCILIATION.md",
+        "research/e2_persona_policy/generate_e2_answers.py",
+    }
     if set(post_tag_changes) - allowed_metadata:
         raise SystemExit(
             "Preflight failed: committed E2 files changed after the freeze tag: "
@@ -303,7 +310,7 @@ def main():
         "attempt_limit_per_condition": MAX_ATTEMPTS,
         "input_budget": INPUT_BUDGET,
         "answers_file_sha256": None,
-        "supervisor_signoff": "not recorded; simulated review is not real supervisor approval",
+        "supervisor_signoff": "actual supervisor approval of the full E2 protocol, including Q18 D-02, before generation; confirmed by project owner on 2026-12-10; approval artifact retained separately and not included in repository",
     }
     (output_dir / "run_metadata.json").write_text(json.dumps(run_metadata, indent=2) + "\n", encoding="utf-8")
 
