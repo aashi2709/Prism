@@ -9,6 +9,7 @@ const subjects = [
     chapters: 14,
     href: "/library/mathematics",
     icon: "∑",
+    available: true,
   },
   {
     name: "Science",
@@ -16,6 +17,7 @@ const subjects = [
     chapters: 2,
     href: "/subjects/science",
     icon: "◈",
+    available: false,
   },
 ];
 
@@ -212,8 +214,13 @@ const learningJourney = [
         <div class="grid gap-5 md:grid-cols-2">
           {subjects.map((subject) => (
             <a
-              href={subject.href}
-              class="group rounded-3xl border border-gray-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              href={subject.available ? subject.href : undefined}
+              aria-disabled={subject.available ? undefined : "true"}
+              class:list={[
+                "group rounded-3xl border border-gray-200 bg-white p-7 shadow-sm transition",
+                subject.available && "hover:-translate-y-0.5 hover:shadow-md",
+                !subject.available && "cursor-default",
+              ]}
             >
               <div class="mb-8 flex items-start justify-between">
                 <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f4f4f8] text-lg font-semibold text-[#30313d]">
@@ -253,11 +260,13 @@ const learningJourney = [
 
               <div class="mt-6 flex items-center justify-between border-t border-gray-100 pt-5">
                 <span class="text-sm font-medium text-gray-600">
-                  View subject
+                  {subject.available ? "View subject" : "Student tools coming soon"}
                 </span>
-                <span class="text-gray-300 transition group-hover:translate-x-1 group-hover:text-gray-700">
-                  →
-                </span>
+                {subject.available && (
+                  <span class="text-gray-300 transition group-hover:translate-x-1 group-hover:text-gray-700">
+                    →
+                  </span>
+                )}
               </div>
             </a>
           ))}
