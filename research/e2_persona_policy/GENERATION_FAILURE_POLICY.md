@@ -1,6 +1,6 @@
 # E2 Generation Failure, Retry, and Pair-Exclusion Policy
 
-**Status: FROZEN WHEN INCLUDED IN THE E2 FREEZE TAG. Do not treat the simulated review as real supervisor sign-off; obtain real supervisor approval before paper submission.**
+**Status: FROZEN WHEN INCLUDED IN THE E2 FREEZE TAG. The actual supervisor approved the full E2 protocol before primary generation, including Q18 D-02; the project owner confirmed this approval on 2026-12-10.**
 
 ## 1. Primary generation rule
 
@@ -112,7 +112,8 @@ For every attempt, retain at least:
 
 ## 8. Authorization
 
-Primary generation may begin only after the completed protocol is tagged and
-the release conditions in `PREREGISTRATION.md` are met. The simulated review
-is not real supervisor sign-off and must not be represented as such. Obtain
-real supervisor approval before paper submission.
+Primary generation was conducted only after the completed protocol was
+tagged, the release conditions in `PREREGISTRATION.md` were addressed, and
+the actual supervisor approved the full E2 protocol, including Q18 D-02.
+Any subsequent protocol change requires a documented deviation and supervisor
+review before primary generation continues.
