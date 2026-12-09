@@ -4,26 +4,26 @@ import Layout from "../../layouts/Layout.astro";
 const chapters = [
   {
     number: "03",
+    chapterNumber: 3,
+    codePrefix: "MATH-C3-",
     title: "Pair of Linear Equations in Two Variables",
     description: "Graphical and algebraic methods for solving linear equations.",
-    progress: 82,
-    status: "Strong foundation",
     featured: false,
   },
   {
     number: "04",
+    chapterNumber: 4,
+    codePrefix: "MATH-C4-",
     title: "Quadratic Equations",
     description: "Understand roots, factorisation, and the nature of solutions.",
-    progress: 68,
-    status: "In progress",
     featured: true,
   },
   {
     number: "07",
+    chapterNumber: 7,
+    codePrefix: "MATH-C7-",
     title: "Coordinate Geometry",
     description: "Explore distance, section formula, and coordinates.",
-    progress: 41,
-    status: "Getting started",
     featured: false,
   },
 ];
@@ -73,7 +73,7 @@ const chapters = [
             Class 10
           </span>
 
-          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-[#e7e7f8] text-sm font-semibold text-[#5555a5]">
+          <div id="learner-avatar" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#e7e7f8] text-sm font-semibold text-[#5555a5]">
             A
           </div>
         </div>
@@ -129,8 +129,8 @@ const chapters = [
                   Overall progress
                 </p>
 
-                <p class="mt-1 text-2xl font-semibold text-[#171923]">
-                  64%
+                <p id="overall-progress-value" class="mt-1 text-2xl font-semibold text-[#171923]">
+                  Loading...
                 </p>
               </div>
 
@@ -174,8 +174,8 @@ const chapters = [
             <a
               href={
                 chapter.featured
-                  ? "/learn/mathematics/quadratic-equations"
-                  : "#"
+                  ? `/learn/mathematics/quadratic-equations?chapter=${chapter.chapterNumber}`
+                  : `/learn/mathematics/quadratic-equations?chapter=${chapter.chapterNumber}`
               }
               class:list={[
                 "group block rounded-3xl border bg-white p-6 shadow-sm transition",
@@ -229,7 +229,7 @@ const chapters = [
                       </span>
 
                       <span class="font-semibold text-gray-600">
-                        {chapter.progress}%
+                        <span data-chapter-progress={chapter.chapterNumber}>Loading...</span>
                       </span>
 
                     </div>
@@ -237,13 +237,14 @@ const chapters = [
                     <div class="h-2 overflow-hidden rounded-full bg-gray-100">
 
                       <div
+                        data-chapter-bar={chapter.chapterNumber}
                         class:list={[
                           "h-full rounded-full",
                           chapter.featured
                             ? "bg-[#6366f1]"
                             : "bg-gray-400",
                         ]}
-                        style={`width: ${chapter.progress}%`}
+                        style="width: 0%"
                       >
                       </div>
 
@@ -257,7 +258,7 @@ const chapters = [
                 <div class="flex shrink-0 items-center justify-between gap-5 md:w-44 md:flex-col md:items-end">
 
                   <span class="text-xs font-medium text-gray-400">
-                    {chapter.status}
+                    <span data-chapter-status={chapter.chapterNumber}>Loading mastery...</span>
                   </span>
 
                   <span class="flex items-center gap-2 text-sm font-medium text-gray-600 transition group-hover:text-[#6366f1]">
@@ -335,3 +336,73 @@ const chapters = [
 
   </div>
 </Layout>
+
+<script>
+  import { getDashboardData } from "../../lib/api";
+  import { requireCurrentUser } from "../../lib/session";
+
+  const learner = requireCurrentUser();
+  const avatar = document.querySelector<HTMLElement>("#learner-avatar");
+  const overall = document.querySelector<HTMLElement>("#overall-progress-value");
+
+  if (avatar) avatar.textContent = learner.name.trim().charAt(0).toUpperCase() || "P";
+
+  try {
+    const data = await getDashboardData(learner.userId);
+    const mathematics = data.concepts.filter(
+      (concept) => concept.subject.toLowerCase() === "mathematics",
+    );
+    const overallProgress = mathematics.length
+      ? Math.round(
+          mathematics.reduce((sum, concept) => sum + concept.mastery, 0) /
+            mathematics.length *
+            100,
+        )
+      : 0;
+
+    if (overall) overall.textContent = `${overallProgress}%`;
+
+    for (const chapter of [3, 4, 7]) {
+      const concepts = mathematics.filter((concept) =>
+        concept.code.startsWith(`MATH-C${chapter}-`),
+      );
+      const progress = concepts.length
+        ? Math.round(
+            concepts.reduce((sum, concept) => sum + concept.mastery, 0) /
+              concepts.length *
+              100,
+          )
+        : 0;
+      const status = !concepts.length || concepts.every((concept) => concept.mastery === 0)
+        ? "Not started"
+        : concepts.every((concept) => concept.status === "mastered")
+          ? "Mastered"
+          : concepts.some((concept) => concept.status === "needs_review")
+            ? "Needs review"
+            : "In progress";
+
+      const progressLabel = document.querySelector<HTMLElement>(
+        `[data-chapter-progress="${chapter}"]`,
+      );
+      const progressBar = document.querySelector<HTMLElement>(
+        `[data-chapter-bar="${chapter}"]`,
+      );
+      const statusLabel = document.querySelector<HTMLElement>(
+        `[data-chapter-status="${chapter}"]`,
+      );
+
+      if (progressLabel) progressLabel.textContent = `${progress}%`;
+      if (progressBar) progressBar.style.width = `${progress}%`;
+      if (statusLabel) statusLabel.textContent = status;
+    }
+  } catch (error) {
+    console.error("Mathematics mastery could not be loaded:", error);
+    if (overall) overall.textContent = "Unavailable";
+    document.querySelectorAll<HTMLElement>("[data-chapter-progress]").forEach((label) => {
+      label.textContent = "--";
+    });
+    document.querySelectorAll<HTMLElement>("[data-chapter-status]").forEach((label) => {
+      label.textContent = "Progress unavailable";
+    });
+  }
+</script>
