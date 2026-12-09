@@ -27,6 +27,8 @@ from app.practice.service import (
     get_concept_mastery,
 )
 from app.db.database import SessionLocal
+from app.models.concept import Concept
+from app.models.mastery import ConceptMastery
 from app.models.user import User
 
 from app.dashboard.service import (
@@ -222,10 +224,26 @@ def register_learner(request: LearnerRegistrationRequest):
         )
 
     with SessionLocal() as session:
+        concepts = session.query(Concept).order_by(Concept.subject, Concept.name).all()
+        if not concepts:
+            raise HTTPException(
+                status_code=503,
+                detail="PRISM curriculum is not initialized yet. Please try again later.",
+            )
+
         learner = User(name=name)
         session.add(learner)
+        session.flush()
+        session.add_all(
+            ConceptMastery(
+                user_id=learner.id,
+                concept_id=concept.id,
+                mastery=0.0,
+                confidence=1.0,
+            )
+            for concept in concepts
+        )
         session.commit()
-        session.refresh(learner)
 
         return LearnerRegistrationResponse(
             user_id=str(learner.id),

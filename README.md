@@ -134,6 +134,14 @@ Start infrastructure:
 
 This starts PostgreSQL, Neo4j and Qdrant only. It does not start the backend, frontend or Ollama.
 
+Load the prototype curriculum concepts into PostgreSQL before registering learners:
+
+    python scripts/load_poc_concepts_to_postgres.py
+
+New learner registration creates an initial zero-mastery record for each loaded concept. For existing local learners created before this behavior was added, initialize any missing records with:
+
+    python scripts/initialize_poc_mastery.py
+
 Install Python dependencies:
 
     python -m venv .venv

@@ -111,17 +111,13 @@ import Layout from "../../../layouts/Layout.astro";
 
   <script>
 
-    import { submitAssessment } from "../../../lib/api";
+    import { submitPracticeAnswer } from "../../../lib/api";
     import { requireCurrentUser } from "../../../lib/session";
 
     const USER_ID = requireCurrentUser().userId;
 
-    const CONCEPT_ID =
-      "50d12e93-a8e4-4fa2-8ee9-22b6eeb90431";
-
-    const QUESTION =
-      "Solve the quadratic equation by factorisation: x² − 5x + 6 = 0";
-
+    const CONCEPT_CODE = "MATH-C4-FACTORIZATION";
+    const QUESTION_ID = "fac_01";
 
     const form =
       document.querySelector("#assessment-form") as HTMLFormElement | null;
@@ -155,40 +151,13 @@ import Layout from "../../../layouts/Layout.astro";
       button.innerHTML = "<span>Checking...</span>";
 
 
-      /*
-       * POC grading:
-       *
-       * The current backend expects the frontend to provide
-       * a correct/incorrect flag. For this first assessment,
-       * we use the known answer to demonstrate the complete
-       * BKT persistence loop.
-       */
-
-      const normalized = studentAnswer
-        .toLowerCase()
-        .replace(/\s+/g, "")
-        .replace(/[{}]/g, "");
-
-
-      const correct =
-        normalized.includes("x=2") &&
-        normalized.includes("x=3");
-
-
       try {
 
-        const result = await submitAssessment({
-
+        const result = await submitPracticeAnswer({
           user_id: USER_ID,
-
-          concept_id: CONCEPT_ID,
-
-          question: QUESTION,
-
+          concept_code: CONCEPT_CODE,
+          question_id: QUESTION_ID,
           student_answer: studentAnswer,
-
-          correct,
-
         });
 
 
@@ -197,28 +166,20 @@ import Layout from "../../../layouts/Layout.astro";
         if (result.correct) {
 
           feedback.className = "feedback success";
-
-          feedback.innerHTML = `
-            <strong>Correct!</strong>
-            <span>
-              Your mastery changed from
-              ${Math.round(result.mastery_before * 100)}%
-              to
-              ${Math.round(result.mastery_after * 100)}%.
-            </span>
-          `;
+          const heading = document.createElement("strong");
+          heading.textContent = "Correct!";
+          const message = document.createElement("span");
+          message.textContent = `${result.explanation} Your mastery changed from ${Math.round(result.mastery_before * 100)}% to ${Math.round(result.mastery_after * 100)}%.`;
+          feedback.replaceChildren(heading, message);
 
         } else {
 
           feedback.className = "feedback incorrect";
-
-          feedback.innerHTML = `
-            <strong>Not quite.</strong>
-            <span>
-              Your current mastery is
-              ${Math.round(result.mastery_after * 100)}%.
-            </span>
-          `;
+          const heading = document.createElement("strong");
+          heading.textContent = "Not quite.";
+          const message = document.createElement("span");
+          message.textContent = `${result.explanation} Expected answer: ${result.expected_answer}. Your current mastery is ${Math.round(result.mastery_after * 100)}%.`;
+          feedback.replaceChildren(heading, message);
 
         }
 
