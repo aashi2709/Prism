@@ -25,7 +25,7 @@ This bundle contains the frozen E2 protocol and v3.4 checklist decisions for a 2
 - Raters are not yet selected. Their private record must capture roles, qualifications, independence, and exposure to C outputs/selection logic before any rating packets are issued; names may remain private and can be added to the paper later.
 - At protocol freeze, no E2 answers had yet been generated. The actual supervisor had approved the protocol before generation; primary generation has since been completed.
 - No raters are selected yet. Record each rater's role, qualifications, independence, and exposure to C outputs/selection logic in the private record before issuing any rating packets; names may remain private and be added to the paper later.
-- Q18 D-02 implementation is recorded, but its author, date, and authorization evidence are unverified.
+- Q18 D-02 implementation is recorded and was approved by the actual supervisor before generation, as confirmed by the project owner on 2026-12-10. The original decision's author and date are not recorded; the approval artifact is retained separately.
 - Chapter 9 checklist facts are treated as verified against the corpus extract only for this paper; disclose the absence of a PDF hash and source spot-checks as a limitation.
 - Rating tools separate evidence-free correctness/fact scoring from groundedness after a hash lock. Groundedness still carries residual condition-inference risk. The groundedness tool verifies the answer-file hash against the correctness audit and records the first-pass lock hash.
 - The synthetic end-to-end test covers the tooling pipeline, not the rating design. It tests packet preparation, first-pass locking, hash guards, agreement calculations, and toy descriptive analysis.
