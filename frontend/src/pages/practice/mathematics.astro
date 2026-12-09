@@ -772,8 +772,13 @@ import Layout from "../../layouts/Layout.astro";
         $("#feedback")!.classList.add("hidden");
         $("#completion-actions")!.classList.remove("hidden");
         const quizLink = $("#completion-quiz-link");
-        const completedConcept = sessionQuestions[0]?.conceptCode || "";
-        if (completedConcept.startsWith("MATH-C4-")) {
+        const completedConcepts = new Set(
+          sessionQuestions.map((item) => item.conceptCode),
+        );
+        if (
+          completedConcepts.size === 1 &&
+          completedConcepts.has("MATH-C4-FACTORIZATION")
+        ) {
           quizLink?.classList.remove("hidden");
         }
       }

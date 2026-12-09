@@ -21,6 +21,19 @@ The current implementation primarily evaluates learner-conditioned generation us
 - Learner-conditioned LLM answer generation.
 - Adaptive explanation difficulty and content coverage.
 
+## Student Learning Journey
+
+The learner prototype connects the core steps of a study session:
+
+1. **Textbook:** `/library/mathematics` opens the bundled Class 10 Mathematics chapters.
+2. **PRISM Tutor:** `/learn/mathematics/quadratic-equations` supports the current Mathematics chapters 3, 4 and 7, with the matching textbook and learner-selected concept.
+3. **Practice:** `/practice/mathematics` loads available curriculum topics and server-graded questions.
+4. **Quiz:** the current standalone quick quiz covers Chapter 4 factorisation. Practice offers it only after a single-topic factorisation session.
+5. **Mastery update:** submitted answers update the learner's concept mastery through the backend.
+6. **Personalized revision:** the dashboard uses saved mastery and prerequisite relationships to show recommended next steps.
+
+This remains a research prototype. Chapter 4 is the only standalone quiz, Science student tools are not available, and textbook coverage is not the same as tutor or practice coverage. The interface marks unavailable student tools as coming soon.
+
 ## Technology Stack
 
 | Layer | Technology |
