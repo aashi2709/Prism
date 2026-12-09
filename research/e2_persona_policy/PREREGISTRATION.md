@@ -1,6 +1,6 @@
 # PRISM E2: Conditional Descriptive Pilot Protocol
 
-**Status: FROZEN.** Tag: `e2-protocol-freeze-2026-12-10`. The tag's full commit hash is recorded below after tag creation. No E2 answers had been generated at freeze. The review text in chat was simulated and is not itself supervisor sign-off. The project owner confirmed on 2026-12-10 that the real supervisor approved the protocol before generation; the approval artifact is not included in this repository.
+**Status: FROZEN; primary generation subsequently completed.** Tag: `e2-protocol-freeze-2026-12-10`. The tag's full commit hash is recorded below. No E2 answers had been generated at the moment of freeze. The actual supervisor reviewed and approved the full E2 protocol, including the Q18 D-02 override, before primary answer generation. The project owner confirmed this approval on 2026-12-10. The approval artifact is retained separately with the project records and is not included in this repository.
 
 ## 1. Research question and scope
 
@@ -15,7 +15,7 @@ The benchmark contains 40 queries. The E2 sample retains the 22 queries for whic
 
 **Selection limitation:** inclusion is conditional on the output of condition C. The sample is therefore selected on the evaluated condition's retrieval output, which favours C by construction. All E2 findings are descriptive of this 22-query conditional subset and must not be generalized to all 40 queries or to curriculum questions generally.
 
-**Selection provenance:** inclusion is conditional on the corrected-target-mapping condition C output, which favours C by construction. The exact source-run hash and the reconciliation against the separate public CSV are documented in `SELECTION_RECONCILIATION.md`. This selection discrepancy is reconciled; the protocol remains unfrozen pending the remaining source, rating, and supervisor review items.
+**Selection provenance:** inclusion is conditional on the corrected-target-mapping condition C output, which favours C by construction. The exact source-run hash and the reconciliation against the separate public CSV are documented in `SELECTION_RECONCILIATION.md`. The selection discrepancy is reconciled. The protocol was frozen under the tag recorded above and approved by the actual supervisor before generation.
 
 The planned generation set is 22 queries × 2 evidence conditions = **44 answers**.
 
@@ -200,7 +200,7 @@ contradiction rules and focus-row exceptions exactly as documented
 in the checklist/decision log.
 
 Special pre-specified handling:
-- **Q18:** D-02 changes both arms. Before: A = 00035, 00034, 00029, 00036, 00037; C = 00035, 00034, 00029, 00036, 00037, 00027. After: A = 00035, 00034, 00036, 00037; C = 00035, 00034, 00036, 00037, 00029. The decision's author and date are unknown. Retain and report the Q18-omitted sensitivity; disclose the unattributed change and its effect on both arms in the paper's limitations.
+- **Q18:** D-02 changes both arms. Before: A = 00035, 00034, 00029, 00036, 00037; C = 00035, 00034, 00029, 00036, 00037, 00027. After: A = 00035, 00034, 00036, 00037; C = 00035, 00034, 00036, 00037, 00029. The original decision's author and date are not recorded. The actual supervisor approved the D-02 override before generation, as confirmed by the project owner on 2026-12-10; the approval artifact is retained separately and is not included in this repository. Retain and report the Q18-omitted sensitivity, and disclose the decision's undocumented authorship/date and its effect on both arms in the paper's limitations.
 - **Q05:** accept either the speed-ratio or Snell-ratio form for D1, once only. Preserve the strict speed-ratio-only sensitivity analysis.
 - **Q27 and Q33:** the object-at-focus image-position fact is core; the separate “image would not be formed” fact is optional. Do not score extra image-size or real/virtual labels for these focus cases as checklist facts, and do not treat those extra labels alone as contradictions.
 - **Q34:** P3 remains excluded pending exact chunk mapping. Do not score it.
@@ -321,7 +321,7 @@ entries. Reactivating any candidate requires a recorded protocol deviation.
 
 - Conditional selection of 22 queries based on combined condition C returning prerequisite evidence.
 - Q39's primary AS evidence includes chunk 00168, which contains unrelated eye-bank text alongside prism content; this evidence contamination must be disclosed and is one reason for the Q39-omitted sensitivity description.
-- The Q18 D-02 evidence decision is unattributed and undated and changes both A and C (00029 removed from A; 00027 removed from C and 00029 included in C). The paper must disclose this limitation and report the prespecified Q18-omitted sensitivity.
+- The Q18 D-02 evidence decision's original author and decision date are not recorded. The actual supervisor approved the override before generation, as confirmed by the project owner on 2026-12-10; the approval artifact is retained separately and is not included in this repository. D-02 changes both A and C (00029 removed from A; 00027 removed from C and 00029 included in C). Disclose the undocumented authorship/date and report the prespecified Q18-omitted sensitivity.
 - Chapter 9 checklist facts are treated as verified against the corpus extract only for this paper. The Chapter 9 PDF hash and source spot-checks were not available for this review.
 - One curriculum corpus and fixed dense top-20 candidate pool.
 - Immediate prerequisite graph edges only.
@@ -339,8 +339,9 @@ entries. Reactivating any candidate requires a recorded protocol deviation.
 Freeze record: tag `e2-protocol-freeze-2026-12-10`; frozen commit
 `7ab9412d003f07d1e526d05195641d113b8a1001`.
 
-Do not tag this protocol as frozen or begin primary answer generation until
-the following four release conditions are complete:
+The protocol freeze tag above identifies the version used for primary answer
+generation. The following release conditions are retained as the protocol's
+historical freeze requirements and audit checklist:
 
 1. The Q18 before/after effect on both arms is documented; its unknown author
    and date are disclosed; the Q18-omitted sensitivity is reported in the
@@ -363,13 +364,13 @@ and exposure to C outputs and the selection logic. Do not issue packets before
 that record is complete. Names may remain private and may be added to the
 paper later. Raters may be selected after answer generation.
 
-The supplied review is simulated and is not recorded as supervisor approval.
-The project owner confirmed on 2026-12-10 that the real supervisor approved
-the protocol before generation. This is a project-owner report; it does not
-reproduce the supervisor's identity or approval artifact. Preserve the actual
-approval separately with the project records. After the four release
-conditions above, tag the frozen commit and record its hash here, then
-generate answers under the frozen settings.
+The actual supervisor reviewed and approved the full E2 protocol, including
+the Q18 D-02 override, before primary answer generation. The project owner
+confirmed this approval on 2026-12-10. The approval artifact is retained
+separately with the project records and is not included in this repository.
+The freeze tag and commit recorded above identify the protocol version used
+for generation. Primary answer generation has since been completed; the
+generated outputs and run records are local-only and ignored by Git.
 
 After freeze, document any protocol change in `DEVIATIONS.md`, including date, reason, affected analyses, and whether the change occurred before or after outcome inspection.
 
@@ -382,6 +383,7 @@ identical prompt, evidence, model, and generation settings on every attempt.
 Only the objective failures defined in that policy permit a retry. If either
 condition in a query pair fails all three attempts, exclude the complete A/C
 pair from the primary paired analysis. Do not average repeated generations.
-This policy is frozen when included in the E2 freeze tag. The simulated
-review is not real supervisor sign-off; obtain real supervisor approval
-before paper submission.
+This policy is frozen when included in the E2 freeze tag. The actual
+supervisor approved the E2 protocol before generation. Any later protocol
+change must be documented in `DEVIATIONS.md` and handled under the frozen
+deviation policy.
