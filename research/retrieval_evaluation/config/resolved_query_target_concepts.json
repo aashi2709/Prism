@@ -1,0 +1,283 @@
+{
+  "Q01": {
+    "target_concept_ids": [
+      "MATH-C4-FACTORIZATION"
+    ],
+    "annotation_source": "manual_annotation",
+    "expected_section": "4.3"
+  },
+  "Q02": {
+    "target_concept_ids": [
+      "MATH-C7-DISTANCE-FORMULA"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "7.2"
+  },
+  "Q03": {
+    "target_concept_ids": [
+      "MATH-C7-SECTION-FORMULA"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "7.3"
+  },
+  "Q04": {
+    "target_concept_ids": [
+      "MATH-C4-DISCRIMINANT"
+    ],
+    "annotation_source": "manual_annotation",
+    "expected_section": "4.4"
+  },
+  "Q05": {
+    "target_concept_ids": [
+      "SCI-C9-REFRACTIVE-INDEX"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.3.2"
+  },
+  "Q06": {
+    "target_concept_ids": [
+      "SCI-C9-LENS-POWER"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.3.8"
+  },
+  "Q07": {
+    "target_concept_ids": [
+      "SCI-C10-ACCOMMODATION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "10.1.1"
+  },
+  "Q08": {
+    "target_concept_ids": [
+      "SCI-C10-SCATTERING"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "10.6.2"
+  },
+  "Q09": {
+    "target_concept_ids": [
+      "MATH-C3-CONSISTENCY",
+      "MATH-C3-GRAPHICAL-SOLUTION"
+    ],
+    "annotation_source": "manual_annotation",
+    "expected_section": "3.2"
+  },
+  "Q10": {
+    "target_concept_ids": [
+      "MATH-C3-CONSISTENCY"
+    ],
+    "annotation_source": "manual_annotation",
+    "expected_section": "3.2"
+  },
+  "Q11": {
+    "target_concept_ids": [
+      "MATH-C3-SUBSTITUTION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "3.3.1"
+  },
+  "Q12": {
+    "target_concept_ids": [
+      "MATH-C3-SUBSTITUTION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "3.3.1"
+  },
+  "Q13": {
+    "target_concept_ids": [
+      "MATH-C3-ELIMINATION"
+    ],
+    "annotation_source": "manual_annotation",
+    "expected_section": "3.3.2"
+  },
+  "Q14": {
+    "target_concept_ids": [
+      "MATH-C3-ELIMINATION"
+    ],
+    "annotation_source": "manual_annotation",
+    "expected_section": "3.3.2"
+  },
+  "Q15": {
+    "target_concept_ids": [
+      "MATH-C4-SITUATIONAL-PROBLEMS"
+    ],
+    "annotation_source": "manual_annotation",
+    "expected_section": "4.1"
+  },
+  "Q16": {
+    "target_concept_ids": [
+      "MATH-C4-QUADRATIC-FORM"
+    ],
+    "annotation_source": "manual_annotation",
+    "expected_section": "4.2"
+  },
+  "Q17": {
+    "target_concept_ids": [
+      "MATH-C4-QUADRATIC-FORM"
+    ],
+    "annotation_source": "manual_annotation",
+    "expected_section": "4.2"
+  },
+  "Q18": {
+    "target_concept_ids": [
+      "MATH-C4-ROOTS"
+    ],
+    "annotation_source": "manual_annotation",
+    "expected_section": "4.3"
+  },
+  "Q19": {
+    "target_concept_ids": [
+      "MATH-C7-COORDINATES"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "7.1"
+  },
+  "Q20": {
+    "target_concept_ids": [
+      "MATH-C7-COORDINATES"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "7.1"
+  },
+  "Q21": {
+    "target_concept_ids": [
+      "MATH-C7-DISTANCE-FORMULA"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "7.2"
+  },
+  "Q22": {
+    "target_concept_ids": [
+      "MATH-C7-DISTANCE-FORMULA"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "7.2"
+  },
+  "Q23": {
+    "target_concept_ids": [
+      "MATH-C7-SECTION-FORMULA"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "7.3"
+  },
+  "Q24": {
+    "target_concept_ids": [
+      "MATH-C7-SECTION-FORMULA"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "7.3"
+  },
+  "Q25": {
+    "target_concept_ids": [
+      "SCI-C9-REFLECTION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.1"
+  },
+  "Q26": {
+    "target_concept_ids": [
+      "SCI-C9-SPHERICAL-MIRRORS"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.2"
+  },
+  "Q27": {
+    "target_concept_ids": [
+      "SCI-C9-MIRROR-IMAGE-FORMATION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.2.1"
+  },
+  "Q28": {
+    "target_concept_ids": [
+      "SCI-C9-MIRROR-IMAGE-FORMATION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.2.2"
+  },
+  "Q29": {
+    "target_concept_ids": [
+      "SCI-C9-MIRROR-FORMULA"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.2.4"
+  },
+  "Q30": {
+    "target_concept_ids": [
+      "SCI-C9-REFRACTION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.3"
+  },
+  "Q31": {
+    "target_concept_ids": [
+      "SCI-C9-GLASS-SLAB"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.3.1"
+  },
+  "Q32": {
+    "target_concept_ids": [
+      "SCI-C9-SPHERICAL-LENSES"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.3.3"
+  },
+  "Q33": {
+    "target_concept_ids": [
+      "SCI-C9-LENS-IMAGE-FORMATION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.3.4"
+  },
+  "Q34": {
+    "target_concept_ids": [
+      "SCI-C9-LENS-FORMULA"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "9.3.7"
+  },
+  "Q35": {
+    "target_concept_ids": [
+      "SCI-C10-HUMAN-EYE"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "10.1"
+  },
+  "Q36": {
+    "target_concept_ids": [
+      "SCI-C10-HUMAN-EYE"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "10.1"
+  },
+  "Q37": {
+    "target_concept_ids": [
+      "SCI-C10-VISION-DEFECTS"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "10.2"
+  },
+  "Q38": {
+    "target_concept_ids": [
+      "SCI-C10-DISPERSION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "10.4"
+  },
+  "Q39": {
+    "target_concept_ids": [
+      "SCI-C10-DISPERSION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "10.4"
+  },
+  "Q40": {
+    "target_concept_ids": [
+      "SCI-C10-ATMOSPHERIC-REFRACTION"
+    ],
+    "annotation_source": "single_concept_section",
+    "expected_section": "10.5"
+  }
+}

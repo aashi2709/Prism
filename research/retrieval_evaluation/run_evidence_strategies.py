@@ -7,20 +7,19 @@ from pathlib import Path
 
 from app.rag.retriever import retrieve
 from app.knowledge_graph.service import get_prerequisites
-from app.rag.learner_aware_reranker_v2 import (
-    identify_query_relevant_concepts,
-)
 from app.rag.evidence_selector import select_diverse_candidates
 from research.retrieval_evaluation.metrics import evaluate_ranking
 
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "curriculum"
-OUTPUT = ROOT / "research" / "retrieval_evaluation" / "results" / "evidence_strategies"
+OUTPUT = (
+    ROOT / "research" / "retrieval_evaluation" / "results"
+    / "evidence_strategies_corrected_target_mapping"
+)
 
 K = 5
 CANDIDATE_LIMIT = 20
-SEMANTIC_FLOOR_RATIO = 0.94
 RELEVANCE_WEIGHT = 0.75
 
 
@@ -245,7 +244,20 @@ def main():
     queries = load_json(DATA / "retrieval_eval_expanded_candidate.json")
     chunks = load_json(DATA / "ncert_poc_chunks.json")
     mappings = load_json(DATA / "ncert_poc_chunk_concept_map.json")
+    target_mapping = load_json(
+        ROOT / "research" / "retrieval_evaluation" / "config"
+        / "resolved_query_target_concepts.json"
+    )
     mapping = concept_map_by_chunk(mappings)
+
+    if len(queries) != 40:
+        raise ValueError(f"Expected 40 benchmark queries, found {len(queries)}")
+
+    if len(target_mapping) != len(queries):
+        raise ValueError(
+            f"Expected {len(queries)} target mappings, "
+            f"found {len(target_mapping)}"
+        )
 
     rows = []
 
@@ -253,11 +265,23 @@ def main():
     print(f"Candidate pool per query: {CANDIDATE_LIMIT}")
     print(f"Selection budget: {K}")
     print("Strategies: direct-only, prerequisite-only, combined, balanced, adaptive")
+    print("Direct targets: validated query-level concept mapping")
+    print("Prerequisites: immediate graph edges only")
     print("No learner database records are read or changed.")
     print()
 
     for query_index, query_record in enumerate(queries, 1):
+        query_id = f"Q{query_index:02d}"
         query = query_record["query"]
+
+        annotation = target_mapping.get(query_id)
+        if annotation is None:
+            raise ValueError(f"Missing target-concept mapping for {query_id}")
+
+        direct_concepts = set(annotation["target_concept_ids"])
+        if not direct_concepts:
+            raise ValueError(f"No direct target concepts for {query_id}")
+
         candidates = retrieve(query, limit=CANDIDATE_LIMIT)
 
         for candidate in candidates:
@@ -266,11 +290,6 @@ def main():
                     candidate.get("chunk_id"), []
                 )
 
-        direct_concepts = identify_query_relevant_concepts(
-            candidates,
-            semantic_floor_ratio=SEMANTIC_FLOOR_RATIO,
-        )
-
         prerequisite_concepts = set()
         for concept in direct_concepts:
             for prerequisite in get_prerequisites(concept):
@@ -278,30 +297,34 @@ def main():
                 if code and code not in direct_concepts:
                     prerequisite_concepts.add(code)
 
+        # Direct evidence takes precedence if a chunk contains both
+        # a target concept and a prerequisite concept.
         direct_candidates = [
             item for item in candidates
             if set(item.get("concept_ids", [])) & direct_concepts
         ]
 
+        direct_candidate_ids = {
+            item.get("chunk_id") for item in direct_candidates
+        }
+
         prerequisite_candidates = [
             item for item in candidates
             if (
                 set(item.get("concept_ids", [])) & prerequisite_concepts
-                and not (set(item.get("concept_ids", [])) & direct_concepts)
+                and item.get("chunk_id") not in direct_candidate_ids
             )
         ]
 
-        combined_candidates = direct_candidates + [
-            item for item in prerequisite_candidates
-            if item.get("chunk_id") not in {
-                candidate.get("chunk_id") for candidate in direct_candidates
-            }
-        ]
+        prerequisite_candidate_ids = {
+            item.get("chunk_id") for item in prerequisite_candidates
+        }
 
+        combined_candidates = direct_candidates + prerequisite_candidates
+
+        # Preserve the original section-based relevance labels for
+        # precision, recall and nDCG.
         direct_ids = relevant_chunks(chunks, query_record)
-        direct_target_concepts = concepts_for_chunks(
-            chunks, direct_ids, mapping
-        )
 
         strategies = {
             "A_direct_only": diverse_select(direct_candidates, K),
@@ -325,24 +348,28 @@ def main():
             metrics = evaluate_ranking(
                 selected,
                 direct_ids,
-                direct_target_concepts,
+                direct_concepts,
                 K,
             )
 
-            selected_concept_set = selected_concepts(selected)
+            selected_direct = [
+                item for item in selected
+                if item.get("chunk_id") in direct_candidate_ids
+            ]
 
-            direct_count = sum(
-                bool(set(item.get("concept_ids", [])) & direct_concepts)
-                for item in selected
-            )
-            prerequisite_count = sum(
-                bool(set(item.get("concept_ids", [])) & prerequisite_concepts)
-                for item in selected
-            )
+            selected_prerequisite = [
+                item for item in selected
+                if item.get("chunk_id") in prerequisite_candidate_ids
+            ]
 
             rows.append({
                 "query_id": query_index,
                 "query": query,
+                "annotation_source": annotation["annotation_source"],
+                "target_concept_ids": "|".join(sorted(direct_concepts)),
+                "prerequisite_concept_ids": "|".join(
+                    sorted(prerequisite_concepts)
+                ),
                 "strategy": strategy,
                 "candidate_pool_size": len(candidates),
                 "direct_candidate_count": len(direct_candidates),
@@ -351,13 +378,13 @@ def main():
                 "direct_concept_count": len(direct_concepts),
                 "prerequisite_concept_count": len(prerequisite_concepts),
                 "returned_count": len(selected),
-                "direct_passage_count": direct_count,
-                "prerequisite_passage_count": prerequisite_count,
+                "direct_passage_count": len(selected_direct),
+                "prerequisite_passage_count": len(selected_prerequisite),
                 "direct_concept_coverage": round(
-                    coverage(selected, direct_concepts), 5
+                    coverage(selected_direct, direct_concepts), 5
                 ),
                 "prerequisite_coverage": round(
-                    coverage(selected, prerequisite_concepts), 5
+                    coverage(selected_prerequisite, prerequisite_concepts), 5
                 ),
                 "selected_chunk_ids": "|".join(
                     item.get("chunk_id", "") for item in selected
@@ -387,10 +414,12 @@ def main():
         f"- Queries: {len(queries)}",
         f"- Candidate pool: {CANDIDATE_LIMIT}",
         f"- Selection budget: {K}",
-        f"- Semantic concept threshold: {SEMANTIC_FLOOR_RATIO}",
-        "- Same dense candidate pool and selector across strategies.",
-        "- Direct relevance uses exact expected-section labels.",
-        "- Prerequisite coverage uses graph-linked prerequisite concepts.",
+        "- Direct concepts use the validated query-level target mapping.",
+        "- Prerequisites are immediate incoming prerequisite graph edges.",
+        "- Candidate groups are mutually exclusive; direct evidence takes precedence.",
+        "- Ranking relevance uses the original exact expected-section labels.",
+        "- Concept coverage uses query-level direct targets and graph-linked prerequisites.",
+        "- The same retrieval call, candidate limit, and selection functions are retained.",
         "- Prerequisite coverage is not an expert judgement of usefulness.",
         "",
         "## Results",
@@ -418,6 +447,9 @@ def main():
         "Precision@5 retains a denominator of five, so short lists are "
         "penalized rather than silently treated as full lists.",
         "",
+        "A candidate containing both a direct target concept and a prerequisite "
+        "concept is classified as direct evidence for passage-count purposes.",
+        "",
         "The balanced strategy uses a fixed target of up to three direct "
         "and two prerequisite passages, then fills vacancies from the "
         "remaining combined pool.",
@@ -429,11 +461,11 @@ def main():
 
     (OUTPUT / "REPORT.md").write_text("\n".join(report) + "\n")
 
-    print("\n===== EVIDENCE STRATEGY SUMMARY =====")
+    print("\n===== CORRECTED EVIDENCE STRATEGY SUMMARY =====")
     for item in summary:
         print(item)
 
-    print(f"\nSaved results to: {OUTPUT}")
+    print(f"\nSaved corrected results to: {OUTPUT}")
 
 
 if __name__ == "__main__":

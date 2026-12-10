@@ -88,3 +88,13 @@ prism_file_inventory.txt
 !research/retrieval_evaluation/results/public/
 !research/retrieval_evaluation/results/public/*.csv
 !research/retrieval_evaluation/results/public/*.md
+
+research/e2_persona_policy/private/
+research/e2_persona_policy/rater_packets_correctness_*/
+research/e2_persona_policy/rater_packets_groundedness_*/
+research/e2_persona_policy_backup_*/
+research/e2_persona_policy/*.bak
+research/e2_persona_policy/*.pre_*
+data/curriculum/*.bak
+research/retrieval_evaluation/*.pre_*
+research/e2_persona_policy/*_backup_*.md

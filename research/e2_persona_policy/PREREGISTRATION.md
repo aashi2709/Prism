@@ -322,7 +322,7 @@ entries. Reactivating any candidate requires a recorded protocol deviation.
 - Conditional selection of 22 queries based on combined condition C returning prerequisite evidence.
 - Q39's primary AS evidence includes chunk 00168, which contains unrelated eye-bank text alongside prism content; this evidence contamination must be disclosed and is one reason for the Q39-omitted sensitivity description.
 - The Q18 D-02 evidence decision's original author and decision date are not recorded. The actual supervisor approved the override before generation, as confirmed by the project owner on 2026-12-10; the approval artifact is retained separately and is not included in this repository. D-02 changes both A and C (00029 removed from A; 00027 removed from C and 00029 included in C). Disclose the undocumented authorship/date and report the prespecified Q18-omitted sensitivity.
-- Chapter 9 checklist facts are treated as verified against the corpus extract only for this paper. The Chapter 9 PDF hash and source spot-checks were not available for this review.
+- Chapter 9 checklist mappings were checked against the source PDFs. The source-verification record is documented in `evaluation/SOURCE_VERIFICATION_AUDIT.md`.
 - One curriculum corpus and fixed dense top-20 candidate pool.
 - Immediate prerequisite graph edges only.
 - Synthetic learner profiles and fixed mastery values.
