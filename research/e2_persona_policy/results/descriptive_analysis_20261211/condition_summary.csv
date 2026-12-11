@@ -1,0 +1,9 @@
+condition,category,eligible_facts,correctly_explained,coverage_pct,graded_mean_pct,applicable_queries
+A,direct_core,65,42,64.6154,74.6154,22
+A,AS,16,0,0.0,3.125,13
+A,direct_optional,27,8,29.6296,38.8889,19
+A,RS,4,0,0.0,0.0,3
+C,direct_core,65,40,61.5385,75.3846,22
+C,AS,16,0,0.0,3.125,13
+C,direct_optional,27,7,25.9259,35.1852,19
+C,RS,4,0,0.0,0.0,3

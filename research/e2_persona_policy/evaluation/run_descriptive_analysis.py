@@ -38,9 +38,12 @@ def write_csv(path, rows, fields):
 
 def number(value, allowed, field, row_id):
     try:
-        n = int(value)
-    except (TypeError, ValueError):
+        raw = Decimal(str(value).strip())
+    except Exception:
         raise SystemExit(f"Missing/invalid {field} for {row_id}")
+    if not raw.is_finite() or raw != raw.to_integral_value():
+        raise SystemExit(f"Non-integer {field} for {row_id}: {value}")
+    n = int(raw)
     if n not in allowed:
         raise SystemExit(f"Out-of-range {field} for {row_id}: {n}")
     return n

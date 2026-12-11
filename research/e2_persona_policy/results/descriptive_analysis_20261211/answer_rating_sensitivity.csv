@@ -1,0 +1,9 @@
+rating,sensitivity,A_answers,A_mean_1_to_5,C_answers,C_mean_1_to_5,C_minus_A
+correctness,primary_mean,22,4.6818,22,4.7955,0.1137
+correctness,R1_only,22,4.6818,22,4.7727,0.0909
+correctness,R2_only,22,4.6818,22,4.8182,0.1364
+correctness,integer_rounded_mean_round_half_up,22,4.7273,22,4.8182,0.0909
+groundedness,primary_mean,22,4.4318,22,4.5227,0.0909
+groundedness,R1_only,22,4.6364,22,4.6818,0.0454
+groundedness,R2_only,22,4.3182,22,4.4545,0.1363
+groundedness,integer_rounded_mean_round_half_up,22,4.5909,22,4.6364,0.0455
