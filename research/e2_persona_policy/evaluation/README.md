@@ -1,8 +1,10 @@
-# E2 rating and analysis support (draft)
+# E2 rating and analysis support
 
-These tools prepare rating materials and summarize adjudicated ratings. They
-do not call Ollama or generate answers. They are preparatory and do not
-authorize freezing the protocol or collecting ratings.
+This directory contains the scripts and documentation used to prepare
+blinded rating materials and analyze the completed E2 descriptive pilot.
+The scripts do not call Ollama or generate answers. The E2 protocol and
+generation were completed before rating and analysis; the sections below
+document the workflow and its safeguards for reproducibility.
 
 ## Prepare blinded packets
 
