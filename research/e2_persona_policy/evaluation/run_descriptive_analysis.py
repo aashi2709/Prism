@@ -4,6 +4,7 @@
 import argparse
 import csv
 from collections import defaultdict
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 
@@ -45,6 +46,20 @@ def number(value, allowed, field, row_id):
     return n
 
 
+def rating_number(value, field, row_id):
+    try:
+        n = Decimal(str(value).strip())
+    except Exception:
+        raise SystemExit(f"Missing/invalid {field} for {row_id}")
+    if n < 1 or n > 5 or n * 2 != (n * 2).to_integral_value():
+        raise SystemExit(f"Out-of-range or non-half-point {field} for {row_id}: {value}")
+    return float(n)
+
+
+def round_half_up(value):
+    return int(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
 def cluster_for(qid):
     matches = [name for name, ids in CLUSTERS.items() if qid in ids]
     if len(matches) != 1:
@@ -78,9 +93,14 @@ def main():
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--checklist", type=Path, default=CHECKLIST,
                         help="Checklist CSV (defaults to the frozen E2 checklist)")
+    parser.add_argument("--expected-answers", type=int, default=44,
+                        help="Expected answer count (default: 44)")
     args = parser.parse_args()
 
     key_rows = read_csv(args.condition_key)
+    pairs = [(r["query_id"], r["condition"]) for r in key_rows]
+    if len(set(pairs)) != len(pairs):
+        raise SystemExit("Duplicate (query_id, condition) rows in condition key")
     facts = [r for r in read_csv(args.checklist) if (
         (r["checklist_type"] == "direct" and r["tier"] in {"core", "optional"}
          and r["scoring_status"] in {"active", "active_override"})
@@ -136,15 +156,56 @@ def main():
         extra = sorted(set(scores) - expected)[:12]
         raise SystemExit(f"Adjudicated fact set incomplete/mismatched; missing={missing}; extra={extra}")
 
+    if len(id_key) != args.expected_answers:
+        raise SystemExit(
+            f"Expected {args.expected_answers} answers, found {len(id_key)}"
+        )
+
     answer_scores = {}
     for row in read_csv(args.answer_scores):
         answer_id = row["answer_id"]
         if answer_id not in id_key or answer_id in answer_scores:
             raise SystemExit(f"Unknown or duplicate answer_id in answer scores: {answer_id}")
         answer_scores[answer_id] = {
-            "correctness": number(row.get("final_correctness"), {1, 2, 3, 4, 5}, "final_correctness", answer_id),
-            "groundedness": number(row.get("final_groundedness"), {1, 2, 3, 4, 5}, "final_groundedness", answer_id),
+            "correctness": rating_number(row.get("final_correctness"), "final_correctness", answer_id),
+            "groundedness": rating_number(row.get("final_groundedness"), "final_groundedness", answer_id),
+            "correctness_r1": number(row.get("rater_1_correctness"), {1, 2, 3, 4, 5}, "rater_1_correctness", answer_id),
+            "correctness_r2": number(row.get("rater_2_correctness"), {1, 2, 3, 4, 5}, "rater_2_correctness", answer_id),
+            "groundedness_r1": number(row.get("rater_1_groundedness"), {1, 2, 3, 4, 5}, "rater_1_groundedness", answer_id),
+            "groundedness_r2": number(row.get("rater_2_groundedness"), {1, 2, 3, 4, 5}, "rater_2_groundedness", answer_id),
+            "correctness_derivation": row.get("correctness_derivation", "").strip(),
+            "groundedness_derivation": row.get("groundedness_derivation", "").strip(),
         }
+
+        for dim in ("correctness", "groundedness"):
+            score = answer_scores[answer_id]
+            r1 = Decimal(str(score[f"{dim}_r1"]))
+            r2 = Decimal(str(score[f"{dim}_r2"]))
+            final = Decimal(str(score[dim]))
+            flag = score[f"{dim}_derivation"]
+
+            if flag == "agreed" and not (r1 == r2 == final):
+                raise SystemExit(
+                    f"{dim} flag 'agreed' inconsistent for {answer_id}"
+                )
+            if flag == "one_point_mean" and not (
+                abs(r1 - r2) == 1 and final == (r1 + r2) / 2
+            ):
+                raise SystemExit(
+                    f"{dim} flag 'one_point_mean' inconsistent for {answer_id}"
+                )
+            if flag == "adjudicated" and abs(r1 - r2) < 2:
+                raise SystemExit(
+                    f"{dim} flag 'adjudicated' but R1/R2 differ by less than 2 "
+                    f"for {answer_id}"
+                )
+        allowed_derivations = {"agreed", "one_point_mean", "adjudicated"}
+        for dimension in ("correctness", "groundedness"):
+            flag = answer_scores[answer_id][f"{dimension}_derivation"]
+            if flag not in allowed_derivations:
+                raise SystemExit(
+                    f"Invalid or missing {dimension}_derivation for {answer_id}: {flag}"
+                )
     if set(answer_scores) != set(id_key):
         raise SystemExit("Answer-level adjudication must contain exactly one row per answer in the key")
 
@@ -244,6 +305,43 @@ def main():
                                     "cluster": cluster_for(qid), "rating": label,
                                     "answers": 1, "mean_1_to_5": answer_scores[aid][field]})
 
+    # Answer-rating sensitivity analyses. These are descriptive alternatives
+    # to the primary mean-based scores; no inferential tests are performed.
+    rating_sensitivity_rows = []
+    for label, primary_field, r1_field, r2_field, derivation_field in [
+        ("correctness", "correctness", "correctness_r1", "correctness_r2", "correctness_derivation"),
+        ("groundedness", "groundedness", "groundedness_r1", "groundedness_r2", "groundedness_derivation"),
+    ]:
+        methods = [
+            ("primary_mean", primary_field, False),
+            ("R1_only", r1_field, False),
+            ("R2_only", r2_field, False),
+            ("integer_rounded_mean_round_half_up", primary_field, True),
+        ]
+        for method, field, round_scores in methods:
+            means = {}
+            counts = {}
+            for condition in ["A", "C"]:
+                ids = [aid for aid, (_, cond) in id_key.items() if cond == condition]
+                values = []
+                for aid in ids:
+                    score = answer_scores[aid][field]
+                    if round_scores and answer_scores[aid][derivation_field] == "one_point_mean":
+                        score = round_half_up(score)
+                    values.append(score)
+                means[condition] = round(sum(values) / len(values), 4) if values else ""
+                counts[condition] = len(values)
+            rating_sensitivity_rows.append({
+                "rating": label,
+                "sensitivity": method,
+                "A_answers": counts["A"],
+                "A_mean_1_to_5": means["A"],
+                "C_answers": counts["C"],
+                "C_mean_1_to_5": means["C"],
+                "C_minus_A": round(means["C"] - means["A"], 4)
+                    if means["A"] != "" and means["C"] != "" else "",
+            })
+
     args.output_dir.mkdir(parents=True, exist_ok=True)
     fields = ["condition", "category", "eligible_facts", "correctly_explained", "coverage_pct", "graded_mean_pct", "applicable_queries"]
     write_csv(args.output_dir / "condition_summary.csv", summary_rows, fields)
@@ -259,6 +357,9 @@ def main():
               ["condition", "scope", "sensitivity", "eligible_facts", "correctly_explained", "coverage_pct", "graded_mean_pct"])
     write_csv(args.output_dir / "answer_level_summary.csv", rating_rows,
               ["condition", "query_id", "cluster", "rating", "answers", "mean_1_to_5"])
+    write_csv(args.output_dir / "answer_rating_sensitivity.csv", rating_sensitivity_rows,
+              ["rating", "sensitivity", "A_answers", "A_mean_1_to_5",
+               "C_answers", "C_mean_1_to_5", "C_minus_A"])
     print(f"Wrote descriptive summaries for {len(q_conditions)} complete query pairs. No significance tests or confidence intervals were computed.")
 
 

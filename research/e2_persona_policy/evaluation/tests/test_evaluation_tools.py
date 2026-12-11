@@ -161,19 +161,47 @@ class EvaluationToolsTest(unittest.TestCase):
                 dict(answer_id="c", fact_id="D1", final_score="2", q05_d1_strict_score=""),
             ])
             answer_scores = base / "final_answers.csv"
-            write_csv(answer_scores, ["answer_id", "final_correctness", "final_groundedness"], [
-                dict(answer_id="a", final_correctness="3", final_groundedness="3"),
-                dict(answer_id="c", final_correctness="4", final_groundedness="4"),
+            write_csv(answer_scores, [
+                "answer_id", "rater_1_correctness", "rater_2_correctness",
+                "final_correctness", "rater_1_groundedness",
+                "rater_2_groundedness", "final_groundedness",
+                "correctness_derivation", "groundedness_derivation",
+            ], [
+                dict(answer_id="a", rater_1_correctness="3",
+                     rater_2_correctness="4", final_correctness="3.5",
+                     rater_1_groundedness="3", rater_2_groundedness="4",
+                     final_groundedness="3.5", correctness_derivation="one_point_mean",
+                     groundedness_derivation="one_point_mean"),
+                dict(answer_id="c", rater_1_correctness="4",
+                     rater_2_correctness="5", final_correctness="4.5",
+                     rater_1_groundedness="4", rater_2_groundedness="5",
+                     final_groundedness="4.5", correctness_derivation="one_point_mean",
+                     groundedness_derivation="one_point_mean"),
             ])
             out = base / "analysis"
             run("run_descriptive_analysis.py", "--condition-key", key_csv,
                 "--fact-scores", fact_scores, "--answer-scores", answer_scores,
-                "--output-dir", out, "--checklist", toy_checklist)
+                "--output-dir", out, "--checklist", toy_checklist,
+        "--expected-answers", "2")
             rows = read_csv(out / "condition_summary.csv")
             a = next(r for r in rows if r["condition"] == "A" and r["category"] == "direct_core")
             c = next(r for r in rows if r["condition"] == "C" and r["category"] == "direct_core")
             self.assertEqual(a["coverage_pct"], "0.0")
             self.assertEqual(c["coverage_pct"], "100.0")
+
+            sensitivity = read_csv(out / "answer_rating_sensitivity.csv")
+            self.assertEqual(len(sensitivity), 8)
+            primary = next(r for r in sensitivity
+                           if r["rating"] == "correctness"
+                           and r["sensitivity"] == "primary_mean")
+            self.assertEqual(primary["A_mean_1_to_5"], "3.5")
+            self.assertEqual(primary["C_mean_1_to_5"], "4.5")
+
+            rounded = next(r for r in sensitivity
+                           if r["rating"] == "correctness"
+                           and r["sensitivity"] == "integer_rounded_mean_round_half_up")
+            self.assertEqual(rounded["A_mean_1_to_5"], "4.0")
+            self.assertEqual(rounded["C_mean_1_to_5"], "5.0")
 
 
 if __name__ == "__main__":

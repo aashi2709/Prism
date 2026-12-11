@@ -71,37 +71,15 @@ separate final score. Keep the two original rating packets unchanged.
 `run_descriptive_analysis.py` takes (1) the private condition key,
 (2) a final adjudicated fact score file with columns
 `answer_id,fact_id,final_score,q05_d1_strict_score`, and (3) a final
-answer-level score file with columns
-`answer_id,final_correctness,final_groundedness`. It validates complete
-eligible fact sets and computes condition summaries, query-level results,
-paired descriptive differences, leave-one-cluster-out summaries, and the
-pre-specified Q18/Q39/Q05/optional/RS sensitivities. It reports no p-values,
-confidence intervals, or significance tests. Keep the private key and
-adjudicated input files access-restricted.
+answer-level score file containing the original R1 and R2 ratings and
+the derived final scores. The answer-level file must contain
+`answer_id,rater_1_correctness,rater_2_correctness,final_correctness,
+correctness_derivation,rater_1_groundedness,rater_2_groundedness,
+final_groundedness,groundedness_derivation`.
 
-Do not run the analysis until ratings and adjudication are complete and the
-analysis script has been reviewed and frozen by the supervisor.
+- `correctness_derivation`: `agreed`, `one_point_mean`, or `adjudicated`.
+- `groundedness_derivation`: `agreed`, `one_point_mean`, or `adjudicated`.
 
-`compute_rater_agreement.py` takes separate fact, correctness, and
-groundedness files for both raters. It requires matching item sets, then
-reports exact agreement and quadratic weighted Cohen's kappa for the ordinal
-0–2 fact, 1–5 correctness, and 1–5 groundedness scores. It does not
-adjudicate or combine ratings.
-
-The synthetic end-to-end test in `tests/` checks the tooling pipeline: packet
-creation, first-pass locking, hash guards, agreement calculations, and
-descriptive summaries on toy data. It does not validate the rating design.
-Run it with `python3 -m unittest discover -s research/e2_persona_policy/evaluation/tests -v`.
-
-Use `RATER_RECORD_TEMPLATE.md` to prepare the restricted rater record. The
-template records role, qualifications, independence, and exposure to C
-outputs and selection logic. Raters need not be selected for protocol freeze
-or answer generation. Complete and date the private record before issuing
-any rating packets. Keep names and the completed record private.
-
-`../generate_e2_answers.py` executes the frozen 44-prompt set with the
-recorded Ollama model and settings. It validates prompt hashes and the
-rendered-token budget before calling the local endpoint, verifies runtime
-version/model digest, records every attempt and `prompt_eval_count`, enforces
-the retry policy, and excludes incomplete A/C pairs from the primary CSV.
-Generated outputs and run logs are local-only and ignored by Git.
+The primary analysis retains half-point final scores. Integer rounding uses
+round-half-up only for `one_point_mean` cases and is a sensitivity analysis
+only. Agreed and adjudicated scores remain unchanged.
