@@ -109,6 +109,60 @@ Limitations:
 
 Aggregate results are in `results/public/`.
 
+
+## E2: Prerequisite-Evidence Pilot
+
+E2 is a separate, human-rated descriptive pilot. It must not be conflated
+with Experiment 3 above: the studies use different designs, conditions,
+evaluation procedures and research questions.
+
+E2 examines whether adding immediate prerequisite evidence to direct
+curriculum evidence changes checklist-based answer coverage while
+preserving direct-answer quality.
+
+- **Sample:** 22 selected benchmark queries, producing 44 answers in 22
+  paired A/C comparisons.
+- **Condition A:** direct curriculum evidence only.
+- **Condition C:** the same direct evidence plus immediate prerequisite
+  evidence.
+- **Selection:** the 22-query informative subset was selected from the
+  40-query benchmark because condition C returned at least one prerequisite
+  passage. This selection favours the combined condition by construction
+  and limits generalization to the full benchmark.
+- **Generation:** the same generator and controlled settings were used
+  across conditions. The generator did not receive learner persona
+  information.
+
+### E2 outcomes and analysis
+
+The primary outcomes are full-credit coverage of direct-core facts and
+AS-class prerequisite facts. Per-query scores are macro-averaged across
+applicable queries as the primary aggregation. Graded mean scores are
+secondary; direct-optional coverage is a sensitivity analysis; RS-class
+prerequisite coverage is exploratory. Pooled summaries are secondary.
+
+The E2 results are descriptive. They do not establish causal improvement,
+statistical significance, non-inferiority, student learning gains, or
+persona-aware generation. The design also does not include a volume-matched
+control, so any difference cannot be attributed to prerequisite content
+independently of the additional context volume.
+
+Rater agreement was substantially weaker for prerequisite checklist
+categories than for direct-core facts. Prerequisite findings therefore
+require particular caution.
+
+The nine descriptive CSV outputs are stored in
+`research/e2_persona_policy/results/descriptive_analysis_20261211/`.
+The analysis methods and retrospective provenance limitations are
+documented under `research/e2_persona_policy/evaluation/`.
+
+The original analysis command and exact fact-score input could not be
+recovered conclusively. Output checksums and derived summaries were
+verified, but this does not establish the original input-to-output
+linkage. See
+`evaluation/ANALYSIS_PROVENANCE_RETROSPECTIVE_20261211.md`.
+
+
 ## Repository Structure
 
 - `app/`: FastAPI application and research logic.
