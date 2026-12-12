@@ -45,3 +45,16 @@ The 22-query E2 manifest matches the 22 C-positive query texts in the
 corrected-target-mapping source run. The public CSV is a different run and
 has 24 C-positive queries. The query-by-query reconciliation and exact source
 file hash are in `SELECTION_RECONCILIATION.md`. The E2 selection is unchanged.
+
+
+## Scoring and aggregation clarification
+
+The supervisor-approved one-point answer-rating averaging procedure and
+the distinction between the preregistration's primary-outcome wording
+and the frozen checklist's R5 aggregation rule are documented in
+`evaluation/E2_METHODS_CLARIFICATION.md`. These clarifications are
+disclosed as clarifications; they are not represented as text that was
+explicitly specified in the original preregistration. The retrospective
+input-to-output reproduction and its remaining historical-provenance
+limitation are documented in
+`evaluation/ANALYSIS_PROVENANCE_RETROSPECTIVE_20261211.md`.
