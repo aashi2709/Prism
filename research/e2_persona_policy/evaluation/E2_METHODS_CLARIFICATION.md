@@ -26,6 +26,12 @@ The primary outcomes remain those specified in the preregistration:
 1. Direct-core full-credit coverage.
 2. AS prerequisite full-credit coverage.
 
+The frozen preregistration states these primary outcomes in terms of
+full-credit coverage and eligible-fact denominators, but does not
+explicitly specify macro-versus-pooled aggregation. The frozen checklist's
+R5 rule explicitly specifies macro-averaging over queries as primary and
+pooled aggregation as secondary. This analysis follows R5 for aggregation
+while retaining the preregistered full-credit coverage outcomes.
 Direct-optional coverage is reported separately as a sensitivity measure.
 RS coverage is exploratory and remains separate from AS.
 
