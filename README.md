@@ -75,7 +75,7 @@ Selected NCERT Class 10 curriculum material:
 | Curriculum concepts | 34 |
 | Prerequisite edges | 27 |
 
-Textbook PDFs and extracted textbook content are not distributed in this repository. Users must obtain curriculum source material independently and comply with applicable NCERT/CBSE terms.
+The repository's current branch excludes the locally retained NCERT source extracts, source evidence packet, and dry-run prompt snapshots identified in `.gitignore`. Users must obtain curriculum source material independently and comply with applicable NCERT/CBSE terms.
 
 ## Experiment 3
 
@@ -174,7 +174,7 @@ linkage. See
 - `requirements.txt`: Python dependencies.
 - `.env.example`: Environment configuration template.
 
-Private experiment records, credentials, extracted textbook content and local PDFs are excluded from version control.
+Private experiment records, credentials, local source copies, and other excluded research artifacts are managed through `.gitignore`. The NCERT evidence extracts and dry-run prompt snapshots removed in this cleanup are retained locally and excluded from the current branch.
 
 ## Local Setup
 
@@ -262,7 +262,7 @@ Future work includes prerequisite-aware retrieval and reranking, calibrated lear
 
 ## Attribution
 
-Curriculum metadata is based on selected NCERT/CBSE Class 10 Mathematics and Science material. NCERT textbook content remains the property of its respective rights holders. This repository does not redistribute textbook PDFs or extracted textbook passages.
+Curriculum metadata is based on selected NCERT/CBSE Class 10 Mathematics and Science material. NCERT textbook content remains the property of its respective rights holders. The specified NCERT source extracts, evidence packet, and dry-run prompt snapshots are excluded from the current branch. This cleanup does not rewrite earlier Git history.
 
 ---
 

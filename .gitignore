@@ -98,3 +98,8 @@ research/e2_persona_policy/*.pre_*
 data/curriculum/*.bak
 research/retrieval_evaluation/*.pre_*
 research/e2_persona_policy/*_backup_*.md
+
+# Local-only extracted NCERT evidence and dry-run prompt snapshots
+research/e2_persona_policy/checklist_source_extract.md
+research/e2_persona_policy/archive/source_evidence_packet.md
+research/e2_persona_policy/dry_run_prompts_v1/
